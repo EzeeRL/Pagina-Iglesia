@@ -217,7 +217,7 @@ export default function Home() {
 
           <div className="schedule-card">
             <h3>DOMINGO</h3>
-            <span>11:00 HS</span>
+            <span>10:30 HS</span>
             <p>Predicación del Evangelio</p>
           </div>
 

@@ -1,0 +1,112 @@
+.organizador-page {
+  padding-top: 150px;
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+
+.organizador-header {
+  text-align: center;
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titulo-organizador {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+/* Estilo sobrio para el mensaje */
+.organizador-hint {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--brown);
+  font-style: italic;
+  margin-top: 0;
+  margin-bottom: 10px;
+  background: none;
+  padding: 0;
+  border: none;
+  opacity: 0.8;
+}
+
+.container-organizador {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.organizador-botones-superiores {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.btn-primary-organizador,
+.btn-secondary-organizador {
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.btn-primary-organizador {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+}
+
+.btn-primary-organizador:hover {
+  transform: translateY(-2px);
+  background: #7a1c1c;
+}
+
+.btn-secondary-organizador {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary-organizador:hover {
+  transform: translateY(-2px);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.organizador-error {
+  background-color: #fde8e8;
+  color: #b71c1c;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.organizador-cargando {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--brown);
+  margin: 40px 0;
+}
+
+@media screen and (max-width: 768px) {
+  .organizador-page {
+    padding-top: 120px;
+  }
+  .titulo-organizador {
+    font-size: 2.2rem;
+  }
+  .btn-primary-organizador,
+  .btn-secondary-organizador {
+    width: 100%;
+  }
+}

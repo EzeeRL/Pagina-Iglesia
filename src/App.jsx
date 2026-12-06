@@ -33,6 +33,8 @@ import AndresCampa from "./paginas/AndresCampa.jsx";
 import Footer from "./components/footer.jsx";
 // import Prueba from './paginas/prueba.jsx';
 import ScrollToHash from "./components/ScrollToHash";
+import Organizador from "./paginas/organizador.jsx";
+import OrganizadorLogin from "./paginas/OrganizadorLogin.jsx";
 
 function App() {
   return (
@@ -66,6 +68,8 @@ function App() {
         <Route path="/Problemas" element={<Problemas />}></Route>
         <Route path="/CampamentoLista" element={<CampamentoLista />}></Route>
         <Route path="/AndresInscripcion" element={<AndresCampa />}></Route>
+        <Route path="/Organizador" element={<Organizador />}></Route>
+        <Route path="/OrganizadorLogin" element={<OrganizadorLogin />}></Route>
       </Routes>
 
       <Footer></Footer>

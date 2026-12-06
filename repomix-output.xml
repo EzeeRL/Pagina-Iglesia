@@ -1,0 +1,6990 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  actividad-femenina/
+    foto-1.jpeg
+    foto-2.jpeg
+    foto-3.jpeg
+    foto-4.jpeg
+    foto-5.jpeg
+  ados-jov/
+    proximas-actividades/
+      actividad-ados.jpg
+    foto-1.jpg
+    foto-2.jpg
+    foto-3.jpg
+    foto-4.jpg
+    foto-5.jpg
+    foto-6.jpg
+    foto-7.jpg
+  avi/
+    avi-placa.jpg
+    foto-avi-2.jpeg
+    foto-avi.png
+  background/
+    background-home.jpg
+    background-pagina.jpg
+  Campamento/
+    disfrazes.jpeg
+    lista.jpeg
+    placa-campa.png
+    promo-campa-2025.mp4
+  EBD/
+    foto-ebd-1.jpeg
+    foto-ebd-10.jpeg
+    foto-ebd-2.jpeg
+    foto-ebd-3.jpeg
+    foto-ebd-4.jpeg
+    foto-ebd-5.jpeg
+    foto-ebd-6.jpeg
+    foto-ebd-7.jpeg
+    foto-ebd-8.jpeg
+    foto-ebd-9.jpeg
+  Espacio Varon/
+    placa-ev.jpeg
+    video-ev.mp4
+  footer/
+    logo-facebook.png
+    logo-ig.png
+    whatsapp-logo.png
+  fotos-domingos/
+    foto-domingo-1.jpeg
+    foto-domingo-2.jpeg
+    foto-domingo-3.jpeg
+    foto-domingo-4.jpeg
+    foto-domingo-5.jpeg
+    foto-domingo-6.jpeg
+    foto-domingo-7.jpeg
+  logo/
+    logo-2026.png
+    logo-nuevo.png
+  noticias/
+    placa-ados.jpeg
+    placa-aniversario.jpg
+    placa-avi.jpeg
+    placa-dia-del-niño.jpg
+    placa-domingo.jpeg
+    placa-escuelita.jpg
+    placa-ev.jpeg
+    placa-nunca-mas-solos.png
+    placa-reu-alabanza.jpeg
+    placa-viernes.jpeg
+    reunion-femenina.jpg
+  nunca-mas-solos/
+    ft-1.jpeg
+    ft-2.jpeg
+    ft-3.jpeg
+  placas-slider/
+    placa-avi.jpeg
+    placa-bautismo.png
+    placa-domingo.jpeg
+    placa-escuelita.jpg
+    placa-espacio-mujer.jpeg
+    placa-ev.jpeg
+    placa-evangelismo.jpeg
+    placa-nunca-mas-solos.png
+    placa-pre.jpeg
+    placa-semillero.jpg
+    placa-viernes.jpeg
+    reunion-femenina.jpg
+    semana-santa.jpg
+  Pruebas/
+    placa-reu-alabanza.jpeg
+  slider/
+    img-1.jpeg
+    img-2.jpeg
+    img-3.jpeg
+    img-4.jpeg
+    img-5.jpeg
+    img-6.jpeg
+  robots.txt
+  sitemap.xml
+src/
+  assets/
+    react.svg
+  components/
+    articles.css
+    articles.jsx
+    footer.css
+    footer.jsx
+    home.css
+    home.jsx
+    nav.css
+    nav.jsx
+    ScrollToHash.jsx
+  paginas/
+    AndresCampa.css
+    AndresCampa.jsx
+    anotados-campa.css
+    anotados-campa.jsx
+    avi.css
+    avi.jsx
+    Campa.jsx
+    Campamento.css
+    cancionero.css
+    contacto.css
+    contacto.jsx
+    coros.jsx
+    cumpleaños.css
+    cumpleaños.jsx
+    domingos.css
+    domingos.jsx
+    ebd.css
+    ebd.jsx
+    ev.css
+    ev.jsx
+    folleto.jsx
+    galeria.css
+    galeria.jsx
+    himnos.jsx
+    himnoss.css
+    jov-ados.css
+    jov-ados.jsx
+    ministerios.css
+    ministerios.jsx
+    oracion.css
+    oracion.jsx
+    organizador.css
+    organizador.jsx
+    pedidos-lista.css
+    pedidos-lista.jsx
+    problemas.css
+    problemas.jsx
+    prueba.css
+    prueba.jsx
+    reu-fem.css
+    reu-fem.jsx
+    viernes.css
+    viernes.jsx
+  App.css
+  App.jsx
+  index.css
+  main.jsx
+.eslintrc.cjs
+.gitignore
+.htaccess
+index.html
+package.json
+README.md
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/paginas/organizador.css">
+.titulo-organizador {
+  text-align: center;
+  margin-top: 130px;
+}
+
+.container-organizador {
+  width: 80%;
+  max-width: 1200px;
+  margin: 40px auto 100px auto;
+  padding: 30px;
+  background-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  border-top: 3px solid #46e5fd;
+  border-bottom: 3px solid #46e5fd;
+  border-radius: 15px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.texto-organizador {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: bold;
+}
+
+@media screen and (max-width: 768px) {
+  .container-organizador {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .texto-organizador {
+    font-size: 17px;
+    line-height: 26px;
+  }
+}
+</file>
+
+<file path="src/paginas/organizador.jsx">
+import "./organizador.css";
+
+import Footer from "../components/footer.jsx";
+
+function Organizador() {
+  return (
+    <>
+      <h1 className="titulo-organizador">Organizador</h1>
+
+      <main className="container-organizador">
+        <p className="texto-organizador">
+          Bienvenido al organizador de reuniones del equipo de Alabanza y
+          Multimedia.
+        </p>
+      </main>
+
+      <Footer></Footer>
+    </>
+  );
+}
+
+export default Organizador;
+</file>
+
+<file path="public/robots.txt">
+User-agent: *
+Allow: /
+
+# Bloquear páginas internas / administrativas
+Disallow: /ListaDePedidos
+Disallow: /Problemas
+Disallow: /CampamentoLista
+Disallow: /AndresInscripcion
+Disallow: /Organizador
+
+Sitemap: https://icevtl.org/sitemap.xml
+</file>
+
+<file path="public/sitemap.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://icevtl.org/</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/Ministerios</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/Contacto</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/AVI</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/ReunionFemenina</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/EspacioVaron</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/Viernes</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/JovenesYAdolescentes</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/Domingos</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/Campa</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/Himnos</loc>
+  </url>
+  <url>
+    <loc>https://icevtl.org/Coros</loc>
+  </url>
+
+</urlset>
+</file>
+
+<file path="src/assets/react.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+</file>
+
+<file path="src/components/articles.css">
+/* NOTICIAS */
+
+.titulo-noticias {
+	text-align: center;
+	margin-top: -150px;
+}
+
+.underline-noticias {
+	border-bottom: 3px solid #46e5fd;
+	border-radius: 8px;
+}
+
+.container-noticias {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	text-align: center;
+}
+
+.article-container {
+	width: 320px;
+	height: 440px;
+	margin: 50px;
+	border-radius: 15px;
+	background-color: rgb(255, 255, 255, 0.4);
+	backdrop-filter: blur(10px);
+	box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.article-container-aux {
+	width: 320px;
+	height: 400px;
+	margin: 50px;
+	border-radius: 15px;
+	background-color: rgb(255, 255, 255, 0.4);
+	backdrop-filter: blur(10px);
+	box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.article-reel {
+	width: 320px;
+	height: 530px; /* PARA CUANDO SI ANDA EL REEL */
+	/* height: 400px; AUXILIAR PARA CUANDO NO ANDA LA CARGA DEL REEL */
+	margin: 50px;
+	margin-left: 35px;
+	border-radius: 15px;
+	background-color: rgb(255, 255, 255, 0.4);
+	backdrop-filter: blur(10px);
+	box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 767px) {
+	.article-reel {
+		width: 90%;
+	}
+}
+
+.video-player {
+	margin-top: 30px;
+	border: none;
+	border-radius: 10px;
+}
+
+.article-video {
+	width: 320px;
+	height: 510px; /* PARA CUANDO SI ANDA EL REEL */
+	/* height: 400px; AUXILIAR PARA CUANDO NO ANDA LA CARGA DEL REEL */
+	margin: 50px;
+	border-radius: 15px;
+	background-color: rgb(255, 255, 255, 0.4);
+	backdrop-filter: blur(10px);
+	box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.texto-reel {
+	font-size: 20px;
+	font-weight: bold;
+	text-align: center;
+}
+
+.container-img {
+	padding: 15px;
+}
+
+.img-noticias {
+	width: 300px;
+	height: 200px;
+	margin-left: -5px;
+	margin-top: 0px;
+	border-top: 3px solid #46e5fd;
+	border-bottom: 3px solid #46e5fd;
+	border-radius: 10px;
+	cursor: pointer;
+}
+
+.img-reel {
+	width: 290px;
+	height: 300px;
+	border-radius: 15px;
+	border-top: 3px solid #46e5fd;
+	border-bottom: 3px solid #46e5fd;
+	cursor: pointer;
+}
+
+
+.titulo-texto-noticias {
+	font-size: 20px;
+	text-align: center;
+}
+
+.titulo-reel {
+	font-size: 18px;
+	text-align: center;
+}
+
+.container-info-noticia {
+	/* background-color: red; */
+	/* display: flex; */
+	align-items: center;
+	margin-top: -10px;
+}
+
+.texto-noticias {
+	font-size: 19px;
+	text-align: center;
+	line-height: 28px;
+}
+
+.texto-noticias-aux {
+	font-size: 20px;
+	text-align: center;
+	margin-top: 60px;
+}
+
+.link-inscripcion-campa {
+	width: 150px;
+	height: 40px;
+	padding: 10px;
+	font-weight: bold;
+	border: none;
+	border-radius: 5px;
+	background-color: #46e5fd;
+	box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+.link-inscripcion-campa:hover {
+	background-color: #000;
+	color: #fff;
+}
+
+.link-reels {
+	width: 150px;
+	height: 40px;
+	padding: 10px;
+	font-weight: bold;
+	border: none;
+	border-radius: 5px;
+	background-color: #46e5fd;
+	box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+.link-reels:hover {
+	background-color: #000;
+	color: #fff;
+}
+
+.txt-aux-reel {
+	font-size: 18px;
+	margin-top: 50px;
+}
+
+.link-reels-aux {
+	width: 150px;
+	height: 40px;
+	padding: 10px;
+	font-weight: bold;
+	border: none;
+	border-radius: 5px;
+	background-color: #46e5fd;
+	box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
+	cursor: pointer;
+	transition: 0.3s;
+	position: relative;
+	top: 100px;
+	right: 47px;
+}
+
+@media screen and (max-width: 768px) {
+    .titulo-noticias {
+        margin-top: 200px;
+    }
+
+    .container-noticias {
+        flex-direction: column;
+		justify-content: center;
+        align-items: center;
+    }
+
+    .article-container {
+        width: 80%;
+		height: auto;
+		padding: 25px;
+    }
+
+	.texto-noticias {
+		text-align: center;
+	}
+
+    .img-noticias {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+    }
+
+	.img-reel {
+		width: 90%;
+	}
+
+	.video-player {
+		width: 80%;
+	}
+}
+
+@media screen and (min-width: 768px) {
+    .container-noticias {
+        justify-content: space-around;
+    }
+}
+
+.fullscreen-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.8);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 9999;
+}
+  
+.fullscreen-image {
+	max-width: 90%;
+	max-height: 90%;
+	border-radius: 15px;
+	/* border-top: 4px solid #46e5fd;
+	border-bottom: 4px solid #46e5fd; */
+	object-fit: contain;
+}
+  
+.close-button {
+	width: 45px;
+    font-size: 20px;
+    padding: 10px;
+	border: none;
+    border-radius: 100%;
+    background-color: rgb(211, 210, 210);
+    cursor: pointer;
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    transition: 0.3s;
+}
+
+.close-button:hover {
+	background-color: #000;
+    color: #fff;
+}
+
+.noticia-video {
+	width: 64%;
+	height: 320px;
+	border-radius: 15px;
+	margin-top: 10px;
+}
+
+.txt-horario-noticia {
+	font-weight: 700;
+}
+
+.container-noticias-2 {
+	display: flex;
+	justify-content: center;
+}
+
+.article-container-2 {
+	width: 320px;
+	height: auto;
+	margin: 50px;
+	border-radius: 15px;
+	background-color: rgb(255, 255, 255, 0.4);
+	backdrop-filter: blur(10px);
+	box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+@media screen and (max-width: 768px) {
+	.container-noticias-2 {
+		display: block;
+	}
+
+	.article-container-2 {
+        width: 80%;
+		height: auto;
+		padding: 25px;
+		margin-left: 10px;
+	}
+}
+
+@media screen and (min-width: 550px) {
+	.article-container-2 {
+		margin-left: 30px;
+	}
+}
+
+.icon-youtube-aux {
+	position: relative;
+	top: 10px;
+	left: 70px;
+	animation: animation-icon-youtube 3s linear infinite;
+}
+
+@keyframes animation-icon-youtube {
+	0% {
+		transform: scale(1.0);
+	}
+	50% {
+		transform: scale(1.2);
+	}
+	100% {
+		transform: scale(1.0);
+	}
+}
+
+.icon-youtube-aux:hover {
+    background: #f50808;
+    color: #fff;
+	cursor: pointer;
+}
+
+.titulo-aux {
+	margin-top: 30px;
+}
+
+.imgs-vertical {
+	width: 250px;
+	height: 300px;
+	border-radius: 10px;
+	border-top: 4px solid #46e5fd;
+	border-bottom: 4px solid #46e5fd;
+	cursor: pointer;
+}
+
+.red {
+    color: #ff0000;
+    font-weight: bold;
+}
+
+.blue {
+    color: rgb(0, 0, 255);
+    font-weight: bold;
+}
+
+.container-link {
+	margin-top: 30px;
+}
+</file>
+
+<file path="src/components/ScrollToHash.jsx">
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
+export default function ScrollToHash() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const element = document.getElementById(location.hash.replace("#", ""));
+
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }, 100);
+      }
+    }
+  }, [location]);
+
+  return null;
+}
+</file>
+
+<file path="src/paginas/AndresCampa.css">
+
+</file>
+
+<file path="src/paginas/AndresCampa.jsx">
+import React, { useState } from "react";
+
+function AndresCampa() {
+  const [nombre, setNombre] = useState("");
+  const [apellido, setApellido] = useState("");
+  const [formularioEnviado, setFormularioEnviado] = useState(false);
+
+  const generarDNI = () =>
+    Math.floor(10000000 + Math.random() * 90000000).toString();
+  const generarTelefono = () =>
+    "11" + Math.floor(10000000 + Math.random() * 90000000).toString();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!nombre.trim() || !apellido.trim()) {
+      alert("Debes completar todos los campos del formulario");
+      return;
+    }
+
+    const formData = {
+      nombre,
+      apellido,
+      edad: 18, // Valor fijo
+      dni: generarDNI(), // Generar un DNI único
+      fechaNacimiento: "2006-01-01", // Valor fijo (YYYY-MM-DD)
+      telefono: generarTelefono(), // Generar un teléfono único
+      esMenor: false, // Valor fijo
+      nombreResponsable: null, // No se envía si no es menor
+      telefonoResponsable: null, // No se envía si no es menor
+      iglesia: "VTL", // Valor fijo
+      quienInvito: "...", // Valor fijo
+      estadoPago: "pendiente", // Valor fijo
+    };
+
+    try {
+      const response = await fetch("https://vtl-back.vercel.app/inscripcion", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setFormularioEnviado(true);
+      } else {
+        alert(
+          "Ocurrió un error al enviar el formulario. Inténtalo nuevamente."
+        );
+      }
+    } catch (error) {
+      console.error("Error al enviar el formulario:", error);
+      alert("Ocurrió un error al enviar el formulario. Inténtalo nuevamente.");
+    }
+  };
+
+  return (
+    <div className="registro-container">
+      {formularioEnviado ? (
+        <div className="registro-confirmacion">
+          <h2>Formulario enviado correctamente</h2>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="formulario-registro">
+          <h1 className="titulo-registro">
+            <u>Inscripción Andres Campamento 2025</u>
+          </h1>
+          <div className="campo-registro">
+            <label htmlFor="nombre">Nombre:</label>
+            <input
+              type="text"
+              id="nombre"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              className="input-campo"
+              required
+            />
+          </div>
+          <div className="campo-registro">
+            <label htmlFor="apellido">Apellido:</label>
+            <input
+              type="text"
+              id="apellido"
+              value={apellido}
+              onChange={(e) => setApellido(e.target.value)}
+              className="input-campo"
+              required
+            />
+          </div>
+          <button type="submit" className="boton-enviar">
+            Enviar
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}
+
+export default AndresCampa;
+</file>
+
+<file path="src/paginas/anotados-campa.css">
+.container {
+  max-width: 1200px;
+  margin: 110px auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  border: 1px solid #e0e0e0;
+  padding: 12px;
+  text-align: center;
+}
+
+.table th {
+  background-color: #25a8bd;
+  color: #fff;
+  font-weight: bold;
+}
+
+.table td {
+  color: #333;
+  background: #fafafa;
+}
+
+.table tr:nth-child(even) {
+  background: #f1f1f1;
+}
+
+/* Botones estilizados */
+
+.container-buttons-acciones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.buttons-acciones {
+  width: 90px;
+  height: 50px;
+  font-weight: bold;
+  margin: 2px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.buttons-acciones:hover {
+  opacity: 0.8;
+}
+
+.buttons-acciones:nth-child(1) {
+  background: #4caf50;
+  color: #fff;
+}
+
+.buttons-acciones:nth-child(2) {
+  background: #ff9800;
+  color: #fff;
+}
+
+.buttons-acciones:nth-child(3) {
+  background: #a537fe;
+  color: #fff;
+}
+
+.buttons-acciones:nth-child(4) {
+  background: #f44336;
+  color: #fff;
+}
+
+/* Responsive: Modo lista en móviles */
+@media (max-width: 768px) {
+  .table-container {
+    overflow-x: auto;
+  }
+
+  /* .table thead {
+    display: none;
+  } */
+
+  /* .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  } */
+
+  /* .table tr {
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .table td {
+    text-align: right;
+    padding: 8px;
+    position: relative;
+    font-size: 14px;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    font-weight: bold;
+    color: #333;
+  } */
+}
+
+.search-input {
+  width: 280px;
+  height: 35px;
+  margin: 10px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 17px;
+  border-bottom: 2px solid #46e5fd;
+  outline: none;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.modal-buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.confirmar {
+  font-size: 17px;
+  background-color: red;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 17px;
+}
+
+.cancelar {
+  font-size: 17px;
+  background-color: rgb(128, 128, 128);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 17px;
+}
+
+.title-filtros {
+  /* width: 87%; */
+  text-align: start;
+}
+
+.filtros {
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 20px;
+}
+
+.options-filtros {
+  color: #4caf50;
+  cursor: pointer;
+}
+
+.rango-edad {
+  display: flex;
+  gap: 20px;
+}
+
+.inputs-filtros {
+  font-size: 17px;
+  font-weight: bold;
+  width: 200px;
+  height: 30px;
+  border: none;
+  border-bottom: 2px solid #46e5fd;
+  border-radius: 17px;
+  outline: none;
+}
+
+@media screen and (max-width: 410px) {
+  .inputs-filtros {
+    width: 150px;
+  }
+}
+
+@media screen and (max-width: 315px) {
+  .inputs-filtros {
+    font-size: 15px;
+    width: 100px;
+  }
+}
+</file>
+
+<file path="src/paginas/anotados-campa.jsx">
+import { useState, useEffect } from "react";
+import "./anotados-campa.css";
+
+const CampamentoLista = () => {
+  const [personas, setPersonas] = useState([]);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [idAEliminar, setIdAEliminar] = useState(null);
+  const [filtroEdad, setFiltroEdad] = useState("todos");
+  const [edadMin, setEdadMin] = useState("");
+  const [edadMax, setEdadMax] = useState("");
+  const [busqueda, setBusqueda] = useState("");
+
+  const fetchPersonas = () => {
+    fetch("https://vtl-back.vercel.app/inscripcion")
+      .then((response) => response.json())
+      .then((data) => setPersonas(data));
+  };
+
+  useEffect(() => {
+    fetchPersonas();
+  }, []);
+
+  const actualizarPago = async (id, estadoPago) => {
+    try {
+      const response = await fetch(
+        `https://vtl-back.vercel.app/inscripcion/${id}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ estadoPago }),
+        }
+      );
+      if (response.ok) {
+        fetchPersonas();
+      }
+    } catch (error) {
+      console.error("Error al actualizar el estado de pago", error);
+    }
+  };
+
+  const confirmarEliminacion = (id) => {
+    setIdAEliminar(id);
+    setModalVisible(true);
+  };
+
+  const eliminarInscripcionConfirmado = async () => {
+    if (!idAEliminar) return;
+    try {
+      const response = await fetch(
+        `https://vtl-back.vercel.app/inscripcion/${idAEliminar}`,
+        {
+          method: "DELETE",
+        }
+      );
+      if (response.ok) {
+        fetchPersonas();
+      }
+    } catch (error) {
+      console.error("Error al eliminar la inscripción", error);
+    }
+    setModalVisible(false);
+    setIdAEliminar(null);
+  };
+
+  // 🔹 Filtro por edad
+  const personasFiltradas = personas.filter((persona) => {
+    if (filtroEdad === "menores") return persona.edad < 18;
+    if (filtroEdad === "mayores") return persona.edad >= 18;
+    if (filtroEdad === "rango" && edadMin && edadMax) {
+      return persona.edad >= edadMin && persona.edad <= edadMax;
+    }
+    return true;
+  });
+
+  // 🔹 Filtro por búsqueda (nombre o apellido)
+  const personasFiltradasYBuscadas = personasFiltradas.filter((persona) =>
+    `${persona.nombre} ${persona.apellido}`
+      .toLowerCase()
+      .includes(busqueda.toLowerCase())
+  );
+
+  return (
+    <div className="container">
+      <h1 className="title">Lista de Inscritos al Campamento</h1>
+
+      {/* 🔹 Buscador */}
+      <div>
+        <input
+          type="text"
+          placeholder="Buscar por nombre o apellido..."
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
+          className="search-input"
+        />
+      </div>
+
+      {/* 🔹 Filtros */}
+      <div className="filtros">
+        <h2 className="title-filtros">Filtros</h2>
+        <label>
+          <input
+            type="radio"
+            value="todos"
+            checked={filtroEdad === "todos"}
+            onChange={() => setFiltroEdad("todos")}
+          />
+          Mostrar todos
+        </label>
+        <label>
+          <input
+            type="radio"
+            value="menores"
+            checked={filtroEdad === "menores"}
+            onChange={() => setFiltroEdad("menores")}
+          />
+          Solo menores de edad
+        </label>
+        <label>
+          <input
+            type="radio"
+            value="mayores"
+            checked={filtroEdad === "mayores"}
+            onChange={() => setFiltroEdad("mayores")}
+          />
+          Solo mayores de edad
+        </label>
+        <label>
+          <input
+            type="radio"
+            value="rango"
+            checked={filtroEdad === "rango"}
+            onChange={() => setFiltroEdad("rango")}
+          />
+          Rango de edad:
+        </label>
+        {filtroEdad === "rango" && (
+          <div className="rango-edad">
+            <input
+              type="number"
+              placeholder="Edad mínima"
+              value={edadMin}
+              onChange={(e) => setEdadMin(e.target.value)}
+              className="inputs-filtros"
+            />
+            <input
+              type="number"
+              placeholder="Edad máxima"
+              value={edadMax}
+              onChange={(e) => setEdadMax(e.target.value)}
+              className="inputs-filtros"
+            />
+          </div>
+        )}
+      </div>
+
+      <div className="table-container">
+        <table className="table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Edad</th>
+              <th>Teléfono</th>
+              <th>Menor de Edad</th>
+              <th>Adulto Responsable</th>
+              <th>Teléfono Responsable</th>
+              <th>Pago</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {personasFiltradasYBuscadas.map((persona, index) => (
+              <tr key={index}>
+                <td>{persona.nombre}</td>
+                <td>{persona.apellido}</td>
+                <td>{persona.edad}</td>
+                <td>{persona.telefono}</td>
+                <td>{persona.edad < 18 ? "Sí" : "No"}</td>
+                <td>{persona.edad < 18 ? persona.adultoResponsable : "-"}</td>
+                <td>{persona.edad < 18 ? persona.telefonoResponsable : "-"}</td>
+                <td>{persona.estadoPago}</td>
+                <td className="container-buttons-acciones">
+                  <button
+                    onClick={() => actualizarPago(persona.id, "completo")}
+                    className="buttons-acciones"
+                  >
+                    Pagado
+                  </button>
+                  <button
+                    onClick={() => actualizarPago(persona.id, "parcial")}
+                    className="buttons-acciones"
+                  >
+                    Pago parcial
+                  </button>
+                  <button
+                    onClick={() => actualizarPago(persona.id, "pendiente")}
+                    className="buttons-acciones"
+                  >
+                    No pagado
+                  </button>
+                  <button
+                    onClick={() => confirmarEliminacion(persona.id)}
+                    className="buttons-acciones eliminar"
+                  >
+                    Eliminar Inscripción
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {modalVisible && (
+        <div className="modal">
+          <div className="modal-content">
+            <h3>¿Estás seguro de que deseas eliminar esta inscripción?</h3>
+            <div className="modal-buttons">
+              <button
+                onClick={eliminarInscripcionConfirmado}
+                className="confirmar"
+              >
+                Sí, eliminar
+              </button>
+              <button
+                onClick={() => setModalVisible(false)}
+                className="cancelar"
+              >
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default CampamentoLista;
+</file>
+
+<file path="src/paginas/avi.css">
+.titulo-avi {
+	text-align: center;
+	margin-top: 130px;
+}
+
+.container-info {
+	display: flex;
+	font-size: 20px;
+	justify-content: center;
+	text-align: center;
+	/* margin-top: -150px; */
+	margin-left: 15%;
+	width: 70%;
+}
+
+.container-info p {
+	font-weight: bold;
+}
+
+.main-container-ministerios {
+	width: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	/* position: relative; */
+	/* top: -350px;
+	left: 280px; */
+	border-top: 5px solid #46e5fd;
+	border-top-left-radius: 5px;
+	border-top-right-radius: 5px;
+	margin-left: auto;
+	margin-right: auto;
+}
+</file>
+
+<file path="src/paginas/avi.jsx">
+import "./avi.css";
+
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
+import Footer from "../components/footer.jsx";
+
+import { useSpring, animated } from 'react-spring';
+
+import { useState } from "react";
+
+function AVI() {
+  // SETTINGS SLIDER
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    pauseOnHover: false,
+    variableWidth: false,
+    centerMode: true,
+    centerPadding: "0",
+  };
+
+  const [fullscreenImage, setFullscreenImage] = useState(null);
+
+  const handleFullscreenImage = (imageUrl) => {
+    setFullscreenImage(imageUrl);
+  };
+
+  const handleCloseFullscreen = () => {
+    setFullscreenImage(null);
+  };
+
+  // ANIMACIONES
+
+  const [isVisible] = useState(true);
+
+  // Animación de escala para el contenedor de la imagen
+  const containerAnimation = useSpring({
+      from: { transform: 'scale(0)' }, // Escala inicial
+      to: { transform: isVisible ? 'scale(1)' : 'scale(0)' }, // Escala final basada en isVisible
+      config: { tension: 200, friction: 20 } // Configuración de la animación
+  });
+
+  return (
+    <div className="container-avi">
+      <h1 className="titulo-avi">Adicciones vs Vida</h1>
+
+      {/* LOS ESTILOS DE ESTAS IMAGENES VIENEN SUJETOS AL CSS DEL HOME */}
+      <animated.main className="main-container-ministerios" style={containerAnimation}>
+        <div className="carrusel">
+          <Slider {...settings}>
+            <div className="slick-slide">
+              <img
+                src="avi/avi-placa.jpg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("avi/avi-placa.jpg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="avi/foto-avi.png"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("avi/foto-avi.png")}
+              />
+            </div>
+          </Slider>
+        </div>
+      </animated.main>
+
+      <div className="container-info">
+        <p>
+          Adicciones vs Vida Argentina es una fundación conformada por personas
+          de diferentes partes del país y que se ocupa de ayudar a personas con
+          problemáticas como adicciones a drogas, alcohol, tabaco. También,
+          depresión, ansiedad, entre otras cosas. Usamos un modo ambulatorio y
+          nuestros encuentros son los días lunes y miércoles mediante Zoom
+          Meetings. Cada mes hacemos un taller presencial en el que se tratan
+          temas como la depresión y el suicidio, la ansiedad, las convicciones o
+          la mentira y el autoengaño.
+        </p>
+      </div>
+
+      {fullscreenImage && (
+        <div className="fullscreen-modal" onClick={handleCloseFullscreen}>
+          <button className="close-button" onClick={handleCloseFullscreen}>
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <img
+            src={fullscreenImage}
+            alt="Fullscreen"
+            className="fullscreen-image"
+          />
+        </div>
+      )}
+
+      <Footer></Footer>
+    </div>
+  );
+}
+
+export default AVI;
+</file>
+
+<file path="src/paginas/cumpleaños.css">
+h1 {
+	text-align: center;
+}
+
+.container-cumpleaños {
+	margin-top: 100px;
+}
+</file>
+
+<file path="src/paginas/cumpleaños.jsx">
+import "./cumpleaños.css";
+
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import { useState } from "react";
+
+// import { useState } from "react";
+
+function Cumpleaños() {
+  // SETTINGS SLIDER
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    pauseOnHover: false,
+    variableWidth: false,
+    centerMode: true,
+    centerPadding: "0",
+  };
+
+  const [fullscreenImage, setFullscreenImage] = useState(null);
+
+  const handleFullscreenImage = (imageUrl) => {
+    setFullscreenImage(imageUrl);
+  };
+
+  const handleCloseFullscreen = () => {
+    setFullscreenImage(null);
+  };
+
+  return (
+    <div className="container-cumpleaños">
+      <h1>Cumpleaños de la Semana</h1>
+
+      <main className="main-container">
+        <div className="carrusel">
+          <Slider {...settings}>
+            <div className="slick-slide">
+              <div className="container-card-cumple">
+              <img
+                src="Cumpleaños/foto-cumple-1.jpg"
+                alt=""
+                className="img-slider"
+                onClick={() =>
+                  handleFullscreenImage("Cumpleaños/foto-cumple-1.jpg")
+                }
+              />
+              </div>
+            </div>
+            <div className="slick-slide">
+              <img
+                src="Cumpleaños/foto-cumple-2.jpg"
+                alt=""
+                className="img-slider"
+                onClick={() =>
+                  handleFullscreenImage("Cumpleaños/foto-cumple-2.jpg")
+                }
+              />
+            </div>
+          </Slider>
+        </div>
+
+        {fullscreenImage && (
+          <div className="fullscreen-modal" onClick={handleCloseFullscreen}>
+            <button className="close-button" onClick={handleCloseFullscreen}>
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img
+              src={fullscreenImage}
+              alt="Fullscreen"
+              className="fullscreen-image"
+            />
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default Cumpleaños;
+</file>
+
+<file path="src/paginas/domingos.css">
+.titulo-domingos {
+	text-align: center;
+	margin-top: 130px;
+}
+
+.titulo-ebd {
+	font-size: 32px;
+	text-align: center;
+	margin-top: 80px;
+}
+
+.titulo-nunca-mas-solos {
+	font-size: 32px;
+	text-align: center;
+	margin-top: 80px;
+}
+
+.main-container-ministerios-top {
+	width: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	/* position: relative; */
+	/* top: -350px;
+	left: 280px; */
+	border-top: 5px solid #46e5fd;
+	border-top-left-radius: 5px;
+	border-top-right-radius: 5px;
+	margin-left: auto;
+	margin-right: auto;
+}
+</file>
+
+<file path="src/paginas/domingos.jsx">
+import "./domingos.css";
+
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
+import { useState } from "react";
+
+import { useSpring, animated } from "react-spring";
+
+import Footer from "../components/footer.jsx";
+
+function Domingos() {
+  // SETTINGS SLIDER
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    pauseOnHover: false,
+    variableWidth: false,
+    centerMode: true,
+    centerPadding: "0",
+  };
+  const [isVisible] = useState(true);
+
+  const containerAnimation = useSpring({
+    from: { transform: "scale(0)" }, // Escala inicial
+    to: { transform: isVisible ? "scale(1)" : "scale(0)" }, // Escala final basada en isVisible
+    config: { tension: 200, friction: 20 }, // Configuración de la animación
+  });
+
+  const [fullscreenImage, setFullscreenImage] = useState(null);
+
+  const handleFullscreenImage = (imageUrl) => {
+    setFullscreenImage(imageUrl);
+  };
+
+  const handleCloseFullscreen = () => {
+    setFullscreenImage(null);
+  };
+
+  return (
+    <>
+      <h1 className="titulo-domingos">
+        Cena del Señor y Predicación del Evangelio
+      </h1>
+
+      {/* Primer Slider */}
+      <animated.main className="main-container-ministerios" style={containerAnimation}>
+        <div className="carrusel">
+          <Slider {...settings}>
+            <div className="slick-slide">
+              <img
+                src="fotos-domingos/foto-domingo-1.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() =>
+                  handleFullscreenImage("fotos-domingos/foto-domingo-1.jpeg")
+                }
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="fotos-domingos/foto-domingo-2.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() =>
+                  handleFullscreenImage("fotos-domingos/foto-domingo-2.jpeg")
+                }
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="fotos-domingos/foto-domingo-3.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() =>
+                  handleFullscreenImage("fotos-domingos/foto-domingo-3.jpeg")
+                }
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="fotos-domingos/foto-domingo-4.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() =>
+                  handleFullscreenImage("fotos-domingos/foto-domingo-4.jpeg")
+                }
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="fotos-domingos/foto-domingo-5.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() =>
+                  handleFullscreenImage("fotos-domingos/foto-domingo-5.jpeg")
+                }
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="fotos-domingos/foto-domingo-6.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() =>
+                  handleFullscreenImage("fotos-domingos/foto-domingo-6.jpeg")
+                }
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="fotos-domingos/foto-domingo-7.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() =>
+                  handleFullscreenImage("fotos-domingos/foto-domingo-7.jpeg")
+                }
+              />
+            </div>
+          </Slider>
+        </div>
+      </animated.main>
+
+      <h3 className="titulo-ebd">Escuela Bíblica Dominical</h3>
+
+      <animated.main className="main-container-ministerios-top" style={containerAnimation}>
+        <div className="carrusel">
+          <Slider {...settings}>
+            <div className="slick-slide">
+              <img
+                src="EBD/foto-ebd-1.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("EBD/foto-ebd-1.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="EBD/foto-ebd-2.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("EBD/foto-ebd-2.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="EBD/foto-ebd-3.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("EBD/foto-ebd-3.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="EBD/foto-ebd-4.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("EBD/foto-ebd-4.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="EBD/foto-ebd-5.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("EBD/foto-ebd-5.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="EBD/foto-ebd-6.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("EBD/foto-ebd-6.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="EBD/foto-ebd-7.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("EBD/foto-ebd-7.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="EBD/foto-ebd-8.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("EBD/foto-ebd-8.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="EBD/foto-ebd-9.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("EBD/foto-ebd-9.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="EBD/foto-ebd-10.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("EBD/foto-ebd-10.jpeg")}
+              />
+            </div>
+          </Slider>
+        </div>
+      </animated.main>
+
+      {/* NUNCA MAS SOLOS */}
+
+      <h3 className="titulo-nunca-mas-solos">Nunca más Solos</h3>
+
+      <animated.main className="main-container-ministerios-top" style={containerAnimation}>
+        <div className="carrusel">
+          <Slider {...settings}>
+            <div className="slick-slide">
+              <img
+                src="nunca-mas-solos/ft-1.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("nunca-mas-solos/ft-1.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="nunca-mas-solos/ft-2.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("nunca-mas-solos/ft-2.jpeg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="nunca-mas-solos/ft-3.jpeg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("nunca-mas-solos/ft-3.jpeg")}
+              />
+            </div>
+          </Slider>
+        </div>
+      </animated.main>
+
+      {fullscreenImage && (
+        <div className="fullscreen-modal" onClick={handleCloseFullscreen}>
+          <button className="close-button" onClick={handleCloseFullscreen}>
+            <i className="fa-solid fa-xmark"></i>
+          </button>
+          <img
+            src={fullscreenImage}
+            alt="Fullscreen"
+            className="fullscreen-image"
+          />
+        </div>
+      )}
+
+      <Footer></Footer>
+    </>
+  );
+}
+
+export default Domingos;
+</file>
+
+<file path="src/paginas/ebd.css">
+
+</file>
+
+<file path="src/paginas/ebd.jsx">
+
+</file>
+
+<file path="src/paginas/ev.css">
+.titulo-ev {
+    text-align: center;
+    margin-top: 15vh;
+}
+
+.main-container-ev {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 5vh;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 80px;
+}
+
+.container-img-ev {
+	padding: 15px;
+    border-top: 3px solid #46e5fd;
+	border-bottom: 3px solid #46e5fd;
+    border-radius: 15px;
+}
+
+/* .noticia-video-ev {
+    width: 200px;
+    height: 300px;
+    border-radius: 15px;
+} */
+
+.placa-ev {
+    width: 500px;
+    height: 400px;
+    border-radius: 15px;
+    border-top: 1px solid #000;
+	border-bottom: 1px solid #000;
+    cursor: pointer;
+}
+
+.article-container-ev {
+    width: auto; /* Usamos un ancho relativo */
+    max-width: 800px; /* Limitamos el ancho máximo */
+    height: auto; /* Mantenemos la relación de aspecto */
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+</file>
+
+<file path="src/paginas/ev.jsx">
+import './ev.css';
+import { useState } from 'react';
+import { useSpring, animated } from 'react-spring';
+import Footer from '../components/footer.jsx';
+
+function EspacioVaron() {
+    const [isVisible] = useState(true);
+
+    // Animación de escala para el contenedor de la imagen
+    const containerAnimation = useSpring({
+        from: { transform: 'scale(0)' }, // Escala inicial
+        to: { transform: isVisible ? 'scale(1)' : 'scale(0)' }, // Escala final basada en isVisible
+        config: { tension: 200, friction: 20 } // Configuración de la animación
+    });
+
+    // Estado y funciones para manejar la imagen a pantalla completa
+    const [fullscreenImage, setFullscreenImage] = useState(null);
+
+    const handleFullscreenImage = (imageUrl) => {
+        setFullscreenImage(imageUrl);
+    };
+
+    const handleCloseFullscreen = () => {
+        setFullscreenImage(null);
+    };
+
+    return (
+        <>
+            <h1 className="titulo-ev">Espacio Varón</h1>
+
+            <main className="main-container-ev">
+                <article className='article-container-ev'>
+                    <animated.div className="container-img-ev" style={containerAnimation}>
+                        {/* Agregamos la animación de escala al contenedor */}
+                        <img src="Espacio Varon/placa-ev.jpeg" alt="" className='placa-ev' onClick={() => handleFullscreenImage("Espacio Varon/placa-ev.jpeg")} />
+                    </animated.div>
+                </article>
+            </main>
+
+            {fullscreenImage && (
+                <div className="fullscreen-modal" onClick={handleCloseFullscreen}>
+                    <button className="close-button" onClick={handleCloseFullscreen}>
+                        <i className="fa-solid fa-xmark"></i>
+                    </button>
+                    <img src={fullscreenImage} alt="Fullscreen" className="fullscreen-image" />
+                </div>
+            )}
+
+            <Footer />
+        </>
+    )
+}
+
+export default EspacioVaron;
+</file>
+
+<file path="src/paginas/folleto.jsx">
+function Folleto() {
+	return (
+		<>
+		<h1>Folleto</h1>
+		</>
+	)
+}
+
+export default Folleto;
+</file>
+
+<file path="src/paginas/galeria.css">
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    width: 100%;
+    cursor: pointer;
+}
+
+.titulo-galeria {
+    text-align: center;
+    margin-top: 200px;
+}
+
+.txt-guia-galeria {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 5px;
+}
+
+.column {
+    flex: 25%;
+    padding: 5px;
+}
+
+.column img {
+    margin-top: 5px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.column img:hover {
+    transform: scale(1.05);
+}
+
+.modal {
+    display: block;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+	margin-top: 100px;
+    background-color: rgba(0, 0, 0, 0.5);
+    overflow: auto;
+}
+
+.modal img {
+	width: auto;
+	height: auto;
+	padding: 15px;
+	margin-top: 40px;
+	border-radius: 10px;
+    transition: 0.3s;
+    z-index: 100;
+}
+
+.modal img:hover {
+    transform: scale(1.1);
+    z-index: 100;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 800px;
+    max-height: 80%;
+}
+
+.close {
+    font-size: 20px;
+    padding: 10px;
+    border-radius: 100%;
+    background-color: rgb(211, 210, 210);
+    cursor: pointer;
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    transition: 0.3s;
+}
+
+.icono-descargar {
+    font-size: 20px;
+    padding: 10px;
+    border-radius: 100%;
+    background-color: rgb(211, 210, 210);
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 70px;
+    transition: 0.3s;
+    z-index: 0;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { 
+        transform: scale(1);
+    }
+    50% { 
+        transform: scale(1.2);
+        background-color: #000;
+        color: #fff;
+    }
+    100% { transform: scale(1); }
+}
+
+.icono-descargar:hover, .close:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+
+@media (max-width: 768px) {
+	.column {
+		flex: 100%;
+	}
+    .modal-content {
+        max-width: 100%;
+        max-height: auto;
+    }
+}
+</file>
+
+<file path="src/paginas/galeria.jsx">
+import React, { useState } from 'react';
+import './galeria.css';
+
+import Footer from '../components/footer.jsx';
+
+
+const Galeria = () => {
+    const [fullscreen, setFullscreen] = useState(false);
+    const [selectedImage, setSelectedImage] = useState(null);
+
+    const handleImageClick = (imageUrl) => {
+        setSelectedImage(imageUrl);
+        setFullscreen(true);
+    };
+
+    const handleCloseClick = () => {
+        setFullscreen(false);
+        setSelectedImage(null);
+    };
+
+    const handleDownloadClick = () => {
+        // Crear un enlace temporal
+        const downloadLink = document.createElement('a');
+        downloadLink.href = selectedImage;
+        downloadLink.download = 'imagen'; // Nombre del archivo de descarga (puedes personalizarlo)
+        
+        // Simular un clic en el enlace para iniciar la descarga
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+
+        // Limpiar el enlace temporal
+        document.body.removeChild(downloadLink);
+    };
+
+    return (
+        <>
+            <h1 className="titulo-galeria">Galeria</h1>
+            <p className='txt-guia-galeria'>Si desea descargar una imagen haga clic en ella y luego verá arriba a la derecha un icono para descargarla.</p>
+
+            <div className="row">
+                <div className="column">
+                    <img src="img-1.jpg" alt="" onClick={() => handleImageClick("../public/img-1.jpg")} />
+                    <img src="img-2.png" alt="" onClick={() => handleImageClick("../public/img-2.png")} />
+                    <img src="img-3.jfif" alt="" onClick={() => handleImageClick("../public/img-3.jfif")} />
+                    <img src="img-4.jpg" alt="" onClick={() => handleImageClick("../public/img-4.jpg")} />
+                    <img src="img5.jpg" alt="" onClick={() => handleImageClick("../public/img5.jpg")} />
+                </div>
+                <div className="column">
+                <img src="img-1.jpg" alt="" onClick={() => handleImageClick("../public/img-1.jpg")} />
+                    <img src="img-2.png" alt="" onClick={() => handleImageClick("../public/img-2.png")} />
+                    <img src="img-3.jfif" alt="" onClick={() => handleImageClick("../public/img-3.jfif")} />
+                    <img src="img-4.jpg" alt="" onClick={() => handleImageClick("../public/img-4.jpg")} />
+                    <img src="img5.jpg" alt="" onClick={() => handleImageClick("../public/img5.jpg")} />
+                </div>
+                <div className="column">
+                <img src="../public/img-1-jpg" alt="" onClick={() => handleImageClick("../public/img-1.jpg")} />
+                    <img src="img-2.png" alt="" onClick={() => handleImageClick("../public/img-2.png")} />
+                    <img src="img-3.jfif" alt="" onClick={() => handleImageClick("../public/img-3.jfif")} />
+                    <img src="img-4.jpg" alt="" onClick={() => handleImageClick("../public/img-4.jpg")} />
+                    <img src="img5.jpg" alt="" onClick={() => handleImageClick("../public/img5.jpg")} />
+                </div>
+                <div className="column">
+                <img src="../public/img-1.jpg" alt="" onClick={() => handleImageClick("../public/img-1.jpg")} />
+                    <img src="img-2.png" alt="" onClick={() => handleImageClick("../public/img-2.png")} />
+                    <img src="img-3.jfif" alt="" onClick={() => handleImageClick("../public/img-3.jfif")} />
+                    <img src="img-4.jpg" alt="" onClick={() => handleImageClick("../public//-4.jpg")} />
+                    <img src="img5.jpg" alt="" onClick={() => handleImageClick("../public/img5.jpg")} />
+                </div>
+            </div>
+
+            {fullscreen && selectedImage && (
+            <div className="modal" onClick={handleCloseClick}>
+                <span className="close" onClick={handleCloseClick}><i class="fa-solid fa-xmark"></i></span>
+                <img className="modal-content" src={selectedImage} alt="fullscreen" />
+                <i className="fa-solid fa-download icono-descargar" onClick={handleDownloadClick}></i>
+            </div>
+            )}
+
+            <Footer></Footer>
+        </>
+    );
+}
+
+export default Galeria;
+</file>
+
+<file path="src/paginas/jov-ados.css">
+.titulo-jov-ados {
+	text-align: center;
+	margin-top: 130px;
+}
+
+.txt-reuniones {
+	text-align: center;
+}
+
+.actividades-titulo {
+	text-align: center;
+	margin-top: -80px;
+}
+</file>
+
+<file path="src/paginas/jov-ados.jsx">
+import "./jov-ados.css";
+
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
+import Footer from "../components/footer.jsx";
+
+import { useSpring, animated } from 'react-spring';
+
+import { useState, useEffect } from "react";
+
+function JovenesYAdolescentes() {
+  // SETTINGS SLIDER
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    pauseOnHover: false,
+    variableWidth: false,
+    centerMode: true,
+    centerPadding: "0",
+  };
+
+  const [fullscreenImage, setFullscreenImage] = useState(null);
+
+  const handleFullscreenImage = (imageUrl) => {
+    setFullscreenImage(imageUrl);
+  };
+
+  const handleCloseFullscreen = () => {
+    setFullscreenImage(null);
+  };
+
+  const [isVisible, setIsVisible] = useState(false);
+  const [isSliderVisible, setIsSliderVisible] = useState(false);
+
+  useEffect(() => {
+    setIsSliderVisible(true);
+  }, []);
+
+  const containerAnimation = useSpring({
+    from: { transform: 'scale(0)' },
+    to: { transform: isSliderVisible ? 'scale(1)' : 'scale(0)' },
+    config: { tension: 200, friction: 20 }
+  });
+
+  useEffect(() => {
+    const handleVisibility = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          setIsVisible(true);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(handleVisibility, {
+      threshold: 0.5,
+    });
+
+    const section = document.querySelector(".container-noticias-2");
+    if (section) {
+      observer.observe(section);
+    }
+
+    return () => {
+      if (section) {
+        observer.unobserve(section);
+      }
+    };
+  }, []);
+
+  const opacityAnimation = useSpring({
+    opacity: isVisible ? 1 : 0,
+    from: { transform: 'scale(0)' },
+    to: { transform: isVisible ? 'scale(1)' : 'scale(0)' },
+    config: { tension: 200, friction: 20 },
+  });
+
+  return (
+    <>
+      <h1 className="titulo-jov-ados">Jóvenes y Adolescentes</h1>
+
+      <h3 className="txt-reuniones">
+        Reuniones de Jóvenes y Adolescentes todos los Sábados
+      </h3>
+      {/* LOS ESTILOS DE ESTAS IMAGENES VIENEN SUJETOS AL CSS DEL HOME */}
+      <main className="main-container-ministerios">
+        <animated.div className="carrusel" style={containerAnimation}>
+          <Slider {...settings}>
+            <div className="slick-slide">
+              <img
+                src="ados-jov/foto-1.jpg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("ados-jov/foto-1.jpg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="ados-jov/foto-2.jpg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("ados-jov/foto-2.jpg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="ados-jov/foto-3.jpg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("ados-jov/foto-3.jpg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="ados-jov/foto-4.jpg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("ados-jov/foto-4.jpg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="ados-jov/foto-5.jpg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("ados-jov/foto-5.jpg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="ados-jov/foto-6.jpg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("ados-jov/foto-6.jpg")}
+              />
+            </div>
+            <div className="slick-slide">
+              <img
+                src="ados-jov/foto-7.jpg"
+                alt=""
+                className="img-slider"
+                onClick={() => handleFullscreenImage("ados-jov/foto-7.jpg")}
+              />
+            </div>
+          </Slider>
+        </animated.div>
+      </main>
+
+
+
+      {/* <h1 className="actividades-titulo">Próximas Actividades</h1>
+      <animated.div className="container-noticias-2" style={opacityAnimation}>
+        <article className="article-container-2">
+          <div className="container-img">
+            <img
+              src="ados-jov/proximas-actividades/actividad-ados.jpg"
+              alt=""
+              className="img-noticias"
+              onClick={() => handleFullscreenImage("ados-jov/proximas-actividades/actividad-ados.jpg")}
+            />
+            <h4 className="titulo-texto-noticias">
+              Actividad de Jóvenes y Adolescentes
+            </h4>
+            <p className="texto-noticias">
+              Sábado 23 de Marzo
+              <br />a partir de las
+              <b className="txt-horario-noticia"> 16:00hs</b>
+            </p>
+          </div>
+        </article>
+      </animated.div> */}
+
+      {fullscreenImage && (
+        <div className="fullscreen-modal" onClick={handleCloseFullscreen}>
+          <button className="close-button" onClick={handleCloseFullscreen}>
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <img
+            src={fullscreenImage}
+            alt="Fullscreen"
+            className="fullscreen-image"
+          />
+        </div>
+      )}
+
+      <Footer></Footer>
+    </>
+  );
+}
+
+export default JovenesYAdolescentes;
+</file>
+
+<file path="src/paginas/oracion.css">
+.titulo-oracion {
+	margin-top: 130px;
+    text-align: center;
+}
+
+.subtitulo {
+	font-size: 20px;
+	text-align: center;
+}
+
+.container-agradecimiento {
+	height: 80vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.texto-agradecimiento {
+	text-align: center;
+	font-size: 30px;
+	font-weight: bold;
+	margin-top: 130px;
+}
+
+.icon-corazon {
+	color: rgb(255, 0, 0);
+}
+
+.formulario {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.campo {
+    margin-bottom: 1rem;
+}
+
+.etiqueta {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.entrada {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+	border-radius: 10px;
+	resize: none;
+	outline: none;
+}
+
+.mensaje {
+	height: 80px;
+}
+
+.error {
+    color: red;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+}
+
+.boton {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+	font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: #0056b3;
+}
+
+@media screen and (max-width: 768px) {
+	.formulario {
+		width: 80%;
+	}
+}
+
+.link-pedidos {
+    font-weight: bold;
+}
+</file>
+
+<file path="src/paginas/oracion.jsx">
+import { useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
+import "./oracion.css";
+
+import Footer from "../components/footer.jsx";
+
+function PedidosDeOracion() {
+  const [state, handleSubmit] = useForm("xkndvqaa");
+  const [pedidosOracion, setPedidosOracion] = useState([]);
+
+  const handleFormSubmit = async (event) => {
+    const formData = new FormData(event.target);
+    const nuevoPedido = formData.get("message");
+
+    setPedidosOracion([...pedidosOracion, nuevoPedido]);
+
+    await handleSubmit(event);
+  };
+
+  if (state.succeeded) {
+    return (
+      <>
+        <div className="container-agradecimiento">
+          <p className="texto-agradecimiento">
+            ¡Gracias por enviarnos tu motivo de oración! <br />
+            Lo tendremos en cuenta y vamos a estar orando.
+            <i className="fa-solid fa-heart icon-corazon"></i>
+          </p>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <h1 className="titulo-oracion">Motivos de Oración</h1>
+
+      <main>
+        <h3 className="subtitulo">Podés dejarnos tu motivo de oración</h3>
+        <form onSubmit={handleFormSubmit} className="formulario">
+          <div className="campo">
+            <label htmlFor="email" className="etiqueta">
+              Si lo deseas, ingresá tu nombre o email para que podamos
+              conocerte. <br />
+              <b>(No es obligatorio)</b> <br />
+              El pedido será subido a: <a href="https://icevtl.com/ListaDePedidos" target="_blank" className="link-pedidos">icevtl.com/ListaDePedidos</a> <br />
+              Para posteriormente anunciarlo el <b>Viernes a las 20:00hs</b> en la <b>Reunión de Oración.</b>
+            </label>
+            <input
+              id="email"
+              type="text"
+              name="name"
+              placeholder="Ingresá tu nombre o email"
+              className="entrada"
+            />
+            <ValidationError
+              prefix="Email"
+              field="email"
+              errors={state.errors}
+              className="error"
+            />
+          </div>
+          <div className="campo">
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Escribí tu motivo de oración acá"
+              required
+              className="entrada mensaje"
+            />
+            <ValidationError
+              prefix="Message"
+              field="message"
+              errors={state.errors}
+              className="error"
+            />
+          </div>
+          <button type="submit" disabled={state.submitting} className="boton">
+            Enviar
+          </button>
+        </form>
+      </main>
+
+      <Footer></Footer>
+    </>
+  );
+}
+
+export default PedidosDeOracion;
+</file>
+
+<file path="src/paginas/pedidos-lista.css">
+.container-lista {
+	display: flex;
+	justify-content: center;
+	margin-bottom: 50px;
+}
+
+.titulo-lista {
+	text-align: center;
+	margin-top: 130px;
+}
+
+.ol-container-lista {
+	/* position: relative; */
+	width: 80%;
+	/* left: 8%; */
+	line-height: 35px;
+    background-color: rgba(255, 255, 255, 0.4);
+	backdrop-filter: blur(10px);
+	border-top: 3px solid #46e5fd;
+	border-bottom: 3px solid #46e5fd;
+	border-radius: 15px;
+	box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.pedido-oracion {
+	text-align: start;
+}
+
+.texto-enviar-pedido {
+	text-align: center;
+}
+
+.container-button-redireccion {
+	display: flex;
+	justify-content: center;
+}
+
+.button-redireccion {
+	font-size: 18px;
+	font-weight: bold;
+	padding: 10px;
+	background-color:#46e5fd;
+	backdrop-filter: blur(10px);
+	box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+	border-radius: 8px;
+	margin-bottom: 30px;
+	transition: 0.3s;
+}
+
+.button-redireccion:hover {
+	transform: scale(1.08);
+	background-color: #000;
+	color: #fff;
+}
+</file>
+
+<file path="src/paginas/pedidos-lista.jsx">
+import React, { useEffect } from "react";
+import "./pedidos-lista.css";
+import Footer from "../components/footer";
+
+import { Link } from "react-router-dom";
+
+function ListaDePedidos() {
+  // JSON con los datos de los pedidos de oración
+  const pedidosOracion = [
+    {
+      Nombre: "Carlos Laffitte",
+      "Pedido de Oracion":
+        "El compromiso en el servicio/comunión con Dios y con la obra local. Que haya entusiasmo por todas las actividades programadas, en especial con el próximo campamento Asociarnos con los más necesitados y con los que tienen dificultades para trasladarse a los cultos Orar por Rita y su familia; por Walter Curumilla, por Lila, Eze, Lidia; Laura; Amanda;. Por los ancianos de edad. Por el despeje definitivo del SUM. Que se pueda concretar la venta de los fierros apilados",
+    },
+    {
+      Nombre: "Diana",
+      "Pedido de Oracion": "Por ezequias y sus papás",
+    },
+  ];
+
+  // useEffect(() => {
+  //   // Verificar si el navegador soporta notificaciones
+  //   if ('Notification' in window) {
+  //     // Pedir permiso para enviar notificaciones
+  //     Notification.requestPermission();
+  //   }
+  // }, []);
+
+  // const handleNotificationClick = () => {
+  //   // Redirigir a la URL al hacer clic en la notificación
+  //   window.open("https://icevtl.com/ListaDePedidos", "_blank");
+  // };
+
+  // const sendNotification = () => {
+  //   // Verificar si el permiso para enviar notificaciones está concedido
+  //   if (Notification.permission === 'granted') {
+  //     // Crear y mostrar la notificación
+  //     const notification = new Notification("Te recordamos que puedes enviarnos tu pedido de oración o enviar uno de otra persona. ¡Lo vamos a tener en cuenta!");
+  //     notification.onclick = handleNotificationClick;
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   // Enviar la notificación cada 10 segundos si el permiso está concedido
+  //   const intervalId = setInterval(() => {
+  //     sendNotification();
+  //   }, 10000);
+
+  //   return () => {
+  //     clearInterval(intervalId);
+  //   };
+  // }, []);
+
+  return (
+    <>
+      <h1 className="titulo-lista">Lista de Pedidos de Oración</h1>
+      <div className="container-lista">
+        <ol className="ol-container-lista">
+          {/* Mapeamos sobre los datos del JSON para renderizar cada pedido de oración */}
+          {pedidosOracion.map((pedido, index) => (
+            <li key={index}>
+              {/* Mostramos el nombre y el pedido de oración */}
+              <strong className="pedido-oracion">
+                {pedido.Nombre}: <br />{" "}
+              </strong>
+              {pedido["Pedido de Oracion"]}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <h2 className="texto-enviar-pedido">
+        Podés enviarnos tu pedido de oración acá:
+      </h2>
+      <div className="container-button-redireccion">
+        <Link to={"/PedidosDeOracion"} className="button-redireccion">
+          Enviar Pedido de Oración
+        </Link>
+      </div>
+      <Footer></Footer>
+    </>
+  );
+}
+
+export default ListaDePedidos;
+</file>
+
+<file path="src/paginas/problemas.css">
+.title-problemas {
+    text-align: center;
+    margin-top: 130px;
+}
+
+.subtitulo {
+    padding: 10px;
+}
+
+.main-problemas {
+    position: absolute;
+    left: 29%;
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.button-problemas {
+    width: 120px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.button-problemas:hover {
+    background-color: #0056b3;
+}
+
+/* Media queries para hacer la página responsive */
+
+@media (max-width: 1220px) {
+    .main-problemas {
+        left: 20%;
+        width: 60%;
+    }
+	.title-problemas {
+        margin-top: 20%;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-problemas {
+        left: 10%;
+        width: 80%;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-problemas {
+        margin-top: 30%;
+    }
+
+    .main-problemas {
+        position: relative;
+        left: 0;
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .button-problemas {
+        /* width: 100%; */
+		margin-bottom: 30px;
+    }
+}
+</file>
+
+<file path="src/paginas/problemas.jsx">
+import React from "react";
+import { useForm, ValidationError } from "@formspree/react";
+import "./problemas.css";
+import Footer from "../components/footer";
+
+function reportProblems() {
+  const [state, handleSubmit] = useForm("xdoqvrnj");
+
+  if (state.succeeded) {
+    return (
+      <div className="container-agradecimiento">
+        <p className="texto-agradecimiento">
+          ¡Gracias por informarnos sobre el problema! <br />
+          Lo revisaremos a la brevedad.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <h1 className="title-problemas">Reportar Problemas</h1>
+      <main className="main-problemas">
+        <h3 className="subtitulo">
+          Por favor, describe el problema o error que encontraste
+        </h3>
+        <form onSubmit={handleSubmit} className="formulario">
+          <div className="campo">
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Escribe el problema o error acá"
+              required
+              className="entrada mensaje"
+            />
+            <ValidationError
+              prefix="Message"
+              field="message"
+              errors={state.errors}
+              className="error"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={state.submitting}
+            className="button-problemas"
+          >
+            Enviar
+          </button>
+        </form>
+      </main>
+    </div>
+  );
+}
+
+export default reportProblems;
+</file>
+
+<file path="src/paginas/prueba.css">
+.button-prueba {
+	margin-top: 200px;
+}
+</file>
+
+<file path="src/paginas/prueba.jsx">
+import axios from "axios";
+
+import './prueba.css';
+
+
+
+const Prueba = () => {
+const handlePrueba = async ()=>{
+	const respuesta = await axios.get("https://icevtl.com:3113/backend")
+	.then(response =>{
+		console.log(respuesta)
+		console.log(response.data)
+	})
+}
+    return (
+		<>
+<button onClick={handlePrueba} className="button-prueba">prueba -10</button>
+</>
+    )
+}
+
+export default Prueba;
+</file>
+
+<file path="src/paginas/reu-fem.css">
+.titulo-reu-fem {
+	text-align: center;
+	margin-top: 130px;
+}
+</file>
+
+<file path="src/paginas/reu-fem.jsx">
+import './reu-fem.css';
+
+import Footer from '../components/footer.jsx';
+
+import { useSpring, animated } from 'react-spring';
+
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+
+import { useState } from 'react';
+
+function ReunionFemenina() {
+	// SETTINGS SLIDER
+	const settings = {
+		dots: true,
+		infinite: true,
+		speed: 500,
+		slidesToShow: 1,
+		slidesToScroll: 1,
+		autoplay: true,
+		autoplaySpeed: 3000,
+		pauseOnHover: false,
+		variableWidth: false,
+		centerMode: true,
+		centerPadding: '0',
+};
+
+const [fullscreenImage, setFullscreenImage] = useState(null);
+
+const handleFullscreenImage = (imageUrl) => {
+    setFullscreenImage(imageUrl);
+};
+
+const handleCloseFullscreen = () => {
+	setFullscreenImage(null);
+};
+
+const [isVisible] = useState(true);
+
+// Animación de escala para el contenedor de la imagen
+const containerAnimation = useSpring({
+	from: { transform: 'scale(0)' }, // Escala inicial
+	to: { transform: isVisible ? 'scale(1)' : 'scale(0)' }, // Escala final basada en isVisible
+	config: { tension: 200, friction: 20 } // Configuración de la animación
+});
+
+	return (
+		<>
+		<h1 className="titulo-reu-fem">Reunión Femenina</h1>
+		{/* LOS ESTILOS DE ESTAS IMAGENES VIENEN SUJETOS AL CSS DEL HOME */}
+		<main className="main-container-ministerios" >
+				<animated.div className="carrusel" style={containerAnimation}>
+					<Slider {...settings}>
+						<div className='slick-slide'>
+							<img src="actividad-femenina/foto-2.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("actividad-femenina/foto-2.jpeg")}/>
+						</div>
+						<div className='slick-slide'>
+							<img src="actividad-femenina/foto-3.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("actividad-femenina/foto-3.jpeg")}/>
+						</div>
+						<div className='slick-slide'>
+							<img src="actividad-femenina/foto-4.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("actividad-femenina/foto-4.jpeg")}/>
+						</div>
+						<div className='slick-slide'>
+							<img src="actividad-femenina/foto-5.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("actividad-femenina/foto-5.jpeg")}/>
+						</div>
+					</Slider>
+				</animated.div>
+			</main>
+			
+			{fullscreenImage && (
+			<div className="fullscreen-modal" onClick={handleCloseFullscreen}>
+				<button className="close-button" onClick={handleCloseFullscreen}>
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+				<img src={fullscreenImage} alt="Fullscreen" className="fullscreen-image" />
+			</div>
+    )}
+
+	<Footer></Footer>
+		</>
+	)
+}
+
+export default ReunionFemenina;
+</file>
+
+<file path="src/paginas/viernes.css">
+.titulo-viernes {
+	text-align: center;
+	margin-top: 130px;
+}
+</file>
+
+<file path="src/paginas/viernes.jsx">
+import './viernes.css';
+
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+
+import { useSpring, animated } from 'react-spring';
+
+import Footer from '../components/footer.jsx';
+
+import { useState } from 'react';
+
+function Viernes() {
+	// SETTINGS SLIDER
+	const settings = {
+		dots: true,
+		infinite: true,
+		speed: 500,
+		slidesToShow: 1,
+		slidesToScroll: 1,
+		autoplay: true,
+		autoplaySpeed: 3000,
+		pauseOnHover: false,
+		variableWidth: false,
+		centerMode: true,
+		centerPadding: '0',
+};
+
+const [fullscreenImage, setFullscreenImage] = useState(null);
+
+const handleFullscreenImage = (imageUrl) => {
+    setFullscreenImage(imageUrl);
+};
+
+const handleCloseFullscreen = () => {
+	setFullscreenImage(null);
+};
+
+const [isVisible] = useState(true);
+
+// Animación de escala para el contenedor de la imagen
+const containerAnimation = useSpring({
+	from: { transform: 'scale(0)' }, // Escala inicial
+	to: { transform: isVisible ? 'scale(1)' : 'scale(0)' }, // Escala final basada en isVisible
+	config: { tension: 200, friction: 20 } // Configuración de la animación
+});
+
+	return (
+		<>
+		<h1 className="titulo-viernes">Reunión de oración y estudio de la Palabra</h1>
+
+		{/* LOS ESTILOS DE ESTAS IMAGENES VIENEN SUJETOS AL CSS DEL HOME */}
+		<main className="main-container-ministerios">
+				<animated.div className="carrusel" style={containerAnimation}>
+					<Slider {...settings}>
+						<div className='slick-slide'>
+							<img src="fotos-domingos/foto-domingo-1.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("fotos-domingos/foto-domingo-1.jpeg")}/>
+						</div>
+						<div className='slick-slide'>
+							<img src="fotos-domingos/foto-domingo-2.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("fotos-domingos/foto-domingo-2.jpeg")}/>
+						</div>
+						<div className='slick-slide'>
+							<img src="fotos-domingos/foto-domingo-3.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("fotos-domingos/foto-domingo-3.jpeg")}/>
+						</div>
+						<div className='slick-slide'>
+							<img src="fotos-domingos/foto-domingo-4.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("fotos-domingos/foto-domingo-4.jpeg")}/>
+						</div>
+						<div className='slick-slide'>
+							<img src="fotos-domingos/foto-domingo-5.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("fotos-domingos/foto-domingo-5.jpeg")}/>
+						</div>
+						<div className='slick-slide'>
+							<img src="fotos-domingos/foto-domingo-6.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("fotos-domingos/foto-domingo-6.jpeg")}/>
+						</div>
+						<div className='slick-slide'>
+							<img src="fotos-domingos/foto-domingo-7.jpeg" alt="" className='img-slider' onClick={() => handleFullscreenImage("fotos-domingos/foto-domingo-7.jpeg")}/>
+						</div>
+					</Slider>
+				</animated.div>
+			</main>
+			
+			{fullscreenImage && (
+			<div className="fullscreen-modal" onClick={handleCloseFullscreen}>
+				<button className="close-button" onClick={handleCloseFullscreen}>
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+				<img src={fullscreenImage} alt="Fullscreen" className="fullscreen-image" />
+			</div>
+    )}
+
+	<Footer></Footer>
+		</>
+	)
+}
+
+export default Viernes;
+</file>
+
+<file path="src/App.css">
+
+</file>
+
+<file path="src/main.jsx">
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+import { BrowserRouter } from 'react-router-dom';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+)
+</file>
+
+<file path=".eslintrc.cjs">
+module.exports = {
+  root: true,
+  env: { browser: true, es2020: true },
+  extends: [
+    'eslint:recommended',
+    'plugin:react/recommended',
+    'plugin:react/jsx-runtime',
+    'plugin:react-hooks/recommended',
+  ],
+  ignorePatterns: ['dist', '.eslintrc.cjs'],
+  parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+  settings: { react: { version: '18.2' } },
+  plugins: ['react-refresh'],
+  rules: {
+    'react/jsx-no-target-blank': 'off',
+    'react-refresh/only-export-components': [
+      'warn',
+      { allowConstantExport: true },
+    ],
+  },
+}
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path=".htaccess">
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+</file>
+
+<file path="README.md">
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+</file>
+
+<file path="vite.config.js">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react-swc'
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+</file>
+
+<file path="src/paginas/himnoss.css">
+.container-letra-himno {
+	width: 90%;
+	text-align: center;
+	margin-top: 30px;
+	background-color: rgba(255, 255, 255, 0.4);
+	backdrop-filter: blur(10px);
+	border-top: 3px solid #46e5fd;
+	/* border-top-left-radius: 15px;
+	border-top-right-radius: 15px; */
+	border-radius: 15px;
+}
+
+.himno {
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+.himno:hover {
+	transform: scale(1.1);
+	color: #46e5fd;
+}
+
+.letra-himno {
+	font-size: 20px;
+	line-height: 35px;
+	padding: 20px;
+}
+
+.titulo-himno {
+	width: 80%;
+	margin-top: -20px;
+	margin: -20px auto;
+	margin-bottom: 20px;
+}
+
+.title-lista-himnos {
+	text-align: center;
+}
+
+.lista-himnos {
+	width: 80%;
+	text-align: center;
+	margin-top: 30px;
+	background-color: rgba(255, 255, 255, 0.4);
+	backdrop-filter: blur(10px);
+	border-top: 3px solid #46e5fd;
+	/* border-top-left-radius: 15px;
+	border-top-right-radius: 15px; */
+	border-radius: 15px;
+	margin-left: -30px;
+	margin-bottom: 100px;
+}
+
+.button-cambiar-himnos {
+	width: 130px;
+	height: 45px;
+	margin-top: 20px;
+	border: none;
+	border-bottom: 3px solid #46e5fd;
+	border-radius: 5px;
+	font-size: 18px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+.button-cambiar-himnos:hover {
+	transform: scale(1.05);
+	height: 42px;
+	border-bottom: 5px solid #46e5fd;
+}
+
+.container-px-letra {
+	text-align: center;
+	margin-top: 30px;
+}
+
+.txt-tamaño-letra {
+	font-size: 18px;
+	font-weight: bold;
+}
+
+.container-pagination {
+	width: 50%;
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin: 0px auto;
+	transform: translateY(65px);
+}
+
+.pagination-button {
+	width: 30px;
+	height: 30px;
+	border: none;
+	border-radius: 8px;
+	background-color: #d7d7d7;
+	font-size: 18px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.pagination-button-active {
+	width: 30px;
+	height: 30px;
+	border: none;
+	background-color: #000;
+	border-radius: 10px;
+	color: azure;
+}
+</file>
+
+<file path="src/paginas/ministerios.jsx">
+import React from "react";
+import { Link } from "react-router-dom";
+import { useSpring, animated } from "react-spring";
+import { useInView } from "react-intersection-observer";
+import "./ministerios.css";
+import Footer from "../components/footer.jsx";
+
+const Ministerios = () => {
+  const tableAnimation = useSpring({
+    opacity: 1,
+    from: { opacity: 0 },
+    delay: 400,
+  });
+
+  const createOpacityAnimation = () => {
+    const [ref, inView] = useInView({
+      triggerOnce: false, // Permite que el observador se dispare cada vez que el elemento entra y sale de la vista
+      threshold: 0.1,
+    });
+
+    const animation = useSpring({
+      opacity: inView ? 1 : 0,
+      config: { tension: 120, friction: 14 },
+    });
+
+    return { ref, style: animation };
+  };
+
+  const lunesAnim = createOpacityAnimation();
+  const martesAnim = createOpacityAnimation();
+  const miercolesAnim = createOpacityAnimation();
+  const juevesAnim = createOpacityAnimation();
+  const viernesAnim = createOpacityAnimation();
+  const sabadoAnim = createOpacityAnimation();
+  const domingoAnim = createOpacityAnimation();
+
+  return (
+    <>
+      <div className="container">
+        <div className="container-info-ministerios">
+          <animated.h1 style={tableAnimation} className="titulo-ministerios">
+            <b className="underline-titulo">Ministerios</b>
+          </animated.h1>
+          <p className="texto-informativo-ministerios texto-general">
+            Acá vas a encontrar nuestras actividades organizadas en cada día de
+            la semana. <br /> Al hacer clic en ellas podrás ver información más
+            detallada acerca de cada una y fotos
+          </p>
+        </div>
+        <animated.div
+          className="container-lunes containers-dias"
+          ref={lunesAnim.ref}
+          style={lunesAnim.style}
+        >
+          <h1 className="dia-ministerios">
+            <b className="underline-titulo">Lunes</b>
+          </h1>
+          <Link to="/AVI" className="links-ministerios">
+            <u>Adicciones VS Vida 20:00hs</u>
+          </Link>
+        </animated.div>
+
+        <animated.div
+          className="container-martes containers-dias"
+          ref={martesAnim.ref}
+          style={martesAnim.style}
+        >
+          <h1 className="dia-ministerios martes">
+            <b className="underline-titulo">Martes</b>
+          </h1>
+          <Link to="/ReunionFemenina" className="links-ministerios">
+            <u>Reunión Femenina 18:00hs</u>
+          </Link>
+        </animated.div>
+
+        <animated.div
+          className="container-miercoles containers-dias"
+          ref={miercolesAnim.ref}
+          style={miercolesAnim.style}
+        >
+          <h1 className="dia-ministerios">
+            <b className="underline-titulo">Miércoles</b>
+          </h1>
+          <Link to="/AVI" className="links-ministerios">
+            <u>Adicciones VS Vida 20:00hs</u>
+          </Link>
+        </animated.div>
+
+        <animated.div
+          className="container-jueves containers-dias"
+          ref={juevesAnim.ref}
+          style={juevesAnim.style}
+        >
+          <h1 className="dia-ministerios jueves">
+            <b className="underline-titulo ">Jueves</b>
+          </h1>
+          <Link to="/EspacioVaron" className="links-ministerios">
+            <u>Espacio Varón 20:00hs</u>
+          </Link>
+        </animated.div>
+
+        <animated.div
+          className="container-viernes containers-dias"
+          ref={viernesAnim.ref}
+          style={viernesAnim.style}
+        >
+          <h1 className="dia-ministerios">
+            <b className="underline-titulo">Viernes</b>
+          </h1>
+          <Link to="/Viernes" className="links-ministerios">
+            <u>Reunión de Oración y Estudio 20:00hs</u>
+          </Link>
+        </animated.div>
+
+        <animated.div
+          className="container-sabado containers-dias"
+          ref={sabadoAnim.ref}
+          style={sabadoAnim.style}
+        >
+          <h1 className="dia-ministerios sabado">
+            <b className="underline-titulo">Sábado</b>
+          </h1>
+          <Link to="/JovenesYAdolescentes" className="links-ministerios">
+            <u>Actividad de Jóvenes y Adolescentes 19:00hs</u>
+          </Link>
+        </animated.div>
+
+        <animated.div
+          className="container-domingo containers-dias"
+          ref={domingoAnim.ref}
+          style={domingoAnim.style}
+        >
+          <h1 className="dia-ministerios domingo">
+            <b className="underline-titulo">Domingo</b>
+          </h1>
+          <Link to="/Domingos" className="links-ministerios">
+            <u className="links-domingo">
+              Cena del Señor 9:30hs
+              <br />
+              Predicación el Evangelio 11:30hs
+              <br />
+              Escuela Bíblica Dominical 11:30hs
+              <br />
+              Actividad de Matrimonios +10 y -10. 14:00hs
+              <br />
+              Nunca más Solos
+            </u>
+          </Link>
+        </animated.div>
+      </div>
+      <div className="container-footer-min">
+        <Footer></Footer>
+      </div>
+    </>
+  );
+};
+
+export default Ministerios;
+</file>
+
+<file path="src/index.css">
+/* body { */
+	/* background-color: #eeeeee; */
+	/* background-image: url("../public/916.jpg"); */
+	/* background-image: url("/background/background-pagina.jpg");
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-attachment: fixed;
+	background-size: cover;
+} */
+
+/* @media (max-width: 768px) {
+	.titulo-ev, .titulo-viernes,
+	.titulo-jov-ados, .titulo-avi,
+	.titulo-domingos, .container,
+	.titulo-cancionero, .titulo-contacto,
+	.titulo-galeria {
+		margin-top: 130px;
+	}
+} */
+</file>
+
+<file path="src/paginas/Campamento.css">
+/* Estilos generales del formulario */
+.registro-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 110px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  max-width: 600px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.registro-confirmacion {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.titulo-registro {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.formulario-registro {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.campo-registro {
+  margin-bottom: 15px;
+}
+
+.label-campo {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.input-campo {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  transition: border 0.3s ease;
+}
+
+.input-campo:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.boton-enviar {
+  padding: 12px;
+  font-size: 1.1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.boton-enviar:hover {
+  background-color: #0056b3;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Estilos para el campo de fecha */
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.react-datepicker__input-container input {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  transition: border 0.3s ease;
+}
+
+.react-datepicker__input-container input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+  .registro-container {
+    padding: 15px;
+    max-width: 100%;
+  }
+
+  .titulo-registro {
+    font-size: 1.5rem;
+  }
+
+  .formulario-registro {
+    width: 100%;
+  }
+}
+</file>
+
+<file path="src/paginas/ministerios.css">
+.container {
+  width: 100%;
+  /* height: 145vh; */
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-top: 130px;
+}
+
+.container-info-ministerios {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.dia-ministerios {
+  text-align: center;
+}
+
+.underline-titulo {
+  border-bottom: 3px solid #46e5fd;
+}
+
+.links-ministerios {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.links-domingo {
+  line-height: 1.8;
+}
+
+.containers-dias {
+  width: 95%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: rgb(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+  transition: 0.3s;
+}
+
+.containers-dias:hover {
+  transform: scale(1.02);
+  border-radius: 15px;
+  background-color: rgb(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+@media screen and (max-height: 900px) {
+  .container {
+    margin-bottom: 50vh;
+  }
+}
+
+@media screen and (max-height: 800px) {
+  .container {
+    margin-bottom: 90vh;
+  }
+  .containers-dias {
+    /* margin-right: 20px; */
+  }
+}
+
+@media screen and (max-height: 600px) {
+  .container {
+    margin-bottom: 180vh;
+  }
+}
+
+@media screen and (max-height: 400px) {
+  .container {
+    margin-bottom: 16vh;
+  }
+}
+</file>
+
+<file path="src/components/footer.css">
+.footer {
+  width: 100%;
+  background: var(--bg-secondary);
+  padding: 120px 8% 50px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+  /* IMPORTANTE: stack vertical puro */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== CAJÓN ROJO (ARRIBA) ========== */
+
+.footer-brand-top {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  padding-bottom: 70px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.footer-brand-top img {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.footer-brand-text h2 {
+  color: var(--primary);
+  font-size: 3.2rem;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.footer-brand-text p {
+  max-width: 520px;
+  color: var(--brown);
+  line-height: 1.8;
+}
+
+/* ========== CAJÓN AZUL (MEDIO) ========== */
+
+.footer-info {
+  padding: 70px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 60px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-column h3 {
+  color: var(--brown);
+  font-size: 1.3rem;
+  margin-bottom: 32px;
+}
+
+.footer-column a,
+.footer-column p {
+  text-decoration: none;
+  color: var(--text);
+  margin-bottom: 20px;
+  line-height: 1.7;
+  transition: 0.3s;
+}
+
+.footer-column a:hover {
+  color: var(--primary);
+}
+
+/* ========== CAJÓN AMARILLO (ABAJO DEL TODO) ========== */
+/* Este es el cambio clave: ya NO usa space-between, sino que es un contenedor independiente */
+
+.footer-bottom {
+  padding-top: 40px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+
+  /* Esto hace que el copyright y el botón estén juntos a la derecha */
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 32px;
+}
+
+.footer-bottom p {
+  color: var(--brown);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.footer-live-btn {
+  text-decoration: none;
+  background: var(--primary);
+  color: #fff;
+  padding: 16px 32px;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: 0.3s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.footer-live-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 1000px) {
+  .footer-brand-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-brand-text h2 {
+    font-size: 2.4rem;
+  }
+
+  .footer-info {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .footer {
+    padding: 90px 8% 40px;
+  }
+
+  .footer-info {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  /* En móvil: copyright arriba, botón abajo, pero siempre dentro del cajón amarillo */
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+  }
+}
+</file>
+
+<file path="src/paginas/contacto.css">
+.contact-page {
+  width: 100%;
+  padding-top: 140px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* HERO */
+
+.contact-hero {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  padding: 40px 8% 100px;
+}
+
+.contact-tag {
+  letter-spacing: 4px;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.contact-title {
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--primary);
+  margin: 24px 0;
+}
+
+.contact-description {
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: var(--brown);
+  margin-bottom: 40px;
+}
+
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.primary-contact-btn,
+.secondary-contact-btn,
+.cta-button {
+  height: 56px;
+  padding: 0 30px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.primary-contact-btn,
+.cta-button {
+  background: var(--primary);
+  color: #fff;
+}
+
+.secondary-contact-btn {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.primary-contact-btn:hover,
+.secondary-contact-btn:hover,
+.cta-button:hover {
+  transform: translateY(-2px);
+}
+
+/* GRID */
+
+.contact-grid {
+  width: 100%;
+  padding: 0 8% 120px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.contact-card {
+  background: var(--bg-secondary);
+  padding: 42px;
+  border-radius: 30px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-label {
+  color: var(--accent);
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+}
+
+.contact-card h3 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin: 18px 0;
+}
+
+.contact-card p {
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.contact-link {
+  text-decoration: none;
+  color: var(--brown);
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+.contact-link:hover {
+  color: var(--primary);
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  text-decoration: none;
+  color: var(--text);
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* MAP */
+
+.map-section {
+  padding: 0 8% 120px;
+}
+
+.map-container {
+  overflow: hidden;
+  border-radius: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+}
+
+.map-iframe {
+  width: 100%;
+  height: 600px;
+  border: none;
+}
+
+/* CTA */
+
+.contact-cta {
+  padding: 0 8% 140px;
+  text-align: center;
+}
+
+.contact-cta h2 {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.contact-cta p {
+  color: var(--brown);
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+
+.cta-button {
+  width: fit-content;
+  margin: auto;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-title {
+    font-size: 3rem;
+  }
+  .contact-card h3 {
+    font-size: 1.6rem;
+  }
+  .map-iframe {
+    height: 450px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-page {
+    padding-top: 120px;
+  }
+  .contact-title {
+    font-size: 2.5rem;
+  }
+  .contact-description {
+    font-size: 1rem;
+  }
+  .contact-card {
+    padding: 32px;
+  }
+  .contact-cta h2 {
+    font-size: 2.2rem;
+  }
+}
+</file>
+
+<file path="src/paginas/contacto.jsx">
+import "./contacto.css";
+import Footer from "../components/footer.jsx";
+
+function Contacto() {
+  return (
+    <>
+      <main className="contact-page">
+        {/* HERO */}
+
+        <section className="contact-hero">
+          <span className="contact-tag">CONTACTO</span>
+
+          <h1 className="contact-title">Nos encantaría recibirte.</h1>
+
+          <p className="contact-description">
+            Hay un lugar para vos y tu familia.
+            <br />
+            Te esperamos en Vicente López 2113 Sarandí, Avellaneda.
+          </p>
+
+          <div className="contact-buttons">
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Vicente+Lopez+2113+Sarandi+Buenos+Aires"
+              target="_blank"
+              className="primary-contact-btn"
+            >
+              Cómo llegar
+            </a>
+
+            <a
+              href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez"
+              target="_blank"
+              className="secondary-contact-btn"
+            >
+              Ver en vivo
+            </a>
+          </div>
+        </section>
+
+        {/* INFO GRID */}
+
+        <section className="contact-grid">
+          <div className="contact-card">
+            <span className="card-label">DIRECCIÓN</span>
+
+            <h3>Vicente López 2113</h3>
+
+            <p>
+              Sarandí, Avellaneda
+              <br />
+              Buenos Aires, Argentina
+            </p>
+          </div>
+
+          <div className="contact-card">
+            <span className="card-label">HORARIOS</span>
+
+            <h3>Reuniones principales</h3>
+
+            <p>
+              Viernes — 20:00 HS
+              <br />
+              Domingos — 9:30 HS
+            </p>
+          </div>
+
+          <div className="contact-card">
+            <span className="card-label">CONTACTO</span>
+
+            <h3 className="email-text">Email</h3>
+
+            <a
+              href="https://mail.google.com/mail/u/0/#inbox?compose=CllgCJlKnTKrVwZcZcGbHvVXCHKKpVLTtFxdXXmbxxlLvSZlWzLdfCrKJwJBCQrxrtXmTZjgcBB"
+              target="_blank"
+              className="contact-link"
+            >
+              icevtl@gmail.com
+            </a>
+          </div>
+
+          <div className="contact-card">
+            <span className="card-label">REDES</span>
+
+            <h3>Seguinos en</h3>
+
+            <div className="social-links">
+              <a href="https://www.instagram.com/iglesia.vtl/" target="_blank">
+                Instagram
+              </a>
+
+              <a
+                href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez"
+                target="_blank"
+              >
+                YouTube
+              </a>
+
+              <a
+                href="https://www.facebook.com/iglesia.vicentelopez"
+                target="_blank"
+              >
+                Facebook
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* MAP */}
+
+        <section className="map-section">
+          <div className="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1327.552102751343!2d-58.34890559794034!3d-34.669131113851826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a33371e5a6a455%3A0x191540cece4dc22!2sIglesia%20Cristiana%20Evangelica!5e0!3m2!1ses!2sar!4v1710434434486!5m2!1ses!2sar"
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="map-iframe"
+            ></iframe>
+          </div>
+        </section>
+
+        {/* CTA */}
+
+        <section className="contact-cta">
+          <h2>Te esperamos este domingo.</h2>
+
+          <p>Queremos conocerte y compartir juntos un tiempo en comunidad.</p>
+
+          <a
+            href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez"
+            target="_blank"
+            className="cta-button"
+          >
+            Ver transmisiones
+          </a>
+        </section>
+      </main>
+    </>
+  );
+}
+
+export default Contacto;
+</file>
+
+<file path="src/paginas/himnos.jsx">
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+import "./cancionero.css";
+
+const Himnos = () => {
+  const [busqueda, setBusqueda] = useState("");
+  const [resultados, setResultados] = useState([]);
+  const [list, setList] = useState([]);
+  const [letraCoro, setLetraCoro] = useState("");
+  const [titulo, setTitulo] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [tamañoLetra, setTamañoLetra] = useState(16);
+  const [versosRes, setVersosRes] = useState([]);
+  const [err, setErr] = useState(false);
+  const [errMesage, setErrMesage] = useState("");
+  const [titulo2, setTitulo2] = useState("");
+  const [todosLosHimnos, setTodosLosHimnos] = useState([]); // Nuevo estado para guardar todos los himnos
+
+  const itemsPerPage = 50;
+  const navigate = useNavigate();
+
+  // Función para normalizar texto (quitar tildes y convertir a minúsculas)
+  const normalizarTexto = (texto) => {
+    if (!texto) return "";
+    return texto
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  };
+
+  const handleBusqueda = (event) => {
+    setBusqueda(event.target.value);
+  };
+
+  const eliminarDuplicados = (array) => {
+    const seen = new Set();
+
+    return array.filter((item) => {
+      const duplicate = seen.has(item.ID);
+      seen.add(item.ID);
+      return !duplicate;
+    });
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (!busqueda.trim()) {
+      setErrMesage("Por favor, ingrese un término de búsqueda");
+      setErr(true);
+      return;
+    }
+
+    try {
+      // Normalizar el término de búsqueda
+      const busquedaNormalizada = normalizarTexto(busqueda);
+
+      // Buscar localmente en todos los himnos
+      const resultadosBusqueda = todosLosHimnos.filter((himno) => {
+        const tituloNormalizado = normalizarTexto(himno.Titulo);
+        const letraNormalizada = normalizarTexto(himno.Letra || "");
+
+        // Buscar coincidencias en título o letra
+        return (
+          tituloNormalizado.includes(busquedaNormalizada) ||
+          letraNormalizada.includes(busquedaNormalizada)
+        );
+      });
+
+      setErr(false);
+
+      const resultadosUnicos = eliminarDuplicados(resultadosBusqueda);
+
+      if (resultadosUnicos.length > 0) {
+        setTitulo2(resultadosUnicos[0].Titulo);
+      } else {
+        setErrMesage("No se encontraron coincidencias");
+        setErr(true);
+      }
+
+      setResultados(resultadosUnicos);
+    } catch (error) {
+      setErr(true);
+      setErrMesage("Error al buscar himnos");
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const fetchHimnos = async () => {
+      try {
+        const response = await fetch("https://vtl-back.vercel.app/listHimno");
+
+        if (!response.ok) {
+          throw new Error("Error al obtener himnos");
+        }
+
+        const data = await response.json();
+
+        // Cargar todos los himnos completos (con letra) para búsqueda local
+        const himnosCompletos = await Promise.all(
+          data.map(async (himno) => {
+            try {
+              const responseLetra = await fetch(
+                "https://vtl-back.vercel.app/himno",
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({ titulo: himno.Titulo }),
+                },
+              );
+
+              if (responseLetra.ok) {
+                const dataLetra = await responseLetra.json();
+                return {
+                  ...himno,
+                  Letra: dataLetra.letra,
+                };
+              }
+              return himno;
+            } catch (error) {
+              console.error(
+                `Error al obtener letra de ${himno.Titulo}:`,
+                error,
+              );
+              return himno;
+            }
+          }),
+        );
+
+        setTodosLosHimnos(himnosCompletos);
+        setList(data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchHimnos();
+  }, []);
+
+  const handleLetra = async (titulo) => {
+    try {
+      const response = await fetch("https://vtl-back.vercel.app/himno", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ titulo }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Error al obtener himno");
+      }
+
+      const data = await response.json();
+
+      setLetraCoro(data.letra);
+      setTitulo(data.titulo);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handleCoros = () => {
+    navigate("/Coros");
+  };
+
+  const volverAtras = () => {
+    setLetraCoro("");
+    setResultados([]);
+    setErr(false);
+  };
+
+  let versos = [];
+
+  if (letraCoro) {
+    versos = letraCoro.split("\n");
+  }
+
+  useEffect(() => {
+    if (
+      resultados &&
+      resultados.length > 0 &&
+      typeof resultados[0] === "object" &&
+      resultados[0] !== null
+    ) {
+      setVersosRes(resultados[0].Letra ? resultados[0].Letra.split("\n") : []);
+    }
+  }, [resultados]);
+
+  const totalPages = Math.ceil(list.length / itemsPerPage);
+
+  const handleChangePage = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
+
+  const paginatedList = list.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage,
+  );
+
+  const manejarCambioTamaño = (event) => {
+    setTamañoLetra(event.target.value);
+  };
+
+  return (
+    <div className="cancionero-page">
+      {/* HERO */}
+
+      <section className="cancionero-hero">
+        <span className="cancionero-tag">CANCIONERO</span>
+
+        <h1 className="titulo-cancionero">Himnos</h1>
+
+        <p className="cancionero-description">
+          Encuentra rápidamente los himnos, buscando por titulo o letra de la
+          canción. <br /> Por favor, no dejar espacios ni puntos al final de la
+          búsqueda.
+        </p>
+
+        {/* SEARCH */}
+
+        <form onSubmit={handleSubmit} className="search-form">
+          <input
+            type="text"
+            placeholder="Buscar himno..."
+            value={busqueda}
+            onChange={handleBusqueda}
+            className="buscador"
+          />
+
+          <button type="submit" className="search-button">
+            Buscar
+          </button>
+        </form>
+
+        {/* TABS */}
+
+        <div className="cancionero-tabs">
+          <button onClick={handleCoros} className="tab-button">
+            Coros
+          </button>
+
+          <button className="tab-active">Himnos</button>
+        </div>
+      </section>
+
+      {/* ERROR */}
+
+      {err && <div className="error-box">{errMesage}</div>}
+
+      {/* SONG VIEW */}
+
+      {letraCoro ||
+      (resultados.length > 0 &&
+        typeof resultados[0] === "object" &&
+        resultados[0] !== null) ? (
+        <section className="song-view">
+          <div className="song-header">
+            <button onClick={volverAtras} className="back-button">
+              ← Volver
+            </button>
+
+            <div className="font-size-control">
+              <span>A-</span>
+
+              <input
+                type="range"
+                min="10"
+                max="50"
+                value={tamañoLetra}
+                onChange={manejarCambioTamaño}
+              />
+
+              <span>A+</span>
+            </div>
+          </div>
+
+          {resultados.length > 0 ? (
+            resultados.map((coro) => (
+              <div key={coro.ID}>
+                <h2 className="song-title">
+                  {coro.ID} · {coro.Titulo}
+                </h2>
+
+                <div className="song-lyrics">
+                  {(coro.Letra || "").split("\n").map((verso, index) => (
+                    <p
+                      key={`${coro.ID}-${index}`}
+                      style={{
+                        fontSize: `${tamañoLetra}px`,
+                      }}
+                    >
+                      {verso}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            ))
+          ) : (
+            <>
+              <h2 className="song-title">{titulo}</h2>
+
+              <div className="song-lyrics">
+                {versos.map((verso, index) => (
+                  <p
+                    key={`${titulo}-${index}`}
+                    style={{
+                      fontSize: `${tamañoLetra}px`,
+                    }}
+                  >
+                    {verso}
+                  </p>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      ) : (
+        <>
+          {/* LIST */}
+
+          <section className="songs-list">
+            {paginatedList.map((himno) => (
+              <button
+                key={himno.ID}
+                onClick={() => handleLetra(himno.Titulo)}
+                className="song-item"
+              >
+                <div className="song-item-left">
+                  <span className="song-number">
+                    {String(himno.ID).padStart(3, "0")}
+                  </span>
+
+                  <span className="song-name">{himno.Titulo}</span>
+                </div>
+
+                <span className="song-arrow">→</span>
+              </button>
+            ))}
+          </section>
+
+          {/* PAGINATION */}
+
+          <div className="pagination">
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+              (pageNumber) => (
+                <button
+                  key={pageNumber}
+                  onClick={() => handleChangePage(pageNumber)}
+                  className={
+                    pageNumber === currentPage
+                      ? "pagination-active"
+                      : "pagination-button"
+                  }
+                >
+                  {pageNumber}
+                </button>
+              ),
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+export default Himnos;
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="es" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="logo/logo-2026.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Iglesia Cristiana Evangélica de los hermanos libres en Sarandi, Avellaneda, con dirección en Vicente López 2113. Conocé nuestros ministerios, reuniones semanales, predicaciones y actividades para jóvenes, mujeres, hombres, niños y familias. ¡Te esperamos!"
+    />
+
+    <title>ICE VTL - Iglesia Cristiana Evangélica "Vicente López" | en Sarandi</title>
+
+    <!-- SCRIPT FONT AWESOME -->
+
+    <script
+      src="https://kit.fontawesome.com/e81bfff121.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <link rel="stylesheet" href="index.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&family=Inter:wght@300&family=Protest+Riot&family=Teko:wght@300&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "pagina-iglesia",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@formspree/react": "^2.5.1",
+    "axios": "^1.6.7",
+    "lucide-react": "^1.16.0",
+    "react": "^18.2.0",
+    "react-datepicker": "^6.6.0",
+    "react-dom": "^18.2.0",
+    "react-intersection-observer": "^9.10.3",
+    "react-router-dom": "^6.22.1",
+    "react-scroll": "^1.9.0",
+    "react-slick": "^0.30.2",
+    "react-spring": "^9.7.3",
+    "react-typed": "^2.0.12",
+    "slick-carousel": "^1.8.1",
+    "swiper": "^12.1.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.56",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react-swc": "^3.5.0",
+    "eslint": "^8.56.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "vite": "^5.4.14"
+  }
+}
+</file>
+
+<file path="src/paginas/Campa.jsx">
+import React, { useState } from "react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import es from "date-fns/locale/es";
+import "./Campamento.css";
+
+function Campa() {
+  const [nombre, setNombre] = useState("");
+  const [apellido, setApellido] = useState("");
+  const [edad, setEdad] = useState("");
+  const [dni, setDni] = useState("");
+  const [fechaNacimiento, setFechaNacimiento] = useState(null);
+  const [telefono, setTelefono] = useState("");
+  const [esMenor, setEsMenor] = useState(false);
+  const [nombreResponsable, setNombreResponsable] = useState("");
+  const [telefonoResponsable, setTelefonoResponsable] = useState("");
+  const [formularioEnviado, setFormularioEnviado] = useState(false);
+  const [iglesia, setIglesia] = useState(""); // Nuevo estado para la iglesia
+  const [quienInvito, setQuienInvito] = useState(""); // Nuevo estado para quien invitó
+  const [mostrarCampoInvitacion, setMostrarCampoInvitacion] = useState(false); // Estado para mostrar/ocultar el campo adicional
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (
+      !nombre.trim() ||
+      !apellido.trim() ||
+      !edad ||
+      !dni.trim() ||
+      !fechaNacimiento ||
+      !telefono.trim() ||
+      !iglesia ||
+      (esMenor && (!nombreResponsable.trim() || !telefonoResponsable.trim())) ||
+      (iglesia === "Otra" && !quienInvito.trim())
+    ) {
+      alert("Debes completar todos los campos del formulario");
+      return;
+    }
+
+    const formData = {
+      nombre,
+      apellido,
+      edad: parseInt(edad, 10),
+      dni,
+      fechaNacimiento: fechaNacimiento.toISOString().split("T")[0],
+      telefono,
+      esMenor,
+      nombreResponsable: esMenor ? nombreResponsable : null,
+      telefonoResponsable: esMenor ? telefonoResponsable : null,
+      iglesia,
+      quienInvito: iglesia === "Otra" ? quienInvito : null,
+    };
+
+    const makeAPIData = {
+      Nombre: formData.nombre,
+      Apellido: formData.apellido,
+      DNI: formData.dni,
+      "Fecha de Nacimiento": formData.fechaNacimiento,
+      Telefono: formData.telefono,
+      "Telefono del Responsable": formData.telefonoResponsable || "",
+      "¿Quién lo Invitó?": formData.quienInvito || "",
+      "Estado de Pago": "Pendiente", // Puedes ajustar este valor según corresponda
+      edad: parseInt(edad, 10),
+      iglesia,
+    };
+
+    try {
+      const [response1, response2] = await Promise.all([
+        fetch("https://vtl-back.vercel.app/inscripcion", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }),
+        fetch("https://hook.us2.make.com/darva34iuoqp85wmosd8pz7h6xpnv0ln", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(makeAPIData),
+        }),
+      ]);
+
+      if (response1.ok && response2.ok) {
+        setFormularioEnviado(true);
+      } else {
+        alert(
+          "Ocurrió un error al enviar el formulario. Por favor, inténtalo nuevamente más tarde."
+        );
+      }
+    } catch (error) {
+      console.error("Error al enviar el formulario:", error);
+      alert(
+        "Ocurrió un error al enviar el formulario. Por favor, inténtalo nuevamente más tarde."
+      );
+    }
+  };
+
+  const handleEdadChange = (e) => {
+    const nuevaEdad = e.target.value;
+    setEdad(nuevaEdad);
+    setEsMenor(parseInt(nuevaEdad, 10) < 18);
+  };
+
+  const handleIglesiaChange = (e) => {
+    const valorIglesia = e.target.value;
+    setIglesia(valorIglesia);
+    setMostrarCampoInvitacion(valorIglesia === "Otra"); // Mostrar el campo adicional si se selecciona "Otra"
+  };
+
+  return (
+    <div className="registro-container">
+      {formularioEnviado ? (
+        <div className="registro-confirmacion">
+          <h2>¡Formulario enviado correctamente!</h2>
+          <p>Gracias por tu inscripción.</p>
+          <p>
+            Te esperamos el Viernes 28 de Marzo en Vicente López 2113
+            Avellaneda, a las 19hs.
+          </p>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="formulario-registro">
+          <h1 className="titulo-registro">
+            <u>Inscripción Campamento 2025</u>
+          </h1>
+          <div className="campo-registro">
+            <label htmlFor="nombre">Nombre:</label>
+            <input
+              type="text"
+              id="nombre"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              className="input-campo"
+              required
+            />
+          </div>
+          <div className="campo-registro">
+            <label htmlFor="apellido">Apellido:</label>
+            <input
+              type="text"
+              id="apellido"
+              value={apellido}
+              onChange={(e) => setApellido(e.target.value)}
+              className="input-campo"
+              required
+            />
+          </div>
+          <div className="campo-registro">
+            <label htmlFor="edad">Edad:</label>
+            <input
+              type="number"
+              id="edad"
+              value={edad}
+              onChange={handleEdadChange}
+              className="input-campo"
+              required
+            />
+          </div>
+          <div className="campo-registro">
+            <label htmlFor="dni">DNI:</label>
+            <input
+              type="text"
+              id="dni"
+              value={dni}
+              onChange={(e) => setDni(e.target.value)}
+              className="input-campo"
+              required
+            />
+          </div>
+          <div className="campo-registro">
+            <label htmlFor="fechaNacimiento">Fecha de Nacimiento:</label>
+            <DatePicker
+              id="fechaNacimiento"
+              selected={fechaNacimiento}
+              onChange={(date) => setFechaNacimiento(date)}
+              className="input-campo"
+              dateFormat="dd/MM/yyyy"
+              placeholderText="Día/Mes/Año"
+              showYearDropdown
+              showMonthDropdown
+              dropdownMode="select"
+              locale={es}
+              required
+            />
+          </div>
+          <div className="campo-registro">
+            <label htmlFor="telefono">Número de celular:</label>
+            <input
+              type="text"
+              id="telefono"
+              value={telefono}
+              onChange={(e) => setTelefono(e.target.value)}
+              className="input-campo"
+              required
+            />
+          </div>
+          <div className="campo-registro">
+            <label htmlFor="iglesia">¿De qué Iglesia sos?</label>
+            <select
+              id="iglesia"
+              value={iglesia}
+              onChange={handleIglesiaChange}
+              className="input-campo"
+              required
+            >
+              <option value="">Selecciona una opción</option>
+              <option value="Vicente López">Vicente López</option>
+              <option value="Otra">Otra, específicar cual</option>
+            </select>
+          </div>
+          {mostrarCampoInvitacion && (
+            <div className="campo-registro">
+              <label htmlFor="quienInvito">
+                ¿De qué Iglesia sos y quién te invitó?
+              </label>
+              <input
+                type="text"
+                id="quienInvito"
+                value={quienInvito}
+                onChange={(e) => setQuienInvito(e.target.value)}
+                className="input-campo"
+                required
+              />
+            </div>
+          )}
+          {esMenor && (
+            <>
+              <div className="campo-registro">
+                <label htmlFor="nombreResponsable">
+                  Nombre del responsable o tutor:
+                </label>
+                <input
+                  type="text"
+                  id="nombreResponsable"
+                  value={nombreResponsable}
+                  onChange={(e) => setNombreResponsable(e.target.value)}
+                  className="input-campo"
+                  required
+                />
+              </div>
+              <div className="campo-registro">
+                <label htmlFor="telefonoResponsable">
+                  Celular del responsable o tutor:
+                </label>
+                <input
+                  type="text"
+                  id="telefonoResponsable"
+                  value={telefonoResponsable}
+                  onChange={(e) => setTelefonoResponsable(e.target.value)}
+                  className="input-campo"
+                  required
+                />
+              </div>
+            </>
+          )}
+          <button type="submit" className="boton-enviar">
+            Enviar
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}
+
+export default Campa;
+</file>
+
+<file path="src/paginas/cancionero.css">
+.cancionero-page {
+  width: 100%;
+
+  padding: 160px 8% 120px;
+
+  background: var(--bg);
+
+  min-height: 100vh;
+}
+
+/* HERO */
+
+.cancionero-hero {
+  max-width: 800px;
+
+  margin: auto;
+
+  text-align: center;
+
+  margin-bottom: 90px;
+}
+
+.cancionero-tag {
+  letter-spacing: 4px;
+
+  color: var(--accent);
+
+  font-size: 0.85rem;
+}
+
+.titulo-cancionero {
+  font-size: 4rem;
+
+  color: var(--primary);
+
+  margin-top: 18px;
+  margin-bottom: 20px;
+
+  line-height: 1;
+}
+
+.cancionero-description {
+  color: var(--brown);
+
+  line-height: 1.8;
+
+  margin-bottom: 45px;
+}
+
+/* SEARCH */
+
+.search-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  margin-bottom: 32px;
+}
+
+.buscador {
+  width: 100%;
+  max-width: 520px;
+
+  height: 60px;
+
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  border-radius: 18px;
+
+  padding: 0 24px;
+
+  font-size: 1rem;
+
+  background: white;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+.buscador:focus {
+  border-color: var(--accent);
+}
+
+.search-button {
+  height: 60px;
+
+  padding: 0 28px;
+
+  border: none;
+
+  border-radius: 18px;
+
+  background: var(--primary);
+  color: white;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.search-button:hover {
+  transform: translateY(-2px);
+}
+
+/* TABS */
+
+.cancionero-tabs {
+  display: flex;
+  justify-content: center;
+
+  gap: 16px;
+}
+
+.tab-button,
+.tab-active {
+  height: 48px;
+
+  padding: 0 24px;
+
+  border-radius: 999px;
+
+  border: none;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  font-weight: 600;
+}
+
+.tab-active {
+  background: var(--primary);
+  color: white;
+}
+
+.tab-button {
+  background: white;
+  color: var(--text);
+
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* LIST */
+
+.songs-list {
+  width: 100%;
+  max-width: 1100px;
+
+  margin: auto;
+}
+
+.song-item {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 26px 0;
+
+  border: none;
+
+  background: transparent;
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.song-item:hover {
+  padding-left: 12px;
+}
+
+.song-item-left {
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+}
+
+.song-number {
+  color: var(--accent);
+
+  font-size: 0.9rem;
+
+  min-width: 40px;
+
+  text-align: left;
+}
+
+.song-name {
+  font-size: 1.15rem;
+
+  color: var(--text);
+
+  text-align: left;
+}
+
+.song-arrow {
+  color: var(--brown);
+
+  transition: 0.3s;
+}
+
+.song-item:hover .song-arrow {
+  transform: translateX(4px);
+}
+
+/* SONG VIEW */
+
+.song-view {
+  width: 100%;
+  max-width: 850px;
+
+  margin: auto;
+}
+
+.song-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 60px;
+}
+
+.back-button {
+  border: none;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  color: var(--primary);
+
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.font-size-control {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.menos {
+  font-size: 14px;
+}
+
+.mas {
+  font-size: 20px;
+}
+
+.song-title {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 50px;
+  line-height: 1.1;
+}
+
+.song-lyrics {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 70px;
+}
+
+.song-lyrics p {
+  line-height: 1.9;
+  color: var(--text);
+  text-align: left;
+}
+
+/* PAGINATION */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 70px;
+}
+
+.pagination-button,
+.pagination-active {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pagination-button {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.pagination-active {
+  background: var(--primary);
+  color: white;
+}
+
+/* ERROR */
+
+.error-box {
+  width: fit-content;
+
+  margin: 0 auto 40px;
+
+  padding: 18px 26px;
+
+  border-radius: 16px;
+
+  background: rgba(150, 36, 36, 0.08);
+
+  color: var(--primary);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .cancionero-page {
+    padding-top: 140px;
+  }
+
+  .titulo-cancionero {
+    font-size: 2.8rem;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .buscador,
+  .search-button {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .song-item-left {
+    gap: 18px;
+  }
+
+  .song-name {
+    font-size: 1rem;
+  }
+
+  .song-title {
+    font-size: 2.2rem;
+  }
+
+  .song-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+</file>
+
+<file path="src/App.jsx">
+import React from "react";
+// import Nav from "./components/nav.jsx";
+import "./App.css";
+import Navbar from "./components/nav.jsx";
+
+import { Routes, Route } from "react-router-dom";
+
+// CALVE API: AIzaSyAK6-kZIK18LUT0EerYfx2xfVCK23jNWdE
+
+// RUTAS
+
+import Home from "./components/home.jsx";
+// import Galeria from './paginas/galeria.jsx';
+import Ministerios from "./paginas/ministerios.jsx";
+import Contacto from "./paginas/contacto.jsx";
+import AVI from "./paginas/avi.jsx";
+import ReunionFemenina from "./paginas/reu-fem.jsx";
+import EspacioVaron from "./paginas/ev.jsx";
+import JovenesYAdolescentes from "./paginas/jov-ados.jsx";
+import Domingos from "./paginas/domingos.jsx";
+import Viernes from "./paginas/viernes.jsx";
+import Himnos from "./paginas/himnos.jsx";
+import Coros from "./paginas/coros.jsx";
+import Campa from "./paginas/Campa.jsx";
+
+import ListaDePedidos from "./paginas/pedidos-lista.jsx";
+import Problemas from "./paginas/problemas.jsx";
+import PedidosDeOracion from "./paginas/oracion.jsx";
+import Coross from "./paginas/coros.jsx";
+import Himnoss from "./paginas/himnos.jsx";
+import CampamentoLista from "./paginas/anotados-campa.jsx";
+import AndresCampa from "./paginas/AndresCampa.jsx";
+import Footer from "./components/footer.jsx";
+// import Prueba from './paginas/prueba.jsx';
+import ScrollToHash from "./components/ScrollToHash";
+import Organizador from "./paginas/organizador.jsx";
+
+function App() {
+  return (
+    <>
+      {/* <Nav></Nav> */}
+      <Navbar></Navbar>
+
+      <ScrollToHash></ScrollToHash>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/Coros" element={<Coros />} />
+
+        <Route path="/Ministerios" element={<Ministerios />} />
+        {/* <Route path='/Galeria' element={<Galeria/>}/> */}
+        <Route path="/Contacto" element={<Contacto />} />
+        <Route path="/AVI" element={<AVI />} />
+        <Route path="/ReunionFemenina" element={<ReunionFemenina />} />
+        <Route path="/EspacioVaron" element={<EspacioVaron />} />
+        <Route path="/Viernes" element={<Viernes />} />
+        <Route
+          path="/JovenesYAdolescentes"
+          element={<JovenesYAdolescentes />}
+        />
+        <Route path="/Domingos" element={<Domingos />} />
+        <Route path="/Campa" element={<Campa />} />
+        {/* <Route path='/Prueba' element={<Prueba/>}/> */}
+        <Route path="/Himnos" element={<Himnos />} />
+
+        <Route path="/PedidosDeOracion" element={<PedidosDeOracion />} />
+        <Route path="/ListaDePedidos" element={<ListaDePedidos />}></Route>
+        <Route path="/Problemas" element={<Problemas />}></Route>
+        <Route path="/CampamentoLista" element={<CampamentoLista />}></Route>
+        <Route path="/AndresInscripcion" element={<AndresCampa />}></Route>
+        <Route path="/Organizador" element={<Organizador />}></Route>
+      </Routes>
+
+      <Footer></Footer>
+    </>
+  );
+}
+
+export default App;
+</file>
+
+<file path="src/components/footer.jsx">
+import "./Footer.css";
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      {/* CAJÓN ROJO - Arriba: Logo + nombre + frase */}
+      <div className="footer-brand-top">
+        <img src="/logo/logo-2026.png" alt="Logo Iglesia" />
+        <div className="footer-brand-text">
+          <h2>
+            Iglesia Vicente López
+            <br />
+            Solo Cristo Salva
+          </h2>
+          <p>
+            Una familia centrada en Jesús, en la esperanza y en vidas
+            transformadas.
+          </p>
+        </div>
+      </div>
+
+      {/* CAJÓN AZUL - Medio: Columnas de información */}
+      <div className="footer-info">
+        <div className="footer-column">
+          <h3>Links</h3>
+          <a href="/">Inicio</a>
+          <a href="/#nosotros">Nosotros</a>
+          <a
+            href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez"
+            target="_blank"
+          >
+            Predicas
+          </a>
+          <a href="/Coros">Cancionero</a>
+          <a href="/Contacto">Contacto</a>
+        </div>
+
+        <div className="footer-column">
+          <h3>Horarios</h3>
+          <p>Martes — 17:00hs</p>
+          <p>Viernes — 20:00hs</p>
+          <p>Domingo — 9:30hs</p>
+          <p>Domingo — Escuela Bíblica Infantil - 11:30hs</p>
+        </div>
+
+        <div className="footer-column">
+          <h3>Contacto</h3>
+          <p>Vicente López 2113 Sarandí, Avellaneda, Buenos Aires, Argentina</p>
+          <a
+            href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSHxwJpFZrmMFFHstpVhcKTFtcmqzHshMQvzGJZbvbJlBFMGrJksxcBLbHnHKttPwdwkRRxF"
+            target="_blank"
+          >
+            icevtl@gmail.com
+          </a>
+        </div>
+
+        <div className="footer-column">
+          <h3>Redes</h3>
+          <a href="https://www.instagram.com/iglesia.vtl/" target="_blank">
+            Instagram
+          </a>
+          <a
+            href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez"
+            target="_blank"
+          >
+            YouTube
+          </a>
+          <a
+            href="https://www.facebook.com/iglesia.vicentelopez"
+            target="_blank"
+          >
+            Facebook
+          </a>
+        </div>
+      </div>
+
+      {/* CAJÓN AMARILLO - Abajo: copyright + botón a la derecha */}
+      <div className="footer-bottom">
+        <p>© 2026 Iglesia Vicente López Solo Cristo Salva.</p>
+        <a
+          href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez/streams"
+          target="_blank"
+          className="footer-live-btn"
+        >
+          VER EN VIVO
+        </a>
+      </div>
+    </footer>
+  );
+}
+</file>
+
+<file path="src/components/home.css">
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #f7f5f1;
+  --bg-secondary: #f6f0e0;
+  --accent: #c3937d;
+  --primary: #962424;
+  --brown: #8e5c39;
+  --text: #2b2b2b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  font-family: "Montserrat", sans-serif;
+  color: var(--text);
+}
+
+.home {
+  width: 100%;
+  margin-top: 100px;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero {
+  width: 100%;
+  min-height: 90vh;
+  padding: 40px 8% 100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.subtitle {
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.hero-content h1 {
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--primary);
+  margin-bottom: 28px;
+  font-weight: 600;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 18px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 16px 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary-btn {
+  border: none;
+  background: var(--primary);
+  color: #fff;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--text);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ==========================
+   HERO SWIPER
+========================== */
+
+.hero-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 40px;
+  height: 700px;
+}
+
+.hero-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-swiper .swiper-slide {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-swiper .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-swiper .swiper-button-next,
+.hero-swiper .swiper-button-prev,
+.hero-swiper .swiper-pagination {
+  display: none !important;
+}
+
+/* ==========================
+   BELIEFS
+========================== */
+
+.beliefs {
+  padding: 120px 8%;
+  background: var(--bg-secondary);
+}
+
+.beliefs-header {
+  text-align: center;
+  margin-bottom: 60px;
+  scroll-margin-top: 160px;
+}
+
+.beliefs-header h2 {
+  font-size: 3rem;
+  color: var(--brown);
+  margin-top: 18px;
+}
+
+.section-tag {
+  color: var(--accent);
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+}
+
+.beliefs-swiper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 70px;
+}
+
+.belief-slide {
+  background: var(--bg-secondary);
+  border-radius: 36px;
+  padding: 70px 50px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.belief-slide h3 {
+  color: var(--primary);
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.belief-slide span {
+  font-size: 1.4rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.belief-slide p {
+  max-width: 650px;
+  margin: 30px auto 0;
+  line-height: 1.9;
+  font-size: 1.3rem;
+}
+
+/* PAGINATION */
+
+.beliefs .swiper-pagination-bullet {
+  background: var(--accent);
+  opacity: 0.4;
+}
+
+.beliefs .swiper-pagination-bullet-active {
+  background: var(--primary);
+  opacity: 1;
+}
+
+/* ==========================
+   SCHEDULE
+========================== */
+
+.schedule {
+  padding: 120px 8%;
+}
+
+.section-header {
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-top: 18px;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.schedule-card {
+  background: var(--bg-secondary);
+  padding: 40px;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.schedule-card:hover {
+  transform: translateY(-6px);
+}
+
+.schedule-card h3 {
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.schedule-card span {
+  font-size: 2rem;
+  color: var(--brown);
+  font-weight: 600;
+}
+
+.schedule-card p {
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+/* ==========================
+   VERSE
+========================== */
+
+.verse {
+  padding: 140px 10%;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+}
+
+.verse p {
+  font-size: 3rem;
+  line-height: 1.4;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.verse span {
+  display: block;
+  margin-top: 32px;
+  letter-spacing: 3px;
+  opacity: 0.8;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h1 {
+    font-size: 3.5rem;
+  }
+
+  .hero-image {
+    height: 500px;
+  }
+
+  .schedule-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar nav {
+    display: none;
+  }
+
+  .verse p {
+    font-size: 2rem;
+  }
+
+  .beliefs-header h2 {
+    font-size: 2.3rem;
+  }
+
+  .belief-slide {
+    padding: 50px 30px;
+    min-height: 380px;
+  }
+
+  .belief-slide h3 {
+    font-size: 1.8rem;
+  }
+
+  .belief-slide p {
+    font-size: 1rem;
+  }
+}
+
+.faith-swiper {
+  width: 100%;
+  padding-bottom: 50px; /* espacio para los puntitos */
+}
+
+.faith-slide {
+  text-align: center;
+  padding: 20px;
+}
+
+.faith-slide h3 {
+  margin-bottom: 15px;
+}
+
+.swiper-pagination {
+  position: absolute;
+  bottom: 0 !important;
+}
+
+.swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1;
+}
+</file>
+
+<file path="src/components/nav.css">
+.contianer-nav {
+  margin-bottom: 30px;
+}
+
+.navbar,
+.mobile-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  z-index: 999;
+
+  backdrop-filter: blur(14px);
+  background: rgba(247, 245, 241, 0.92);
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* DESKTOP */
+
+.desktop-navbar {
+  height: 110px;
+
+  padding: 0 6%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo img {
+  width: 110px;
+  object-fit: contain;
+}
+
+/* LINKS */
+
+.navbar-links {
+  display: flex;
+  gap: 54px;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: var(--text);
+
+  font-size: 1.05rem;
+  font-weight: 500;
+
+  transition: 0.3s;
+  position: relative;
+}
+
+.navbar-links a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+
+  width: 0%;
+  height: 2px;
+
+  background: var(--primary);
+  transition: 0.3s;
+}
+
+.navbar-links a:hover::after {
+  width: 100%;
+}
+
+.navbar-links a:hover {
+  color: var(--primary);
+}
+
+/* BUTTON */
+
+.live-btn,
+.mobile-live-btn {
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 16px 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.live-btn:hover,
+.mobile-live-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* MOBILE */
+
+.mobile-navbar {
+  display: none;
+}
+
+.mobile-navbar-top {
+  height: 90px;
+
+  padding: 0 6%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-toggle {
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  color: var(--primary);
+}
+
+/* MOBILE MENU */
+
+.mobile-menu {
+  display: flex;
+  flex-direction: column;
+
+  max-height: 0;
+  overflow: hidden;
+
+  transition: 0.4s ease;
+
+  background: var(--bg);
+}
+
+.mobile-menu.active {
+  max-height: 500px;
+}
+
+.mobile-menu a {
+  padding: 22px 6%;
+
+  text-decoration: none;
+  color: var(--text);
+
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.mobile-live-btn {
+  margin: 24px 6%;
+  color: #fff !important;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .desktop-navbar {
+    display: none;
+  }
+
+  .mobile-navbar {
+    display: block;
+  }
+
+  .navbar-logo img {
+    width: 85px;
+  }
+}
+</file>
+
+<file path="src/paginas/coros.jsx">
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+import "./cancionero.css";
+
+const Coros = () => {
+  const [busqueda, setBusqueda] = useState("");
+  const [resultados, setResultados] = useState([]);
+  const [list, setList] = useState([]);
+  const [letraCoro, setLetraCoro] = useState("");
+  const [titulo, setTitulo] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [err, setErr] = useState(false);
+  const [errMesage, setErrMesage] = useState("");
+
+  const itemsPerPage = 50;
+  const navigate = useNavigate();
+
+  const handleBusqueda = (event) => {
+    setBusqueda(event.target.value);
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      const response = await fetch("https://vtl-back.vercel.app/totalCoros", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ termino: busqueda }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.text();
+
+        setErrMesage(errorData);
+
+        throw new Error(`Error en la solicitud: ${errorData}`);
+      }
+
+      const data = await response.json();
+
+      setErr(false);
+      setResultados(data);
+
+      console.log(data);
+    } catch (error) {
+      setErr(true);
+      console.error("Error al buscar coros:", error);
+    }
+  };
+
+  useEffect(() => {
+    const fetchCoros = async () => {
+      try {
+        const response = await fetch("https://vtl-back.vercel.app/listCoro");
+
+        if (!response.ok) {
+          throw new Error("Error al obtener los coros");
+        }
+
+        const data = await response.json();
+
+        setList(data);
+
+        console.log(data);
+      } catch (error) {
+        console.error("Error al obtener los coros:", error);
+      }
+    };
+
+    fetchCoros();
+  }, []);
+
+  const handleLetra = async (titulo) => {
+    try {
+      const response = await fetch("https://vtl-back.vercel.app/coro", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ titulo }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Error al obtener la letra del coro");
+      }
+
+      const data = await response.json();
+
+      setLetraCoro(data.letra);
+      setTitulo(data.titulo);
+
+      console.log(data);
+    } catch (error) {
+      console.error("Error al obtener la letra del coro:", error);
+    }
+  };
+
+  const handleHimnos = () => {
+    navigate("/Himnos");
+  };
+
+  const volverAtras = () => {
+    setLetraCoro("");
+    setResultados([]);
+  };
+
+  let versos = [];
+
+  if (letraCoro) {
+    versos = letraCoro.split("\n");
+  }
+
+  const [tamañoLetra, setTamañoLetra] = useState(16);
+
+  const manejarCambioTamaño = (event) => {
+    setTamañoLetra(event.target.value);
+  };
+
+  const totalPages = Math.ceil(list.length / itemsPerPage);
+
+  const handleChangePage = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
+
+  const paginatedList = list.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage,
+  );
+
+  return (
+    <div className="cancionero-page">
+      {/* HERO */}
+
+      <section className="cancionero-hero">
+        <span className="cancionero-tag">CANCIONERO</span>
+
+        <h1 className="titulo-cancionero">Coros</h1>
+
+        <p className="cancionero-description">
+          Encuentra rápidamente los coros, buscando por titulo o letra de la
+          canción. <br />
+          Por favor, no dejar espacios ni puntos al final de la búsqueda.
+        </p>
+
+        {/* SEARCH */}
+
+        <form onSubmit={handleSubmit} className="search-form">
+          <input
+            type="text"
+            placeholder="Buscar coro..."
+            value={busqueda}
+            onChange={handleBusqueda}
+            className="buscador"
+          />
+
+          <button type="submit" className="search-button">
+            Buscar
+          </button>
+        </form>
+
+        {/* TABS */}
+
+        <div className="cancionero-tabs">
+          <button className="tab-active">Coros</button>
+
+          <button onClick={handleHimnos} className="tab-button">
+            Himnos
+          </button>
+        </div>
+      </section>
+
+      {/* ERROR */}
+
+      {err && <div className="error-box">{errMesage}</div>}
+
+      {/* SONG VIEW */}
+
+      {letraCoro ||
+      (resultados.length > 0 &&
+        typeof resultados[0] === "object" &&
+        resultados[0] !== null) ? (
+        <section className="song-view">
+          <div className="song-header">
+            <button onClick={volverAtras} className="back-button">
+              ← Volver
+            </button>
+
+            <div className="font-size-control">
+              <span className="menos">A-</span>
+
+              <input
+                type="range"
+                min="10"
+                max="50"
+                value={tamañoLetra}
+                onChange={manejarCambioTamaño}
+                className="value-range"
+              />
+
+              <span className="mas">A+</span>
+            </div>
+          </div>
+
+          {resultados.length > 0 ? (
+            resultados.map((coro) => {
+              const versosResultado = coro.letra.split("\n");
+
+              return (
+                <div key={coro.id}>
+                  <h2 className="song-title">{coro.titulo}</h2>
+
+                  <div className="song-lyrics">
+                    {versosResultado.map((verso, index) => (
+                      <p key={index} style={{ fontSize: `${tamañoLetra}px` }}>
+                        {verso}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              );
+            })
+          ) : (
+            <>
+              <h2 className="song-title">{titulo}</h2>
+
+              <div className="song-lyrics">
+                {versos.map((verso, index) => (
+                  <p key={index} style={{ fontSize: `${tamañoLetra}px` }}>
+                    {verso}
+                  </p>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      ) : (
+        <>
+          {/* LIST */}
+
+          <section className="songs-list">
+            {paginatedList.map((coro, index) => (
+              <button
+                key={index}
+                onClick={() => handleLetra(coro)}
+                className="song-item"
+              >
+                <div className="song-item-left">
+                  <span className="song-number">
+                    {String(
+                      (currentPage - 1) * itemsPerPage + index + 1,
+                    ).padStart(3, "0")}
+                  </span>
+
+                  <span className="song-name">{coro}</span>
+                </div>
+
+                <span className="song-arrow">→</span>
+              </button>
+            ))}
+          </section>
+
+          {/* PAGINATION */}
+
+          <div className="pagination">
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+              (pageNumber) => (
+                <button
+                  key={pageNumber}
+                  onClick={() => handleChangePage(pageNumber)}
+                  className={
+                    pageNumber === currentPage
+                      ? "pagination-active"
+                      : "pagination-button"
+                  }
+                >
+                  {pageNumber}
+                </button>
+              ),
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+export default Coros;
+</file>
+
+<file path="src/components/home.jsx">
+import "./Home.css";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/pagination";
+
+export default function Home() {
+  const sliderImages = [
+    "/slider/img-1.jpeg",
+    "/slider/img-2.jpeg",
+    "/slider/img-3.jpeg",
+    "/slider/img-4.jpeg",
+    "/slider/img-5.jpeg",
+    "/slider/img-6.jpeg",
+  ];
+
+  return (
+    <main className="home">
+      {/* HERO */}
+
+      <section className="hero">
+        <div className="hero-content">
+          <span className="subtitle">UNA CASA PARA TODOS</span>
+
+          <h1>Una familia de Fe</h1>
+
+          <p>
+            Tu esperanza y salvación están en Jesús.
+            <br />
+            Sólo Cristo Salva
+          </p>
+
+          <div className="hero-buttons">
+            <a href="#horarios" className="primary-btn">
+              Ver horarios
+            </a>
+
+            <a
+              href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez"
+              target="_blank"
+              rel="noreferrer"
+              className="secondary-btn"
+            >
+              Ver transmisiones
+            </a>
+          </div>
+        </div>
+
+        <div className="hero-image">
+          <Swiper
+            modules={[Autoplay]}
+            autoplay={{
+              delay: 4000,
+              disableOnInteraction: false,
+            }}
+            loop={true}
+            slidesPerView={1}
+            className="hero-swiper"
+          >
+            {sliderImages.map((image, index) => (
+              <SwiperSlide key={index}>
+                <img src={image} alt={`Iglesia ${index + 1}`} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+      </section>
+
+      {/* 5 SOLAS */}
+
+      <section className="beliefs" id="nosotros">
+        <div className="beliefs-header">
+          <span className="section-tag">LO QUE CREEMOS</span>
+          <h2>Pilares teológicos de las iglesias evangélicas</h2>
+        </div>
+
+        <Swiper
+          modules={[Autoplay, Pagination]}
+          slidesPerView={1}
+          spaceBetween={0}
+          loop={true}
+          autoplay={{
+            delay: 5000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          pagination={{
+            clickable: true,
+          }}
+          className="faith-swiper"
+        >
+          <SwiperSlide>
+            <div className="belief-slide">
+              <h3>Sola Scriptura</h3>
+              <span>Sólo la Escritura</span>
+
+              <p>
+                La Biblia es la autoridad final y suficiente para la fe y la
+                práctica cristiana.
+              </p>
+            </div>
+          </SwiperSlide>
+
+          <SwiperSlide>
+            <div className="belief-slide">
+              <h3>Sola Fide</h3>
+              <span>Sólo por la Fe</span>
+
+              <p>
+                La salvación se recibe únicamente por la fe en Jesucristo, no
+                por obras o méritos humanos.
+              </p>
+            </div>
+          </SwiperSlide>
+
+          <SwiperSlide>
+            <div className="belief-slide">
+              <h3>Sola Gratia</h3>
+              <span>Sólo por la Gracia</span>
+
+              <p>
+                La salvación es un regalo inmerecido de Dios, otorgado por su
+                gracia.
+              </p>
+            </div>
+          </SwiperSlide>
+
+          <SwiperSlide>
+            <div className="belief-slide">
+              <h3>Solus Christus</h3>
+              <span>Sólo Cristo</span>
+
+              <p>
+                Jesucristo es el único mediador entre Dios y los hombres y el
+                único camino para la salvación.
+              </p>
+            </div>
+          </SwiperSlide>
+
+          <SwiperSlide>
+            <div className="belief-slide">
+              <h3>Soli Deo Gloria</h3>
+              <span>Sólo a Dios sea la Gloria</span>
+
+              <p>
+                Toda la gloria por la creación, la salvación y la vida cristiana
+                pertenece únicamente a Dios.
+              </p>
+            </div>
+          </SwiperSlide>
+        </Swiper>
+      </section>
+
+      {/* HORARIOS */}
+
+      <section className="schedule" id="horarios">
+        <div className="section-header">
+          <span className="section-tag">HORARIOS</span>
+          <h2>Nuestras reuniones</h2>
+        </div>
+
+        <div className="schedule-grid">
+          <div className="schedule-card">
+            <h3>LUNES</h3>
+            <span>20:00 HS</span>
+            <p>
+              Adicciones VS Vida.
+              <br />
+              Zoom ID: 546 067 9344
+            </p>
+          </div>
+
+          <div className="schedule-card">
+            <h3>MARTES</h3>
+            <span>17:00 HS</span>
+            <p>Reunión Femenina.</p>
+          </div>
+
+          <div className="schedule-card">
+            <h3>MIÉRCOLES</h3>
+            <span>20:00 HS</span>
+            <p>
+              Adicciones VS Vida.
+              <br />
+              Zoom ID: 546 067 9344
+            </p>
+          </div>
+
+          <div className="schedule-card">
+            <h3>JUEVES</h3>
+            <span>20:00 HS</span>
+            <p>
+              Espacio Varón
+              <br />
+              Primer y tercer jueves de cada mes.
+            </p>
+          </div>
+
+          <div className="schedule-card">
+            <h3>VIERNES</h3>
+            <span>20:00 HS</span>
+            <p>Reunión de Oración y Estudio</p>
+          </div>
+
+          <div className="schedule-card">
+            <h3>SÁBADO</h3>
+            <span>18:30 HS</span>
+            <p>Reunión de Jóvenes</p>
+          </div>
+
+          <div className="schedule-card">
+            <h3>DOMINGO</h3>
+            <span>9:30 HS</span>
+            <p>Cena del Señor</p>
+          </div>
+
+          <div className="schedule-card">
+            <h3>DOMINGO</h3>
+            <span>10:30 HS</span>
+            <p>Predicación del Evangelio</p>
+          </div>
+
+          <div className="schedule-card">
+            <h3>DOMINGO</h3>
+            <span>11:30 HS</span>
+            <p>Escuela Bíblica Infantil</p>
+          </div>
+        </div>
+      </section>
+
+      {/* VERSE */}
+
+      <section className="verse">
+        <p>
+          “Porque <b>tanto amó Dios al mundo</b> que dio a su <b>Hijo único</b>,
+          para que <b>todo</b> el que cree en él <b>no se pierda</b>, sino que
+          tenga <b>vida eterna</b>.”
+        </p>
+
+        <span>Juan 3:16</span>
+      </section>
+    </main>
+  );
+}
+</file>
+
+<file path="src/components/articles.jsx">
+import { useRef, useEffect, useState } from "react";
+
+import { useSpring, animated } from "react-spring";
+
+import axios from "axios";
+
+import "./articles.css";
+
+function Articles() {
+  const containerRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  const animationProps = useSpring({
+    opacity: isVisible ? 1 : 0,
+    transform: isVisible ? "translateY(0)" : "translateY(80px)",
+  });
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+          }
+        });
+      },
+      { threshold: [0.25] }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      if (containerRef.current) {
+        observer.unobserve(containerRef.current);
+      }
+    };
+  }, []);
+
+  const [latestVideo, setLatestVideo] = useState(null);
+  const [fullscreenImage, setFullscreenImage] = useState(null);
+
+  useEffect(() => {
+    const fetchLatestVideo = async () => {
+      try {
+        const response = await axios.get(
+          `https://www.googleapis.com/youtube/v3/search?key=AIzaSyBSaOcJEpgiOEkE-VziGbQRvOMcoyADa2U&channelId=UCYCyujpetSCp4aq79i_HpwQ&part=snippet,id&order=date&maxResults=1&type=video&videoDuration=short`
+        );
+        const latestVideoData = response.data.items[0].snippet;
+        const latestVideoInfo = {
+          title: latestVideoData.title,
+          description: latestVideoData.description,
+          thumbnailUrl: latestVideoData.thumbnails.default.url,
+          videoId: response.data.items[0].id.videoId,
+        };
+        setLatestVideo(latestVideoInfo);
+      } catch (error) {
+        console.error("Error fetching latest video:", error);
+      }
+    };
+
+    fetchLatestVideo();
+  }, []);
+
+  const handleFullscreenImage = (imageUrl) => {
+    setFullscreenImage(imageUrl);
+  };
+
+  const handleCloseFullscreen = () => {
+    setFullscreenImage(null);
+  };
+// test commit
+  return (
+    <>
+      <h1 className="titulo-noticias">
+        <b className="underline-noticias">Noticias</b>
+      </h1>
+
+      <div
+        className="container-noticias"
+        id="noticias-section"
+        ref={containerRef}
+      >
+        <animated.article className="article-container" style={animationProps}>
+          <div className="container-img">
+            <img
+              src="noticias/placa-domingo.jpeg"
+              alt=""
+              className="img-noticias"
+              onClick={() =>
+                handleFullscreenImage("noticias/placa-domingo.jpeg")
+              }
+            />
+            <h4 className="titulo-texto-noticias">
+              Cena del Señor y Predicación del Evangelio
+            </h4>
+            <p className="texto-noticias">
+              Domingo 16 de Marzo
+              <br />
+              <b>A partir de las 9:30hs</b>
+              <br />
+              {/* <b>Zoom ID: 546 067 9344</b> */}
+            </p>
+          </div>
+        </animated.article>
+
+        <animated.article className="article-reel" style={animationProps}>
+          <div className="container-reel">
+            {latestVideo ? (
+              <>
+                <iframe
+                  width="210"
+                  height="315"
+                  src={`https://www.youtube.com/embed/${latestVideo.videoId}`}
+                  title={latestVideo.title}
+                  className="video-player"
+                  allowFullScreen
+                />
+                <p className="texto-reel">Nuestro último Video:</p>
+                <h4 className="titulo-reel">Titulo: {latestVideo.title}</h4>
+                <a
+                  href={`https://www.youtube.com/c/IglesiaVicenteL%C3%B3pez`}
+                  className="link-reels"
+                  target="_blank"
+                >
+                  Ver Canal
+                </a>
+              </>
+            ) : (
+              <>
+                <h2 className="titulo-aux">Video no disponible</h2>
+                <p className="txt-aux-reel">
+                  Mientras tanto, visitá nuestro canal de YouTube
+                </p>
+                <a
+                  href="https://www.youtube.com/@IglesiaVicenteLopez"
+                  target="_blank"
+                >
+                  <i className="fa-brands fa-youtube icons-redes-footer icon-youtube-aux"></i>
+                </a>
+                <a
+                  href={`https://youtube.com/playlist?list=PL5ZoETzk92AAVIJXcWY7Qtxs6zCQa7L5C&si=gcM3j4k6h3Iow5U2`}
+                  className="link-reels-aux"
+                  target="_blank"
+                >
+                  Ver lista de reels
+                </a>
+              </>
+            )}
+          </div>
+        </animated.article>
+
+        <animated.article className="article-container" style={animationProps}>
+          {" "}
+          <div className="container-img">
+            <img
+              src="noticias/placa-avi.jpeg"
+              alt=""
+              className="img-noticias"
+              onClick={() => handleFullscreenImage("noticias/placa-avi.jpeg")}
+            />
+            <h4 className="titulo-texto-noticias">Adicciones VS Vida</h4>
+            <div className="container-info-noticia">
+              <p className="texto-noticias">
+                Lunes 17 y Miércoles 19 de Marzo
+                <br />
+                <b className="txt-horario-noticia">A partir de las 20:00hs</b>
+                <br />
+                <b>Zoom ID: 546 067 9344</b>
+              </p>
+              <p className="texto-noticias"></p>
+              {/* <div className="container-link">
+                <a
+                  href="https://www.youtube.com/playlist?list=PL5ZoETzk92AB-TXhr4ERHP8s02H92jL7v"
+                  target="_blank"
+                  className="link-reels domingos"
+                >
+                  Ver lista de vídeos
+                </a>
+              </div> */}
+            </div>
+          </div>
+        </animated.article>
+
+        {/* <animated.article className="article-container" style={animationProps}>
+          <div className="container-img">
+            <img
+              src="noticias/placa-avi.jpeg"
+              alt=""
+              className="img-noticias"
+              onClick={() => handleFullscreenImage("noticias/placa-avi.jpeg")}
+            />
+            <h4 className="titulo-texto-noticias">Adicciones VS Vida</h4>
+            <p className="texto-noticias">
+              Lunes 30 y Miércoles 4 de Septiembre a partir de las:
+              <b className="txt-horario-noticia"> 20:00hs</b>
+              <br />
+              <br />
+            </p>
+            <a
+              href="https://www.youtube.com/playlist?list=PL5ZoETzk92AD3AYh3A7TeBG5o-sId2loa"
+              target="_blank"
+              className="link-reels viernes"
+            >
+              Ver lista de vídeos
+            </a>
+            <div className="container-link">
+              <a
+                href="https://www.youtube.com/playlist?list=PL5ZoETzk92AB-TXhr4ERHP8s02H92jL7v"
+                target="_blank"
+                className="link-reels domingos"
+              >
+                Ver lista de vídeos
+              </a>
+            </div>
+          </div>
+        </animated.article> */}
+      </div>
+
+      <div className="container-noticias-2">
+        {/* <article className="article-container-2">
+          <div className="container-img">
+            <img
+              src="noticias/reunion-femenina.jpeg"
+              alt=""
+              className="img-noticias"
+              onClick={() =>
+                handleFullscreenImage("noticias/reunion-femenina.jpeg")
+              }
+            />
+            <h4 className="titulo-texto-noticias">Reunión Femenina</h4>
+            <p className="texto-noticias">
+              Martes 7 de Mayo
+              <br />a partir de las
+              <b className="txt-horario-noticia"> 17:00hs</b>
+            </p>
+          </div>
+        </article> */}
+
+        {/* <article className="article-container-2">
+          <div className="container-img">
+            <img
+              src="noticias/placa-escuelita.jpg"
+              alt=""
+              className="img-noticias"
+              onClick={() =>
+                handleFullscreenImage("noticias/placa-escuelita.jpg")
+              }
+            />
+            <h4 className="titulo-texto-noticias">Escuela Bíblica Dominical</h4>
+            <p className="texto-noticias">
+              Domingo 11:30hs <br />
+              Precio de: <b className="txt-horario-noticia">$35.000</b>
+            </p>
+          </div>
+        </article> */}
+      </div>
+
+      {/* Fullscreen Image Modal */}
+      {fullscreenImage && (
+        <div className="fullscreen-modal" onClick={handleCloseFullscreen}>
+          <button className="close-button" onClick={handleCloseFullscreen}>
+            <i className="fa-solid fa-xmark"></i>
+          </button>
+          <img
+            src={fullscreenImage}
+            alt="Fullscreen"
+            className="fullscreen-image"
+          />
+        </div>
+      )}
+    </>
+  );
+}
+
+export default Articles;
+</file>
+
+<file path="src/components/nav.jsx">
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import "./nav.css";
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <div className="contianer-nav">
+      {/* DESKTOP NAVBAR */}
+
+      <header className="navbar desktop-navbar">
+        <div className="navbar-logo">
+          <img src="/logo/logo-2026.png" alt="Logo" />
+        </div>
+
+        <nav className="navbar-links">
+          <a href="/">Inicio</a>
+          <a href="/#nosotros">Nosotros</a>
+          <a
+            href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez"
+            target="_blank"
+          >
+            Predicas
+          </a>
+          <a href="/Coros">Cancionero</a>
+          <a href="/Contacto">Contacto</a>
+        </nav>
+
+        <a
+          href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez/streams"
+          target="_blank"
+          className="live-btn"
+        >
+          EN VIVO
+        </a>
+      </header>
+
+      {/* MOBILE NAVBAR */}
+
+      <header className="mobile-navbar">
+        <div className="mobile-navbar-top">
+          <div className="navbar-logo">
+            <img src="/logo/logo-2026.png" alt="Logo" />
+          </div>
+
+          <button
+            className="menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X size={30} /> : <Menu size={30} />}
+          </button>
+        </div>
+
+        <div className={`mobile-menu ${menuOpen ? "active" : ""}`}>
+          <a href="/">Inicio</a>
+          <a href="/#nosotros">Nosotros</a>
+          <a
+            href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez"
+            target="_blank"
+          >
+            Predicas
+          </a>
+          <a href="/Coros">Cancionero</a>
+          <a href="/Contacto">Contacto</a>
+
+          <a
+            href="https://www.youtube.com/@IglesiaVicenteL%C3%B3pez/streams"
+            target="_blank"
+            className="mobile-live-btn"
+          >
+            EN VIVO
+          </a>
+        </div>
+      </header>
+    </div>
+  );
+}
+</file>
+
+</files>

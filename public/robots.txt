@@ -6,5 +6,6 @@ Disallow: /ListaDePedidos
 Disallow: /Problemas
 Disallow: /CampamentoLista
 Disallow: /AndresInscripcion
+Disallow: /Organizador
 
 Sitemap: https://icevtl.org/sitemap.xml
