@@ -97,18 +97,21 @@
   border-color: var(--accent);
 }
 
-/* NUEVOS ESTILOS PARA EL VIDEO DE YOUTUBE */
-.modal-video-container {
+/* ESTILOS PARA MULTIPLES VIDEOS */
+.modal-videos-container {
   margin-top: 25px;
   background-color: var(--bg-secondary);
   padding: 20px;
   border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .modal-video-titulo {
   font-size: 1rem;
   color: var(--brown);
-  margin-bottom: 12px;
+  margin: 0;
   font-weight: 600;
 }
 
@@ -247,6 +250,10 @@
   border-radius: 15px;
 }
 
+/* =========================================
+   TARJETA DEL PUESTO Y SU ENCABEZADO
+   ========================================= */
+
 .modal-puesto {
   background-color: var(--bg-secondary);
   border-radius: 20px;
@@ -257,13 +264,16 @@
 .modal-puesto-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 10px;
   margin-bottom: 15px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .modal-puesto-grupo {
+  display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
   background-color: var(--accent);
@@ -271,6 +281,7 @@
   padding: 4px 10px;
   border-radius: 999px;
   margin-right: 10px;
+  margin-bottom: 5px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -279,9 +290,12 @@
   font-size: 1.2rem;
   font-weight: 600;
   color: var(--text);
+  display: inline-block;
+  margin-bottom: 5px;
 }
 
 .modal-badge-obligatorio {
+  display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
   background-color: var(--primary);
@@ -289,6 +303,7 @@
   padding: 4px 10px;
   border-radius: 999px;
   margin-left: 10px;
+  margin-bottom: 5px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -468,32 +483,10 @@
   box-shadow: 0 4px 12px rgba(183, 28, 28, 0.3);
 }
 
-@media screen and (max-width: 600px) {
-  .modal-contenedor {
-    padding: 25px;
-  }
-  .modal-titulo {
-    font-size: 1.5rem;
-  }
-  .modal-fila {
-    flex-direction: column;
-    gap: 0;
-  }
-  .modal-puesto-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .modal-anotarse {
-    flex-direction: column;
-  }
-  .modal-btn-anotarse {
-    width: 100%;
-  }
-}
+/* =========================================
+   SECCIÓN DE ARCHIVOS
+   ========================================= */
 
-/* ... estilos anteriores ... */
-
-/* NUEVOS ESTILOS PARA ARCHIVOS */
 .modal-archivos-lista {
   list-style: none;
   padding: 0;
@@ -574,78 +567,95 @@
 .modal-subir-archivo-container {
   margin-top: 15px;
   text-align: center;
+  padding: 20px;
+  border: 2px dashed var(--accent);
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  background-color: transparent;
 }
 
 .modal-subir-archivo-btn {
   display: inline-block;
-  padding: 12px 24px;
+  padding: 10px 20px;
   font-size: 0.95rem;
   font-weight: 600;
-  background-color: transparent;
   color: var(--accent);
-  border: 2px dashed var(--accent);
-  border-radius: 999px;
   cursor: pointer;
   transition: 0.3s;
 }
 
 .modal-subir-archivo-btn:hover {
-  background-color: rgba(195, 147, 125, 0.1);
+  color: var(--brown);
 }
 
-@media screen and (max-width: 600px) {
-  .modal-archivo-item {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-/* Efecto cuando se arrastra un archivo encima */
 .modal-subir-archivo-container.arrastrando {
   background-color: rgba(195, 147, 125, 0.15);
   border-color: var(--brown);
   transform: scale(1.02);
 }
 
+/* =========================================
+   RESPONSIVE (MEDIA QUERIES)
+   ========================================= */
+
 @media screen and (max-width: 600px) {
+  .modal-contenedor {
+    padding: 25px;
+  }
+
+  .modal-titulo {
+    font-size: 1.5rem;
+  }
+
+  .modal-fila {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Corrección clave para los puestos en móvil */
+  .modal-puesto-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .modal-puesto-header > div:first-child {
+    width: 100%;
+  }
+
+  .modal-puesto-grupo {
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+
+  .modal-puesto-nombre {
+    display: block;
+    font-size: 1.1rem;
+  }
+
+  .modal-badge-obligatorio {
+    margin-left: 0;
+    margin-top: 5px;
+    display: inline-block;
+  }
+
+  .modal-puesto-header > div:last-child {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  /* Otros ajustes móviles */
+  .modal-anotarse {
+    flex-direction: column;
+  }
+
+  .modal-btn-anotarse {
+    width: 100%;
+  }
+
   .modal-archivo-item {
     flex-direction: column;
     align-items: flex-start;
   }
-}
-
-/* NUEVOS ESTILOS PARA MULTIPLES VIDEOS */
-.modal-videos-container {
-  margin-top: 25px;
-  background-color: var(--bg-secondary);
-  padding: 20px;
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px; /* Separación entre videos si hay más de uno */
-}
-
-.modal-video-titulo {
-  font-size: 1rem;
-  color: var(--brown);
-  margin: 0;
-  font-weight: 600;
-}
-
-.modal-video-wrapper {
-  position: relative;
-  padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
-  height: 0;
-  overflow: hidden;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.modal-video-wrapper iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
 }

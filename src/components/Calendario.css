@@ -21,6 +21,17 @@
   text-transform: capitalize;
   text-align: center;
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.semana-indicador {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--brown);
+  margin-top: 5px;
+  text-transform: none;
 }
 
 .calendario-nav-btn {
@@ -129,7 +140,6 @@
   flex: 1;
 }
 
-/* Ocultar scrollbar para que se vea limpio */
 .calendario-eventos-dia::-webkit-scrollbar {
   display: none;
 }
@@ -165,41 +175,122 @@
   text-overflow: ellipsis;
 }
 
-@media screen and (max-width: 900px) {
-  .calendario-wrapper {
-    padding: 15px;
-  }
-  .calendario-celda {
-    min-height: 90px;
-    padding: 6px;
-  }
-  .calendario-titulo-mes {
-    font-size: 1.4rem;
-  }
-  .calendario-evento-pill {
-    font-size: 0.65rem;
-    padding: 4px;
-  }
-  .calendario-dia-semana {
-    font-size: 0.7rem;
-    letter-spacing: 0;
-  }
+/* =========================================
+   VISTA MÓVIL (LISTA SEMANAL)
+   ========================================= */
+
+.calendario-wrapper.movil {
+  padding: 20px;
 }
 
+.calendario-wrapper.movil .calendario-titulo-mes {
+  font-size: 1.3rem;
+}
+
+.calendario-wrapper.movil .calendario-nav-btn {
+  width: 40px;
+  height: 40px;
+  font-size: 1.3rem;
+}
+
+.lista-semanal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lista-dia-item {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  border-radius: 12px;
+  padding: 12px 15px;
+  border-left: 4px solid transparent;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.lista-dia-item.es-hoy {
+  border-left-color: var(--primary);
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.lista-dia-item.fuera-mes {
+  opacity: 0.5;
+}
+
+.lista-dia-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+  padding-bottom: 6px;
+}
+
+.lista-dia-nombre {
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: capitalize;
+  font-size: 0.95rem;
+}
+
+.lista-dia-numero {
+  font-weight: 600;
+  color: var(--brown);
+  font-size: 0.85rem;
+}
+
+.lista-dia-eventos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sin-eventos {
+  font-size: 0.85rem;
+  color: #888;
+  font-style: italic;
+}
+
+.lista-evento-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--primary);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.lista-evento-pill:hover {
+  background-color: #7a1c1c;
+}
+
+.lista-evento-hora {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.lista-evento-titulo {
+  flex: 1;
+}
+
+/* Ajustes para pantallas muy chicas */
 @media screen and (max-width: 500px) {
-  .calendario-celda {
-    min-height: 70px;
+  .calendario-wrapper.movil {
+    padding: 15px;
   }
-  .calendario-evento-titulo {
-    display: none; /* Mostrar solo la hora o un punto en móvil */
-  }
-  .calendario-evento-pill {
-    padding: 2px 4px;
-    align-items: center;
-    justify-content: center;
-  }
-  .calendario-evento-hora {
-    font-size: 0.6rem;
-    margin-bottom: 0;
+
+  .lista-dia-item {
+    padding: 10px;
   }
 }
