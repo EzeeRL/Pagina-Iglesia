@@ -4,14 +4,11 @@ import { API_URL } from "../config";
 import { authFetch } from "../lib/authFetch";
 import "./EventoModal.css";
 
-// Modificada para extraer TODOS los IDs de YouTube del texto
 const extraerIdsYoutube = (texto) => {
   if (!texto) return [];
   const regex =
     /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/gi;
-  // Usamos matchAll para atrapar todas las coincidencias
   const matches = [...texto.matchAll(regex)];
-  // Extraemos solo el ID y eliminamos duplicados por si pegan el mismo link dos veces
   const ids = matches.map((m) => m[1]);
   return [...new Set(ids)];
 };
@@ -173,7 +170,9 @@ function EventoModal({
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error);
 
-      onGuardado(true);
+      // CORRECCIÓN: En lugar de recargar TODO el evento (que borra la descripción),
+      // solo agregamos el nuevo archivo a la lista local.
+      setArchivosDelEvento((prev) => [...prev, data.data]);
     } catch (err) {
       console.error("Error subiendo archivo:", err);
       setError(err.message || "Error al subir el archivo.");
@@ -219,7 +218,9 @@ function EventoModal({
       );
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error);
-      onGuardado(true);
+
+      // CORRECCIÓN: Filtramos el archivo borrado del estado local, sin recargar todo.
+      setArchivosDelEvento((prev) => prev.filter((a) => a.id !== archivoId));
     } catch (err) {
       setError(err.message || "Error al eliminar el archivo.");
     } finally {
@@ -252,7 +253,7 @@ function EventoModal({
       setPuestoSeleccionado("");
       setGrupoSeleccionado("");
       setEsObligatorio(false);
-      onGuardado(true);
+      onGuardado(true); // Acá sí recargamos porque cambia la estructura del evento
       setTimeout(() => {
         setFeedbackAgregarPuesto("normal");
       }, 4000);
@@ -435,7 +436,6 @@ function EventoModal({
     claseBoton += " estado-error";
   }
 
-  // MODIFICADO: Ahora obtenemos un array de IDs
   const videosIds = extraerIdsYoutube(descripcion);
 
   return (
@@ -506,7 +506,6 @@ function EventoModal({
             rows={3}
           />
 
-          {/* MODIFICADO: Renderizamos un reproductor por cada video encontrado */}
           {videosIds.length > 0 && modo !== "crear" && (
             <div className="modal-videos-container">
               <h4 className="modal-video-titulo">
@@ -554,7 +553,6 @@ function EventoModal({
           )}
         </div>
 
-        {/* SECCIÓN DE ARCHIVOS */}
         {modo !== "crear" && evento && (
           <div className="modal-seccion">
             <h3 className="modal-subtitulo">Archivos y recursos</h3>
