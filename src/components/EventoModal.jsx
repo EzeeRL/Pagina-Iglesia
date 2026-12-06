@@ -4,8 +4,20 @@ import { API_URL } from "../config";
 import { authFetch } from "../lib/authFetch";
 import "./EventoModal.css";
 
+// Modificada para extraer TODOS los IDs de YouTube del texto
+const extraerIdsYoutube = (texto) => {
+  if (!texto) return [];
+  const regex =
+    /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/gi;
+  // Usamos matchAll para atrapar todas las coincidencias
+  const matches = [...texto.matchAll(regex)];
+  // Extraemos solo el ID y eliminamos duplicados por si pegan el mismo link dos veces
+  const ids = matches.map((m) => m[1]);
+  return [...new Set(ids)];
+};
+
 function EventoModal({
-  modo, // "ver" | "crear" | "editar"
+  modo,
   evento,
   fechaInicial,
   gruposDisponibles,
@@ -19,27 +31,25 @@ function EventoModal({
   const [director, setDirector] = useState("");
   const [descripcion, setDescripcion] = useState("");
   const [puestosDelEvento, setPuestosDelEvento] = useState([]);
+  const [archivosDelEvento, setArchivosDelEvento] = useState([]);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState(null);
 
-  // Estados para el formulario de agregar puesto
+  const [subiendoArchivo, setSubiendoArchivo] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
   const [grupoSeleccionado, setGrupoSeleccionado] = useState("");
   const [puestoSeleccionado, setPuestoSeleccionado] = useState("");
   const [esObligatorio, setEsObligatorio] = useState(false);
 
-  // Estado para el feedback visual del botón de agregar puesto
   const [feedbackAgregarPuesto, setFeedbackAgregarPuesto] = useState("normal");
-
-  // Estados para el input de anotar persona (por eventoPuestoId)
   const [nombresEnEdicion, setNombresEnEdicion] = useState({});
 
-  // Guardamos localmente los tokens de las asignaciones que hizo el usuario en esta sesión
   const [misTokens, setMisTokens] = useState(() => {
     const guardados = localStorage.getItem("mis_tokens_asignaciones");
     return guardados ? JSON.parse(guardados) : {};
   });
 
-  // Estado para el filtro de grupos (null = todos)
   const [filtroGrupoId, setFiltroGrupoId] = useState(null);
 
   useEffect(() => {
@@ -50,6 +60,7 @@ function EventoModal({
       setDirector("");
       setDescripcion("");
       setPuestosDelEvento([]);
+      setArchivosDelEvento([]);
     } else if (evento) {
       setTitulo(evento.titulo || "");
       setFecha(evento.fecha || "");
@@ -57,8 +68,8 @@ function EventoModal({
       setDirector(evento.director || "");
       setDescripcion(evento.descripcion || "");
       setPuestosDelEvento(evento.eventosPuestos || []);
+      setArchivosDelEvento(evento.archivos || []);
     }
-    // Resetear el filtro cada vez que se abre un evento distinto
     setFiltroGrupoId(null);
     setFeedbackAgregarPuesto("normal");
   }, [modo, evento, fechaInicial]);
@@ -114,10 +125,111 @@ function EventoModal({
     }
   };
 
+  const procesarSubidaArchivo = async (file) => {
+    if (!file) return;
+
+    setSubiendoArchivo(true);
+    setError(null);
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", "vtl_archivos");
+
+    try {
+      const cloudRes = await fetch(
+        "https://api.cloudinary.com/v1_1/dwlu36hmn/auto/upload",
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
+
+      const cloudData = await cloudRes.json();
+
+      if (!cloudRes.ok) {
+        console.error("Respuesta de Cloudinary:", cloudData);
+        throw new Error(
+          cloudData.error?.message || "Error al subir a Cloudinary",
+        );
+      }
+
+      const response = await fetch(
+        `${API_URL}/api/organizador/eventos/${evento.id}/archivos`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nombreOriginal: file.name,
+            url: cloudData.secure_url,
+            tipo: file.type.includes("pdf")
+              ? "pdf"
+              : file.type.includes("audio")
+                ? "audio"
+                : "imagen",
+          }),
+        },
+      );
+
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error);
+
+      onGuardado(true);
+    } catch (err) {
+      console.error("Error subiendo archivo:", err);
+      setError(err.message || "Error al subir el archivo.");
+    } finally {
+      setSubiendoArchivo(false);
+      setIsDragging(false);
+    }
+  };
+
+  const handleSubirArchivoInput = (e) => {
+    const file = e.target.files[0];
+    procesarSubidaArchivo(file);
+    e.target.value = null;
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      const file = e.dataTransfer.files[0];
+      procesarSubidaArchivo(file);
+    }
+  };
+
+  const handleEliminarArchivo = async (archivoId) => {
+    if (!window.confirm("¿Seguro que querés eliminar este archivo?")) return;
+    setCargando(true);
+    try {
+      const response = await authFetch(
+        `${API_URL}/api/organizador/archivos/${archivoId}`,
+        { method: "DELETE" },
+      );
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error);
+      onGuardado(true);
+    } catch (err) {
+      setError(err.message || "Error al eliminar el archivo.");
+    } finally {
+      setCargando(false);
+    }
+  };
+
   const handleAgregarPuesto = async () => {
     if (!puestoSeleccionado)
       return setError("Elegí un puesto antes de agregar.");
-
     setCargando(true);
     setError(null);
     setFeedbackAgregarPuesto("normal");
@@ -136,27 +248,17 @@ function EventoModal({
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error);
 
-      // ÉXITO: Mostramos el check
       setFeedbackAgregarPuesto("exito");
-
-      // Limpiamos los campos del formulario
       setPuestoSeleccionado("");
       setGrupoSeleccionado("");
       setEsObligatorio(false);
-
-      // Recargamos los datos del evento
       onGuardado(true);
-
-      // A los 4 segundos (4000ms), volvemos al estado normal
       setTimeout(() => {
         setFeedbackAgregarPuesto("normal");
       }, 4000);
     } catch (err) {
-      // ERROR: Mostramos la cruz
       setFeedbackAgregarPuesto("error");
       setError(err.message || "Error de conexión.");
-
-      // A los 4 segundos (4000ms), volvemos al estado normal
       setTimeout(() => {
         setFeedbackAgregarPuesto("normal");
       }, 4000);
@@ -297,22 +399,18 @@ function EventoModal({
         ? "Editar Evento"
         : "Detalle del Evento";
 
-  // Lógica para filtrar y ordenar los puestos
   const puestosFiltradosYOrdenados = useMemo(() => {
-    // Primero filtramos según el grupo seleccionado (si es null, mostramos todos)
     const filtrados =
       filtroGrupoId === null
         ? puestosDelEvento
         : puestosDelEvento.filter((ep) => ep.puesto?.grupoId === filtroGrupoId);
 
-    // Luego ordenamos: Obligatorios primero
     return [...filtrados].sort((a, b) => {
       if (a.esObligatorio === b.esObligatorio) return 0;
       return a.esObligatorio ? -1 : 1;
     });
   }, [puestosDelEvento, filtroGrupoId]);
 
-  // Extraer solo los grupos que tienen puestos en este evento para mostrar los botones
   const gruposEnEvento = useMemo(() => {
     const gruposMap = new Map();
     puestosDelEvento.forEach((ep) => {
@@ -326,7 +424,6 @@ function EventoModal({
     }));
   }, [puestosDelEvento]);
 
-  // Lógica para determinar el texto y la clase del botón
   let textoBoton = "Agregar puesto";
   let claseBoton = "modal-btn-agregar-puesto";
 
@@ -337,6 +434,9 @@ function EventoModal({
     textoBoton = "Error al agregar ✕";
     claseBoton += " estado-error";
   }
+
+  // MODIFICADO: Ahora obtenemos un array de IDs
+  const videosIds = extraerIdsYoutube(descripcion);
 
   return (
     <div className="modal-overlay" onClick={onCerrar}>
@@ -394,7 +494,10 @@ function EventoModal({
             disabled={!puedeEditar}
             placeholder="Ej: Pastor Juan"
           />
-          <label className="modal-label">Descripción (opcional)</label>
+
+          <label className="modal-label">
+            Descripción (opcional, podés pegar links de YouTube para referencia)
+          </label>
           <textarea
             className="modal-textarea"
             value={descripcion}
@@ -402,6 +505,28 @@ function EventoModal({
             disabled={!puedeEditar}
             rows={3}
           />
+
+          {/* MODIFICADO: Renderizamos un reproductor por cada video encontrado */}
+          {videosIds.length > 0 && modo !== "crear" && (
+            <div className="modal-videos-container">
+              <h4 className="modal-video-titulo">
+                {videosIds.length === 1
+                  ? "Video de referencia:"
+                  : "Videos de referencia:"}
+              </h4>
+              {videosIds.map((vidId) => (
+                <div key={vidId} className="modal-video-wrapper">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${vidId}`}
+                    title="YouTube video player"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              ))}
+            </div>
+          )}
 
           {puedeEditar && (
             <div className="modal-botones">
@@ -429,11 +554,87 @@ function EventoModal({
           )}
         </div>
 
+        {/* SECCIÓN DE ARCHIVOS */}
+        {modo !== "crear" && evento && (
+          <div className="modal-seccion">
+            <h3 className="modal-subtitulo">Archivos y recursos</h3>
+
+            {archivosDelEvento.length === 0 && (
+              <p className="modal-vacio">
+                No hay archivos adjuntos a este evento.
+              </p>
+            )}
+
+            {archivosDelEvento.length > 0 && (
+              <ul className="modal-archivos-lista">
+                {archivosDelEvento.map((archivo) => (
+                  <li key={archivo.id} className="modal-archivo-item">
+                    <div className="modal-archivo-info">
+                      <span className="modal-archivo-icono">
+                        {archivo.tipo === "pdf"
+                          ? "📄"
+                          : archivo.tipo === "audio"
+                            ? "🎵"
+                            : "🖼️"}
+                      </span>
+                      <span
+                        className="modal-archivo-nombre"
+                        title={archivo.nombreOriginal}
+                      >
+                        {archivo.nombreOriginal}
+                      </span>
+                    </div>
+                    <div className="modal-archivo-acciones">
+                      <a
+                        href={archivo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="modal-archivo-btn-ver"
+                      >
+                        Ver / Descargar
+                      </a>
+                      {puedeEditar && (
+                        <button
+                          className="modal-archivo-btn-borrar"
+                          onClick={() => handleEliminarArchivo(archivo.id)}
+                          title="Eliminar archivo"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div
+              className={`modal-subir-archivo-container ${isDragging ? "arrastrando" : ""}`}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+            >
+              <label className="modal-subir-archivo-btn">
+                {subiendoArchivo
+                  ? "Subiendo archivo..."
+                  : isDragging
+                    ? "Soltá el archivo aquí"
+                    : "+ Subir o arrastrar archivo (PDF, Audio o Imagen)"}
+                <input
+                  type="file"
+                  accept=".pdf,audio/*,image/*"
+                  onChange={handleSubirArchivoInput}
+                  disabled={subiendoArchivo}
+                  style={{ display: "none" }}
+                />
+              </label>
+            </div>
+          </div>
+        )}
+
         {modo !== "crear" && evento && (
           <div className="modal-seccion">
             <h3 className="modal-subtitulo">Puestos a cubrir</h3>
-
-            {/* Botones de filtro por grupo */}
             {gruposEnEvento.length > 0 && (
               <div className="modal-filtros-grupos">
                 <button
@@ -478,7 +679,6 @@ function EventoModal({
                       </span>
                     )}
                   </div>
-
                   {puedeEditar && (
                     <div
                       style={{
@@ -514,13 +714,11 @@ function EventoModal({
                     </div>
                   )}
                 </div>
-
                 <div className="modal-asignaciones">
                   {ep.asignaciones && ep.asignaciones.length > 0 ? (
                     <ul className="modal-asignaciones-lista">
                       {ep.asignaciones.map((a) => {
                         const puedeBorrar = puedeEditar || !!misTokens[a.id];
-
                         return (
                           <li key={a.id} className="modal-asignacion-item">
                             <span>{a.nombrePersona}</span>
@@ -529,7 +727,6 @@ function EventoModal({
                                 className="modal-btn-borrar-asignacion"
                                 onClick={() => handleBorrarAsignacion(a.id)}
                                 disabled={cargando}
-                                aria-label={`Borrar asignación de ${a.nombrePersona}`}
                               >
                                 ✕
                               </button>
@@ -544,7 +741,6 @@ function EventoModal({
                     </p>
                   )}
                 </div>
-
                 <div className="modal-anotarse">
                   <input
                     type="text"

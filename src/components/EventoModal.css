@@ -97,6 +97,39 @@
   border-color: var(--accent);
 }
 
+/* NUEVOS ESTILOS PARA EL VIDEO DE YOUTUBE */
+.modal-video-container {
+  margin-top: 25px;
+  background-color: var(--bg-secondary);
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.modal-video-titulo {
+  font-size: 1rem;
+  color: var(--brown);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.modal-video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.modal-video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
 .modal-error {
   background-color: #fde8e8;
   color: #b71c1c;
@@ -400,7 +433,6 @@
   accent-color: var(--primary);
 }
 
-/* BOTÓN AGREGAR PUESTO BASE */
 .modal-btn-agregar-puesto {
   width: 100%;
   padding: 16px;
@@ -424,16 +456,15 @@
   cursor: not-allowed;
 }
 
-/* NUEVOS ESTADOS DEL BOTÓN (Éxito y Error) */
 .modal-btn-agregar-puesto.estado-exito {
-  background-color: #2e7d32; /* Verde oscuro */
-  transform: scale(1.02); /* Se agranda un poquito */
+  background-color: #2e7d32;
+  transform: scale(1.02);
   box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
 }
 
 .modal-btn-agregar-puesto.estado-error {
-  background-color: #b71c1c; /* Rojo oscuro */
-  transform: scale(1.02); /* Se agranda un poquito */
+  background-color: #b71c1c;
+  transform: scale(1.02);
   box-shadow: 0 4px 12px rgba(183, 28, 28, 0.3);
 }
 
@@ -458,4 +489,163 @@
   .modal-btn-anotarse {
     width: 100%;
   }
+}
+
+/* ... estilos anteriores ... */
+
+/* NUEVOS ESTILOS PARA ARCHIVOS */
+.modal-archivos-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-archivo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 12px 15px;
+  border-radius: 12px;
+  gap: 15px;
+}
+
+.modal-archivo-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.modal-archivo-icono {
+  font-size: 1.2rem;
+}
+
+.modal-archivo-nombre {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-archivo-acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-archivo-btn-ver {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: var(--bg-secondary);
+  color: var(--brown);
+  text-decoration: none;
+  border-radius: 999px;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+.modal-archivo-btn-ver:hover {
+  background-color: var(--brown);
+  color: #fff;
+}
+
+.modal-archivo-btn-borrar {
+  background: transparent;
+  border: none;
+  color: #b71c1c;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 5px;
+  transition: 0.2s;
+}
+
+.modal-archivo-btn-borrar:hover {
+  color: #000;
+}
+
+.modal-subir-archivo-container {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.modal-subir-archivo-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background-color: transparent;
+  color: var(--accent);
+  border: 2px dashed var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-subir-archivo-btn:hover {
+  background-color: rgba(195, 147, 125, 0.1);
+}
+
+@media screen and (max-width: 600px) {
+  .modal-archivo-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Efecto cuando se arrastra un archivo encima */
+.modal-subir-archivo-container.arrastrando {
+  background-color: rgba(195, 147, 125, 0.15);
+  border-color: var(--brown);
+  transform: scale(1.02);
+}
+
+@media screen and (max-width: 600px) {
+  .modal-archivo-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* NUEVOS ESTILOS PARA MULTIPLES VIDEOS */
+.modal-videos-container {
+  margin-top: 25px;
+  background-color: var(--bg-secondary);
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Separación entre videos si hay más de uno */
+}
+
+.modal-video-titulo {
+  font-size: 1rem;
+  color: var(--brown);
+  margin: 0;
+  font-weight: 600;
+}
+
+.modal-video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.modal-video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
 }
