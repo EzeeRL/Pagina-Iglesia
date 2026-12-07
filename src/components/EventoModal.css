@@ -157,8 +157,7 @@
   color: var(--text);
 }
 
-.modal-input,
-.modal-textarea {
+.modal-input {
   width: 100%;
   padding: 14px 16px;
   font-size: 1rem;
@@ -171,20 +170,14 @@
   transition: 0.3s;
 }
 
-.modal-input:focus,
-.modal-textarea:focus {
+.modal-input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(195, 147, 125, 0.2);
 }
 
-.modal-input:disabled,
-.modal-textarea:disabled {
+.modal-input:disabled {
   background-color: rgba(0, 0, 0, 0.03);
   cursor: not-allowed;
-}
-
-.modal-textarea {
-  resize: vertical;
 }
 
 .modal-fila {
@@ -641,7 +634,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 0; /* Antes había descripción abajo, ahora no hace falta margen extra */
   position: relative;
   z-index: 1;
 }
@@ -661,17 +654,6 @@
 .meta-item b {
   color: var(--text);
   font-weight: 700;
-}
-
-.header-descripcion {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: var(--text);
-  white-space: pre-wrap;
-  border-top: 1px solid rgba(142, 92, 57, 0.1);
-  padding-top: 20px;
-  position: relative;
-  z-index: 1;
 }
 
 /* =========================================

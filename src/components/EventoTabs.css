@@ -130,6 +130,7 @@
   min-width: 55px;
   text-align: right;
   font-size: 1.05rem;
+  white-space: nowrap;
 }
 
 .crono-texto {
@@ -137,6 +138,32 @@
   color: var(--text);
   font-weight: 500;
   font-size: 1.05rem;
+}
+
+/* ACCIONES Y BOTONES DEL CRONOGRAMA */
+.crono-acciones {
+  display: flex;
+  gap: 5px;
+}
+
+.btn-editar-item {
+  background: rgba(195, 147, 125, 0.1);
+  border: none;
+  color: var(--accent);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 0.9rem;
+}
+
+.btn-editar-item:hover {
+  background-color: var(--accent);
+  color: #fff;
 }
 
 .btn-borrar-item {
@@ -159,6 +186,7 @@
   color: #fff;
 }
 
+/* CAJA PARA AGREGAR AL CRONOGRAMA */
 .crono-add-box {
   display: flex;
   gap: 10px;
@@ -166,6 +194,12 @@
   padding: 15px;
   border-radius: 12px;
   border: 2px dashed rgba(195, 147, 125, 0.4);
+}
+
+.crono-add-times {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .input-crono,
@@ -185,7 +219,7 @@
 }
 
 .input-crono {
-  width: 120px;
+  width: 90px;
 }
 
 .input-crono-text {
@@ -208,11 +242,78 @@
   background-color: #7a1c1c;
 }
 
+/* MODO EDICIÓN CRONOGRAMA */
+.crono-edit-mode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.crono-edit-times {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.input-crono-edit-hora {
+  width: 90px;
+  padding: 8px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.input-crono-edit-texto {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.crono-edit-botones {
+  display: flex;
+  gap: 5px;
+}
+
+.btn-guardar-edit,
+.btn-cancelar-edit {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-guardar-edit {
+  background-color: #4caf50;
+  color: white;
+}
+
+.btn-guardar-edit:hover {
+  background-color: #2e7d32;
+}
+
+.btn-cancelar-edit {
+  background-color: #f44336;
+  color: white;
+}
+
+.btn-cancelar-edit:hover {
+  background-color: #b71c1c;
+}
+
 /* =========================================
    2. EQUIPO
    ========================================= */
 
-/* Filtros con margen inferior para separarlos de las tarjetas */
 .modal-filtros-grupos {
   display: flex;
   flex-wrap: wrap;
@@ -230,7 +331,6 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
-/* El header es columna en móvil y fila en escritorio */
 .equipo-puesto-header {
   display: flex;
   justify-content: space-between;
@@ -240,24 +340,21 @@
   margin-bottom: 15px;
 }
 
-/* Este contenedor debe ocupar todo el ancho para que space-between funcione */
 .equipo-puesto-info {
   display: flex;
   flex-direction: column;
   gap: 8px;
   flex: 1;
-  min-width: 250px; /* Asegura que en escritorio no se aplaste demasiado */
+  min-width: 250px;
 }
 
-/* Fila superior: Grupo a la izq, Obligatorio a la der */
 .equipo-puesto-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%; /* Clave para que los extremos funcionen */
+  width: 100%;
 }
 
-/* Fila inferior: Nombre del puesto */
 .equipo-puesto-bottom {
   display: flex;
 }
@@ -468,6 +565,26 @@
   background-color: #b07c64;
 }
 
+.btn-borrar-cancion {
+  background: rgba(183, 28, 28, 0.1);
+  border: none;
+  color: #b71c1c;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 0.8rem;
+}
+
+.btn-borrar-cancion:hover {
+  background-color: #b71c1c;
+  color: #fff;
+}
+
 /* =========================================
    4. NOTAS
    ========================================= */
@@ -493,9 +610,144 @@
   background-color: #fff;
 }
 
+.notas-lectura {
+  padding: 0;
+  background: transparent;
+}
+
+.nota-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(142, 92, 57, 0.15);
+}
+
+.nota-item p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+  flex: 1;
+  white-space: pre-wrap;
+}
+
+.nota-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.btn-borrar-nota {
+  background: rgba(183, 28, 28, 0.1);
+  border: none;
+  color: #b71c1c;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 0.8rem;
+  margin-left: 15px;
+  flex-shrink: 0;
+}
+
+.btn-borrar-nota:hover {
+  background-color: #b71c1c;
+  color: #fff;
+}
+
 /* =========================================
    5. ARCHIVOS Y LINKS
    ========================================= */
+
+.subtitulo-seccion {
+  font-size: 1.1rem;
+  color: var(--brown);
+  margin: 0 0 15px 0;
+  border-bottom: 1px solid rgba(142, 92, 57, 0.1);
+  padding-bottom: 5px;
+}
+
+.seccion-links-canciones {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.cancion-link-card {
+  background-color: var(--bg-secondary);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.cancion-link-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.cancion-link-nombre {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.btn-copiar-link {
+  background-color: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-copiar-link:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.link-texto-container {
+  background-color: #fff;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.link-texto {
+  color: var(--brown);
+  text-decoration: underline;
+  word-break: break-all;
+  font-size: 0.95rem;
+}
 
 .lista-archivos {
   display: flex;
@@ -614,12 +866,45 @@
     flex-direction: column;
   }
 
-  .input-crono {
+  .crono-add-times {
+    width: 100%;
+  }
+
+  .crono-add-times .input-crono {
+    flex: 1;
+    width: auto;
+  }
+
+  .input-crono-text {
     width: 100%;
   }
 
   .btn-add-crono {
     width: 100%;
+  }
+
+  .crono-edit-mode {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .crono-edit-times {
+    width: 100%;
+  }
+
+  .input-crono-edit-hora {
+    flex: 1;
+    width: auto;
+  }
+
+  .input-crono-edit-texto {
+    width: 100%;
+  }
+
+  .crono-edit-botones {
+    width: 100%;
+    justify-content: flex-end;
   }
 
   /* Ajustes del Equipo en Móvil */
@@ -628,7 +913,6 @@
     gap: 15px;
   }
 
-  /* En móvil, el contenedor de info pierde el min-width para no romper */
   .equipo-puesto-info {
     min-width: 0;
     width: 100%;
@@ -655,5 +939,92 @@
   .nombre-archivo {
     flex: 1 1 100%;
     margin-bottom: 10px;
+  }
+
+  /* Ajustes para los links de canciones en móvil */
+  .cancion-link-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .btn-copiar-link {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ... (tus estilos anteriores) ... */
+
+/* =========================================
+   1. CRONOGRAMA
+   ========================================= */
+
+/* ... (estilos de lista y crono-item) ... */
+
+.crono-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--bg-secondary);
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+  transition: all 0.2s ease;
+  /* Cursor para indicar que se puede arrastrar */
+  cursor: grab;
+}
+
+.crono-item:active {
+  cursor: grabbing;
+}
+
+/* Efecto visual cuando estás arrastrando el ítem */
+.crono-item.dragging {
+  opacity: 0.4;
+  border: 2px dashed var(--primary);
+  background-color: rgba(150, 36, 36, 0.05);
+  transform: scale(0.98);
+}
+
+/* Ícono de "agarre" al costado */
+.drag-handle {
+  color: var(--accent);
+  font-size: 1.2rem;
+  cursor: grab;
+  padding-right: 10px;
+  user-select: none;
+}
+
+.crono-hora {
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 55px;
+  text-align: right;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  /* Importante para que el drag no seleccione texto por accidente */
+  user-select: none;
+}
+
+.crono-texto {
+  flex: 1;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 1.05rem;
+  user-select: none;
+}
+
+/* ... (resto de tus estilos del cronograma) ... */
+
+/* Ajustes para móvil en el cronograma */
+@media screen and (max-width: 600px) {
+  /* ... (otros ajustes de cronograma) ... */
+
+  .crono-item {
+    padding: 15px 10px;
+    gap: 10px;
   }
 }

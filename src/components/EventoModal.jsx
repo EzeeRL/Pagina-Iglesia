@@ -20,7 +20,6 @@ function EventoModal({
   const [fecha, setFecha] = useState("");
   const [hora, setHora] = useState("");
   const [director, setDirector] = useState("");
-  const [descripcion, setDescripcion] = useState("");
 
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState(null);
@@ -40,14 +39,12 @@ function EventoModal({
       setFecha(fechaInicial ? format(fechaInicial, "yyyy-MM-dd") : "");
       setHora("");
       setDirector("");
-      setDescripcion("");
       setArchivosDelEvento([]);
     } else if (evento) {
       setTitulo(evento.titulo || "");
       setFecha(evento.fecha || "");
       setHora(evento.hora || "");
       setDirector(evento.director || "");
-      setDescripcion(evento.descripcion || "");
       setArchivosDelEvento(evento.archivos || []);
     }
   }, [modo, evento, fechaInicial]);
@@ -71,7 +68,6 @@ function EventoModal({
           fecha,
           hora: hora || null,
           director: director || null,
-          descripcion: descripcion || null,
         }),
       });
 
@@ -95,9 +91,18 @@ function EventoModal({
       );
       const resData = await response.json();
       if (!response.ok || !resData.ok) throw new Error(resData.error);
-      onGuardado(true);
+
+      const getRes = await fetch(
+        `${API_URL}/api/organizador/eventos/${evento.id}`,
+      );
+      const getData = await getRes.json();
+      if (getData.ok) {
+        onGuardado(true, getData.data);
+      }
+      return getData.data;
     } catch (err) {
       setError(err.message || "Error al guardar cambios.");
+      return null;
     }
   };
 
@@ -250,7 +255,6 @@ function EventoModal({
     }
   };
 
-  // AQUÍ ESTÁ LA FUNCIÓN QUE FALTABA
   const handleActualizarObligatorio = async (eventoPuestoId, nuevoEstado) => {
     try {
       const response = await authFetch(
@@ -265,6 +269,25 @@ function EventoModal({
       onGuardado(true);
     } catch (err) {
       setError(err.message || "Error al actualizar el puesto.");
+    }
+  };
+
+  const handleAgregarPuesto = async (puestoId, esObligatorio) => {
+    try {
+      const response = await authFetch(
+        `${API_URL}/api/organizador/eventos/${evento.id}/puestos`,
+        {
+          method: "POST",
+          body: JSON.stringify({ puestoId, esObligatorio }),
+        },
+      );
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error);
+      onGuardado(true);
+      return true;
+    } catch (err) {
+      setError(err.message || "Error al agregar el puesto.");
+      return false;
     }
   };
 
@@ -330,16 +353,6 @@ function EventoModal({
               onChange={(e) => setDirector(e.target.value)}
             />
 
-            <label className="modal-label">
-              Descripción (con links de YouTube si es necesario)
-            </label>
-            <textarea
-              className="modal-textarea"
-              value={descripcion}
-              onChange={(e) => setDescripcion(e.target.value)}
-              rows={3}
-            />
-
             <div className="modal-botones">
               <button
                 className="modal-btn-guardar"
@@ -370,10 +383,6 @@ function EventoModal({
                 </span>
               )}
             </div>
-
-            {descripcion && (
-              <div className="header-descripcion">{descripcion}</div>
-            )}
           </div>
         )}
 
@@ -395,7 +404,8 @@ function EventoModal({
             handleAnotarse={handleAnotarse}
             handleBorrarAsignacion={handleBorrarAsignacion}
             handleQuitarPuesto={handleQuitarPuesto}
-            handleActualizarObligatorio={handleActualizarObligatorio} // <-- PROP AGREGADA
+            handleActualizarObligatorio={handleActualizarObligatorio}
+            handleAgregarPuesto={handleAgregarPuesto}
             gruposDisponibles={gruposDisponibles}
             equipoDisponible={equipoDisponible}
           />

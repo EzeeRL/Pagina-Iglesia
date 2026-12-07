@@ -1,5 +1,13 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import "./EventoTabs.css";
+
+const extraerIdYoutube = (url) => {
+  if (!url) return null;
+  const regex =
+    /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
+  const match = url.match(regex);
+  return match ? match[1] : null;
+};
 
 function EventoTabs({
   evento,
@@ -23,11 +31,23 @@ function EventoTabs({
 }) {
   const [tabActiva, setTabActiva] = useState("cronograma");
 
+  // Estados para agregar un nuevo ítem
   const [nuevoItemCrono, setNuevoItemCrono] = useState("");
   const [nuevaHoraCrono, setNuevaHoraCrono] = useState("");
+  const [nuevaHoraFinCrono, setNuevaHoraFinCrono] = useState("");
 
-  const [notas, setNotas] = useState(evento.notas || "");
-  const [canciones, setCanciones] = useState(evento.canciones || []);
+  // Estados para editar un ítem
+  const [editandoCronoId, setEditandoCronoId] = useState(null);
+  const [editTexto, setEditTexto] = useState("");
+  const [editHora, setEditHora] = useState("");
+  const [editHoraFin, setEditHoraFin] = useState("");
+
+  // NUEVO: Estado para el Drag & Drop del cronograma
+  const [draggedItemIndex, setDraggedItemIndex] = useState(null);
+
+  const [nuevaNota, setNuevaNota] = useState("");
+  const [notas, setNotas] = useState([]);
+  const [canciones, setCanciones] = useState([]);
 
   const [filtroGrupoId, setFiltroGrupoId] = useState(null);
   const [grupoSeleccionado, setGrupoSeleccionado] = useState("");
@@ -37,43 +57,161 @@ function EventoTabs({
 
   const refArchivos = useRef(null);
 
+  useEffect(() => {
+    let notasLimpias = [];
+    if (Array.isArray(evento.notas)) {
+      evento.notas.forEach((nota) => {
+        if (typeof nota.texto === "string" && nota.texto.startsWith("[")) {
+          try {
+            const parseadas = JSON.parse(nota.texto);
+            if (Array.isArray(parseadas)) {
+              notasLimpias.push(...parseadas);
+              return;
+            }
+          } catch (e) {}
+        }
+        notasLimpias.push(nota);
+      });
+    } else if (typeof evento.notas === "string" && evento.notas.trim() !== "") {
+      notasLimpias = [{ id: Date.now(), texto: evento.notas }];
+    }
+    setNotas(notasLimpias);
+
+    if (Array.isArray(evento.canciones)) {
+      setCanciones(evento.canciones);
+    } else {
+      setCanciones([]);
+    }
+  }, [evento]);
+
   const scrollToRef = (ref) => {
     if (ref.current) {
       ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
-  const handleAddCrono = () => {
+  // --- CRONOGRAMA: AGREGAR ---
+  const handleAddCrono = async () => {
     if (!nuevoItemCrono.trim()) return;
     const nuevo = {
       id: Date.now(),
       texto: nuevoItemCrono,
       hora: nuevaHoraCrono,
+      horaFin: nuevaHoraFinCrono,
     };
     const nuevoCronograma = [...(evento.cronograma || []), nuevo];
-    onGuardarEvento({ cronograma: nuevoCronograma });
+    await onGuardarEvento({ cronograma: nuevoCronograma });
+
     setNuevoItemCrono("");
     setNuevaHoraCrono("");
+    setNuevaHoraFinCrono("");
   };
 
-  const handleDeleteCrono = (id) => {
+  const handleDeleteCrono = async (id) => {
+    if (
+      !window.confirm("¿Seguro que querés eliminar este ítem del cronograma?")
+    )
+      return;
     const nuevoCronograma = evento.cronograma.filter((item) => item.id !== id);
-    onGuardarEvento({ cronograma: nuevoCronograma });
+    await onGuardarEvento({ cronograma: nuevoCronograma });
   };
 
-  const handleGuardarNotas = () => {
-    onGuardarEvento({ notas });
+  // --- CRONOGRAMA: EDITAR ---
+  const iniciarEdicionCrono = (item) => {
+    setEditandoCronoId(item.id);
+    setEditTexto(item.texto);
+    setEditHora(item.hora || "");
+    setEditHoraFin(item.horaFin || "");
   };
 
-  const handleAddCancion = () => {
+  const cancelarEdicionCrono = () => {
+    setEditandoCronoId(null);
+    setEditTexto("");
+    setEditHora("");
+    setEditHoraFin("");
+  };
+
+  const guardarEdicionCrono = async (id) => {
+    const nuevoCronograma = evento.cronograma.map((item) => {
+      if (item.id === id) {
+        return {
+          ...item,
+          texto: editTexto,
+          hora: editHora,
+          horaFin: editHoraFin,
+        };
+      }
+      return item;
+    });
+    await onGuardarEvento({ cronograma: nuevoCronograma });
+    cancelarEdicionCrono();
+  };
+
+  // --- CRONOGRAMA: DRAG & DROP ---
+  const handleDragStart = (e, index) => {
+    if (!puedeEditar) return; // Solo admins pueden arrastrar
+    setDraggedItemIndex(index);
+    // Necesario para que Firefox permita el drag
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/html", e.target.outerHTML);
+  };
+
+  const handleDragOverItem = (e, index) => {
+    e.preventDefault(); // Permite soltar
+    if (draggedItemIndex === null || draggedItemIndex === index) return;
+
+    // Reordenar en vivo mientras se arrastra
+    const nuevoCronograma = [...evento.cronograma];
+    const itemArrastrado = nuevoCronograma.splice(draggedItemIndex, 1)[0];
+    nuevoCronograma.splice(index, 0, itemArrastrado);
+
+    // Actualizamos la vista previa (aunque el backend se actualiza al soltar)
+    // Para evitar parpadeos, actualizamos el índice actual
+    setDraggedItemIndex(index);
+  };
+
+  const handleDropItem = async (e) => {
+    e.preventDefault();
+    if (draggedItemIndex === null) return;
+
+    // Guardamos la nueva posición en el backend
+    await onGuardarEvento({ cronograma: evento.cronograma });
+    setDraggedItemIndex(null);
+  };
+
+  const handleDragEnd = () => {
+    setDraggedItemIndex(null);
+  };
+
+  // --- NOTAS ---
+  const handleAgregarNota = async () => {
+    if (!nuevaNota.trim()) return;
+    const nueva = { id: Date.now(), texto: nuevaNota.trim() };
+    const nuevasNotas = [...notas, nueva];
+    await onGuardarEvento({ notas: nuevasNotas });
+    setNuevaNota("");
+  };
+
+  const handleEliminarNota = async (id) => {
+    if (!window.confirm("¿Eliminar esta nota?")) return;
+    const nuevasNotas = notas.filter((n) => n.id !== id);
+    await onGuardarEvento({ notas: nuevasNotas });
+  };
+
+  // --- CANCIONES ---
+  const handleAddCancion = async () => {
     const nombre = prompt("Nombre de la canción:");
     if (!nombre) return;
-    const link = prompt("Link de YouTube (opcional):");
-
+    const link = prompt("Link de referencia (YouTube u otro):");
     const nuevaCancion = { id: Date.now(), nombre, link };
     const nuevasCanciones = [...canciones, nuevaCancion];
-    setCanciones(nuevasCanciones);
-    onGuardarEvento({ canciones: nuevasCanciones });
+    await onGuardarEvento({ canciones: nuevasCanciones });
+  };
+
+  const handleEliminarCancion = async (id) => {
+    if (!window.confirm("¿Eliminar esta canción de la lista?")) return;
+    const nuevasCanciones = canciones.filter((c) => c.id !== id);
+    await onGuardarEvento({ canciones: nuevasCanciones });
   };
 
   const puestosFiltrados =
@@ -275,17 +413,85 @@ function EventoTabs({
           <div className="tab-pane">
             <h3 className="tab-titulo">Cronograma</h3>
             <ul className="crono-lista">
-              {(evento.cronograma || []).map((item) => (
-                <li key={item.id} className="crono-item">
-                  <span className="crono-hora">{item.hora || "--:--"}</span>
-                  <span className="crono-texto">{item.texto}</span>
-                  {puedeEditar && (
-                    <button
-                      className="btn-borrar-item"
-                      onClick={() => handleDeleteCrono(item.id)}
-                    >
-                      ✕
-                    </button>
+              {(evento.cronograma || []).map((item, index) => (
+                <li
+                  key={item.id}
+                  className={`crono-item ${draggedItemIndex === index ? "dragging" : ""}`}
+                  draggable={puedeEditar && editandoCronoId !== item.id}
+                  onDragStart={(e) => handleDragStart(e, index)}
+                  onDragOver={(e) => handleDragOverItem(e, index)}
+                  onDrop={handleDropItem}
+                  onDragEnd={handleDragEnd}
+                >
+                  {editandoCronoId === item.id ? (
+                    // MODO EDICIÓN
+                    <div className="crono-edit-mode">
+                      <div className="crono-edit-times">
+                        <input
+                          type="time"
+                          value={editHora}
+                          onChange={(e) => setEditHora(e.target.value)}
+                          className="input-crono-edit-hora"
+                          title="Hora de inicio"
+                        />
+                        <span>-</span>
+                        <input
+                          type="time"
+                          value={editHoraFin}
+                          onChange={(e) => setEditHoraFin(e.target.value)}
+                          className="input-crono-edit-hora"
+                          title="Hora de fin"
+                        />
+                      </div>
+                      <input
+                        type="text"
+                        value={editTexto}
+                        onChange={(e) => setEditTexto(e.target.value)}
+                        className="input-crono-edit-texto"
+                      />
+                      <div className="crono-edit-botones">
+                        <button
+                          className="btn-guardar-edit"
+                          onClick={() => guardarEdicionCrono(item.id)}
+                        >
+                          ✓
+                        </button>
+                        <button
+                          className="btn-cancelar-edit"
+                          onClick={cancelarEdicionCrono}
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    // MODO LECTURA
+                    <>
+                      {puedeEditar && <div className="drag-handle">☰</div>}
+                      <span className="crono-hora">
+                        {item.hora || "--:--"}{" "}
+                        {item.horaFin && `- ${item.horaFin}`}
+                      </span>
+                      <span className="crono-texto">{item.texto}</span>
+                      {puedeEditar && (
+                        <div className="crono-acciones">
+                          <button
+                            className="btn-editar-item"
+                            onClick={() => iniciarEdicionCrono(item)}
+                            title="Editar"
+                          >
+                            ✎
+                          </button>
+                          <button
+                            className="btn-borrar-item"
+                            onClick={() => handleDeleteCrono(item.id)}
+                            title="Eliminar"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      )}
+                    </>
                   )}
                 </li>
               ))}
@@ -293,12 +499,23 @@ function EventoTabs({
 
             {puedeEditar && (
               <div className="crono-add-box">
-                <input
-                  type="time"
-                  value={nuevaHoraCrono}
-                  onChange={(e) => setNuevaHoraCrono(e.target.value)}
-                  className="input-crono"
-                />
+                <div className="crono-add-times">
+                  <input
+                    type="time"
+                    value={nuevaHoraCrono}
+                    onChange={(e) => setNuevaHoraCrono(e.target.value)}
+                    className="input-crono"
+                    title="Inicio"
+                  />
+                  <span>-</span>
+                  <input
+                    type="time"
+                    value={nuevaHoraFinCrono}
+                    onChange={(e) => setNuevaHoraFinCrono(e.target.value)}
+                    className="input-crono"
+                    title="Fin"
+                  />
+                </div>
                 <input
                   type="text"
                   placeholder="Ej: Bienvenida..."
@@ -502,17 +719,28 @@ function EventoTabs({
               {canciones.map((c) => (
                 <li key={c.id} className="cancion-item">
                   <span>{c.nombre}</span>
-                  {c.link && (
-                    <button
-                      className="btn-link-cancion"
-                      onClick={() => {
-                        setTabActiva("archivos");
-                        setTimeout(() => scrollToRef(refArchivos), 100);
-                      }}
-                    >
-                      Ver Link de Referencia
-                    </button>
-                  )}
+                  <div style={{ display: "flex", gap: "10px" }}>
+                    {c.link && (
+                      <button
+                        className="btn-link-cancion"
+                        onClick={() => {
+                          setTabActiva("archivos");
+                          setTimeout(() => scrollToRef(refArchivos), 100);
+                        }}
+                      >
+                        Ver en Archivos
+                      </button>
+                    )}
+                    {puedeEditar && (
+                      <button
+                        className="btn-borrar-cancion"
+                        onClick={() => handleEliminarCancion(c.id)}
+                        title="Eliminar canción"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -527,22 +755,119 @@ function EventoTabs({
         {tabActiva === "notas" && (
           <div className="tab-pane">
             <h3 className="tab-titulo">Notas</h3>
-            <textarea
-              className="input-notas"
-              rows={6}
-              value={notas}
-              onChange={(e) => setNotas(e.target.value)}
-              onBlur={handleGuardarNotas}
-              disabled={!puedeEditar}
-              placeholder="Escribe notas importantes aquí..."
-            />
+
+            {puedeEditar && (
+              <div className="notas-editor">
+                <textarea
+                  className="input-notas"
+                  rows={4}
+                  value={nuevaNota}
+                  onChange={(e) => setNuevaNota(e.target.value)}
+                  placeholder="Escribe una nota nueva aquí..."
+                />
+                <button
+                  className="btn-add"
+                  style={{ marginTop: "10px", marginBottom: "30px" }}
+                  onClick={handleAgregarNota}
+                >
+                  + Agregar Nota
+                </button>
+              </div>
+            )}
+
+            {notas && Array.isArray(notas) && notas.length > 0 ? (
+              <div className="notas-lectura">
+                {notas.map((nota) => (
+                  <div key={nota.id} className="nota-item">
+                    <p>{nota.texto}</p>
+                    {puedeEditar && (
+                      <button
+                        className="btn-borrar-nota"
+                        onClick={() => handleEliminarNota(nota.id)}
+                        title="Eliminar nota"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="texto-vacio">
+                No hay notas guardadas para este evento.
+              </p>
+            )}
           </div>
         )}
 
         {tabActiva === "archivos" && (
           <div className="tab-pane" ref={refArchivos}>
             <h3 className="tab-titulo">Archivos y Links</h3>
+
+            {canciones &&
+              Array.isArray(canciones) &&
+              canciones.filter((c) => c.link).length > 0 && (
+                <div className="seccion-links-canciones">
+                  <h4 className="subtitulo-seccion">
+                    Links de Referencia de Canciones
+                  </h4>
+                  {canciones
+                    .filter((c) => c.link)
+                    .map((c) => {
+                      const videoId = extraerIdYoutube(c.link);
+                      return (
+                        <div key={`link-${c.id}`} className="cancion-link-card">
+                          <div className="cancion-link-header">
+                            <span className="cancion-link-nombre">
+                              🎵 {c.nombre}
+                            </span>
+                            {!videoId && (
+                              <button
+                                className="btn-copiar-link"
+                                onClick={() => {
+                                  navigator.clipboard.writeText(c.link);
+                                  alert("Link copiado al portapapeles");
+                                }}
+                              >
+                                Copiar Link
+                              </button>
+                            )}
+                          </div>
+                          {videoId ? (
+                            <div className="video-wrapper">
+                              <iframe
+                                src={`https://www.youtube.com/embed/${videoId}`}
+                                title={`Video de ${c.nombre}`}
+                                frameBorder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowFullScreen
+                              ></iframe>
+                            </div>
+                          ) : (
+                            <div className="link-texto-container">
+                              <a
+                                href={c.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="link-texto"
+                              >
+                                {c.link}
+                              </a>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                </div>
+              )}
+
+            <h4 className="subtitulo-seccion" style={{ marginTop: "30px" }}>
+              Archivos del Evento
+            </h4>
             <div className="lista-archivos">
+              {archivosDelEvento.length === 0 && (
+                <p className="texto-vacio">No hay archivos subidos aún.</p>
+              )}
               {archivosDelEvento.map((archivo) => (
                 <div key={archivo.id} className="archivo-card">
                   <span className="icono-archivo">
