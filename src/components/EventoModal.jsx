@@ -312,11 +312,11 @@ function EventoModal({
         {puedeEditar ? (
           <div className="modal-seccion">
             <h2 className="modal-titulo">
-              {modo === "crear" ? "Nuevo Evento" : "Editar Evento"}
+              {modo === "crear" ? "Nueva Reunión" : "Editar Reunión"}
             </h2>
             {error && <div className="modal-error">{error}</div>}
 
-            <label className="modal-label">Título del Evento</label>
+            <label className="modal-label">Título de la Reunión</label>
             <input
               type="text"
               className="modal-input"

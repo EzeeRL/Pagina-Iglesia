@@ -1028,3 +1028,59 @@
     gap: 10px;
   }
 }
+
+/* ... (tus estilos anteriores) ... */
+
+/* =========================================
+   RESUMEN DE ASIGNADOS (Dentro de Equipo)
+   ========================================= */
+
+.resumen-asignados {
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-left: 4px solid var(--brown);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.resumen-titulo {
+  font-size: 1rem;
+  color: var(--brown);
+  margin: 0 0 15px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.resumen-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resumen-lista li {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text);
+  border-bottom: 1px solid rgba(142, 92, 57, 0.1);
+  padding-bottom: 5px;
+}
+
+.resumen-lista li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.resumen-nombre {
+  font-weight: 600;
+}
+
+.resumen-grupo {
+  font-size: 0.85rem;
+  color: #888;
+  margin-left: 8px;
+}

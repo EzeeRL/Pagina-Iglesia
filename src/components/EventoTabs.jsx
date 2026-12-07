@@ -42,7 +42,7 @@ function EventoTabs({
   const [editHora, setEditHora] = useState("");
   const [editHoraFin, setEditHoraFin] = useState("");
 
-  // NUEVO: Estado para el Drag & Drop del cronograma
+  // Estado para el Drag & Drop del cronograma
   const [draggedItemIndex, setDraggedItemIndex] = useState(null);
 
   const [nuevaNota, setNuevaNota] = useState("");
@@ -149,32 +149,25 @@ function EventoTabs({
 
   // --- CRONOGRAMA: DRAG & DROP ---
   const handleDragStart = (e, index) => {
-    if (!puedeEditar) return; // Solo admins pueden arrastrar
+    if (!puedeEditar) return;
     setDraggedItemIndex(index);
-    // Necesario para que Firefox permita el drag
     e.dataTransfer.effectAllowed = "move";
     e.dataTransfer.setData("text/html", e.target.outerHTML);
   };
 
   const handleDragOverItem = (e, index) => {
-    e.preventDefault(); // Permite soltar
+    e.preventDefault();
     if (draggedItemIndex === null || draggedItemIndex === index) return;
 
-    // Reordenar en vivo mientras se arrastra
     const nuevoCronograma = [...evento.cronograma];
     const itemArrastrado = nuevoCronograma.splice(draggedItemIndex, 1)[0];
     nuevoCronograma.splice(index, 0, itemArrastrado);
-
-    // Actualizamos la vista previa (aunque el backend se actualiza al soltar)
-    // Para evitar parpadeos, actualizamos el índice actual
     setDraggedItemIndex(index);
   };
 
   const handleDropItem = async (e) => {
     e.preventDefault();
     if (draggedItemIndex === null) return;
-
-    // Guardamos la nueva posición en el backend
     await onGuardarEvento({ cronograma: evento.cronograma });
     setDraggedItemIndex(null);
   };
@@ -262,6 +255,21 @@ function EventoTabs({
       setTimeout(() => setFeedbackAgregar("normal"), 3000);
     }
   };
+
+  // EXTRAER LISTA DE ASIGNADOS PARA EL RESUMEN
+  const asignadosResumen = [];
+  (evento.eventosPuestos || []).forEach((ep) => {
+    if (ep.asignaciones && ep.asignaciones.length > 0) {
+      ep.asignaciones.forEach((a) => {
+        if (!asignadosResumen.find((x) => x.nombre === a.nombrePersona)) {
+          asignadosResumen.push({
+            nombre: a.nombrePersona,
+            grupo: ep.puesto?.grupo?.nombre,
+          });
+        }
+      });
+    }
+  });
 
   const tabs = [
     {
@@ -424,7 +432,6 @@ function EventoTabs({
                   onDragEnd={handleDragEnd}
                 >
                   {editandoCronoId === item.id ? (
-                    // MODO EDICIÓN
                     <div className="crono-edit-mode">
                       <div className="crono-edit-times">
                         <input
@@ -465,7 +472,6 @@ function EventoTabs({
                       </div>
                     </div>
                   ) : (
-                    // MODO LECTURA
                     <>
                       {puedeEditar && <div className="drag-handle">☰</div>}
                       <span className="crono-hora">
@@ -534,6 +540,23 @@ function EventoTabs({
         {tabActiva === "equipo" && (
           <div className="tab-pane">
             <h3 className="tab-titulo">Equipo</h3>
+
+            {/* NUEVO RESUMEN DE ASIGNADOS */}
+            {asignadosResumen.length > 0 && (
+              <div className="resumen-asignados">
+                <h4 className="resumen-titulo">
+                  Equipo confirmado para esta reunión:
+                </h4>
+                <ul className="resumen-lista">
+                  {asignadosResumen.map((p, idx) => (
+                    <li key={idx}>
+                      <span className="resumen-nombre">{p.nombre}</span>
+                      <span className="resumen-grupo">({p.grupo})</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {gruposEnEvento.length > 0 && (
               <div className="modal-filtros-grupos">
