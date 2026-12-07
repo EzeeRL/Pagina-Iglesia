@@ -42,7 +42,8 @@ function EventoTabs({
   const [editHora, setEditHora] = useState("");
   const [editHoraFin, setEditHoraFin] = useState("");
 
-  // Estado para el Drag & Drop del cronograma
+  // NUEVO: Estado local para el orden visual mientras se arrastra
+  const [ordenTemporal, setOrdenTemporal] = useState(null);
   const [draggedItemIndex, setDraggedItemIndex] = useState(null);
 
   const [nuevaNota, setNuevaNota] = useState("");
@@ -56,6 +57,13 @@ function EventoTabs({
   const [feedbackAgregar, setFeedbackAgregar] = useState("normal");
 
   const refArchivos = useRef(null);
+
+  // Sincronizar el orden temporal con el real
+  useEffect(() => {
+    if (ordenTemporal === null) {
+      // Si no estamos arrastrando, mostramos el orden real del evento
+    }
+  }, [evento]);
 
   useEffect(() => {
     let notasLimpias = [];
@@ -147,32 +155,50 @@ function EventoTabs({
     cancelarEdicionCrono();
   };
 
-  // --- CRONOGRAMA: DRAG & DROP ---
+  // --- CRONOGRAMA: DRAG & DROP MEJORADO ---
   const handleDragStart = (e, index) => {
     if (!puedeEditar) return;
     setDraggedItemIndex(index);
+    // Copiamos el arreglo actual al estado temporal para manipularlo visualmente
+    setOrdenTemporal([...evento.cronograma]);
     e.dataTransfer.effectAllowed = "move";
     e.dataTransfer.setData("text/html", e.target.outerHTML);
   };
 
   const handleDragOverItem = (e, index) => {
-    e.preventDefault();
-    if (draggedItemIndex === null || draggedItemIndex === index) return;
+    e.preventDefault(); // Permite que se suelte aquí
+    if (
+      draggedItemIndex === null ||
+      draggedItemIndex === index ||
+      !ordenTemporal
+    )
+      return;
 
-    const nuevoCronograma = [...evento.cronograma];
-    const itemArrastrado = nuevoCronograma.splice(draggedItemIndex, 1)[0];
-    nuevoCronograma.splice(index, 0, itemArrastrado);
-    setDraggedItemIndex(index);
+    // Reordenamos visualmente el estado temporal sin tocar la base de datos
+    const nuevoOrden = [...ordenTemporal];
+    const itemArrastrado = nuevoOrden.splice(draggedItemIndex, 1)[0];
+    nuevoOrden.splice(index, 0, itemArrastrado);
+
+    setOrdenTemporal(nuevoOrden);
+    setDraggedItemIndex(index); // Actualizamos el índice del elemento que estamos arrastrando
   };
 
   const handleDropItem = async (e) => {
     e.preventDefault();
-    if (draggedItemIndex === null) return;
-    await onGuardarEvento({ cronograma: evento.cronograma });
+
+    // Cuando el usuario suelta, guardamos el orden temporal en el backend
+    if (ordenTemporal) {
+      await onGuardarEvento({ cronograma: ordenTemporal });
+    }
+
+    // Limpiamos los estados de arrastre
+    setOrdenTemporal(null);
     setDraggedItemIndex(null);
   };
 
   const handleDragEnd = () => {
+    // Si por alguna razón el drop falla o se cancela, limpiamos los estados
+    setOrdenTemporal(null);
     setDraggedItemIndex(null);
   };
 
@@ -270,6 +296,9 @@ function EventoTabs({
       });
     }
   });
+
+  // SI ESTAMOS ARRASTRANDO, USAMOS EL ORDEN TEMPORAL. SI NO, EL ORIGINAL.
+  const cronogramaAMostrar = ordenTemporal || evento.cronograma || [];
 
   const tabs = [
     {
@@ -421,7 +450,7 @@ function EventoTabs({
           <div className="tab-pane">
             <h3 className="tab-titulo">Cronograma</h3>
             <ul className="crono-lista">
-              {(evento.cronograma || []).map((item, index) => (
+              {cronogramaAMostrar.map((item, index) => (
                 <li
                   key={item.id}
                   className={`crono-item ${draggedItemIndex === index ? "dragging" : ""}`}
@@ -541,11 +570,10 @@ function EventoTabs({
           <div className="tab-pane">
             <h3 className="tab-titulo">Equipo</h3>
 
-            {/* NUEVO RESUMEN DE ASIGNADOS */}
             {asignadosResumen.length > 0 && (
               <div className="resumen-asignados">
                 <h4 className="resumen-titulo">
-                  Equipo confirmado para esta reunión:
+                  Equipo confirmado para este evento:
                 </h4>
                 <ul className="resumen-lista">
                   {asignadosResumen.map((p, idx) => (
