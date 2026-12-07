@@ -21,12 +21,16 @@ function EventoModal({
   const [hora, setHora] = useState("");
   const [director, setDirector] = useState("");
 
-  const [cargando, setCargando] = useState(false);
+  const [cargandoGeneral, setCargandoGeneral] = useState(false);
+  const [cargandoEliminar, setCargandoEliminar] = useState(false);
   const [error, setError] = useState(null);
 
   const [archivosDelEvento, setArchivosDelEvento] = useState([]);
   const [subiendoArchivo, setSubiendoArchivo] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+
+  // NUEVO ESTADO PARA LA ANIMACIÓN DE CIERRE
+  const [isClosing, setIsClosing] = useState(false);
 
   const [misTokens, setMisTokens] = useState(() => {
     const guardados = localStorage.getItem("mis_tokens_asignaciones");
@@ -49,11 +53,20 @@ function EventoModal({
     }
   }, [modo, evento, fechaInicial]);
 
+  // FUNCIÓN PARA CERRAR CON ANIMACIÓN
+  const handleCerrarConAnimacion = () => {
+    setIsClosing(true);
+    // Esperamos 250ms (lo que dura la animación en CSS) antes de desmontar
+    setTimeout(() => {
+      onCerrar();
+    }, 250);
+  };
+
   const handleGuardarGeneral = async () => {
     if (!titulo.trim()) return setError("El título es obligatorio.");
     if (!fecha) return setError("La fecha es obligatoria.");
 
-    setCargando(true);
+    setCargandoGeneral(true);
     try {
       const esCrear = modo === "crear";
       const url = esCrear
@@ -76,11 +89,10 @@ function EventoModal({
       onGuardado();
     } catch (err) {
       setError(err.message || "Error de conexión.");
-      setCargando(false);
+      setCargandoGeneral(false);
     }
   };
 
-  // NUEVA FUNCIÓN: Eliminar Evento
   const handleEliminarEvento = async () => {
     if (
       !window.confirm(
@@ -89,7 +101,7 @@ function EventoModal({
     )
       return;
 
-    setCargando(true);
+    setCargandoEliminar(true);
     setError(null);
     try {
       const response = await authFetch(
@@ -100,10 +112,10 @@ function EventoModal({
       );
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error);
-      onGuardado(); // Cierra el modal y recarga el calendario
+      onGuardado();
     } catch (err) {
       setError(err.message || "Error al eliminar el evento.");
-      setCargando(false);
+      setCargandoEliminar(false);
     }
   };
 
@@ -326,11 +338,17 @@ function EventoModal({
     : "";
 
   return (
-    <div className="modal-overlay" onClick={onCerrar}>
-      <div className="modal-contenedor" onClick={(e) => e.stopPropagation()}>
+    <div
+      className={`modal-overlay ${isClosing ? "closing" : ""}`}
+      onClick={handleCerrarConAnimacion}
+    >
+      <div
+        className={`modal-contenedor ${isClosing ? "closing" : ""}`}
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           className="modal-cerrar-btn"
-          onClick={onCerrar}
+          onClick={handleCerrarConAnimacion}
           aria-label="Cerrar"
         >
           ✕
@@ -339,16 +357,17 @@ function EventoModal({
         {puedeEditar ? (
           <div className="modal-seccion">
             <h2 className="modal-titulo">
-              {modo === "crear" ? "Nuevo Evento" : "Editar Evento"}
+              {modo === "crear" ? "Nueva Reunión" : "Editar Reunión"}
             </h2>
             {error && <div className="modal-error">{error}</div>}
 
-            <label className="modal-label">Título del Evento</label>
+            <label className="modal-label">Título de la Reunión</label>
             <input
               type="text"
               className="modal-input"
               value={titulo}
               onChange={(e) => setTitulo(e.target.value)}
+              disabled={cargandoGeneral}
             />
 
             <div className="modal-fila">
@@ -359,6 +378,7 @@ function EventoModal({
                   className="modal-input"
                   value={fecha}
                   onChange={(e) => setFecha(e.target.value)}
+                  disabled={cargandoGeneral}
                 />
               </div>
               <div className="modal-col">
@@ -368,6 +388,7 @@ function EventoModal({
                   className="modal-input"
                   value={hora}
                   onChange={(e) => setHora(e.target.value)}
+                  disabled={cargandoGeneral}
                 />
               </div>
             </div>
@@ -378,29 +399,29 @@ function EventoModal({
               className="modal-input"
               value={director}
               onChange={(e) => setDirector(e.target.value)}
+              disabled={cargandoGeneral}
             />
 
             <div className="modal-botones">
               <button
                 className="modal-btn-guardar"
                 onClick={handleGuardarGeneral}
-                disabled={cargando}
+                disabled={cargandoGeneral || cargandoEliminar}
               >
-                {cargando
+                {cargandoGeneral
                   ? "Guardando..."
                   : modo === "crear"
                     ? "Crear evento"
                     : "Guardar Información"}
               </button>
 
-              {/* NUEVO BOTÓN DE ELIMINAR (Solo se muestra si no estamos creando uno nuevo) */}
               {modo === "editar" && (
                 <button
                   className="modal-btn-eliminar"
                   onClick={handleEliminarEvento}
-                  disabled={cargando}
+                  disabled={cargandoGeneral || cargandoEliminar}
                 >
-                  Eliminar reunión
+                  {cargandoEliminar ? "Eliminando..." : "Eliminar reunión"}
                 </button>
               )}
             </div>

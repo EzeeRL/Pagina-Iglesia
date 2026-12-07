@@ -161,7 +161,7 @@ function Organizador() {
                   setModalEstado({ modo: "crear", fechaInicial: new Date() })
                 }
               >
-                + Nuevo evento
+                + Nueva Reunión
               </button>
             </>
           )}

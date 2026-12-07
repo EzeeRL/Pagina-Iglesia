@@ -86,6 +86,34 @@
 }
 
 /* =========================================
+   ANIMACIÓN DE CARGA (SPINNER)
+   ========================================= */
+
+.spinner-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(195, 147, 125, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--accent);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
    1. CRONOGRAMA
    ========================================= */
 
@@ -117,11 +145,33 @@
   margin-bottom: 12px;
   position: relative;
   z-index: 2;
-  transition: transform 0.2s;
+  transition: all 0.2s ease;
+  cursor: grab;
+}
+
+.crono-item:active {
+  cursor: grabbing;
 }
 
 .crono-item:hover {
   transform: translateX(5px);
+}
+
+/* Efecto visual cuando se está arrastrando el ítem */
+.crono-item.dragging {
+  opacity: 0.4;
+  border: 2px dashed var(--primary);
+  background-color: rgba(150, 36, 36, 0.05);
+  transform: scale(0.98);
+}
+
+/* Ícono de "agarre" al costado */
+.drag-handle {
+  color: var(--accent);
+  font-size: 1.2rem;
+  cursor: grab;
+  padding-right: 10px;
+  user-select: none;
 }
 
 .crono-hora {
@@ -131,6 +181,7 @@
   text-align: right;
   font-size: 1.05rem;
   white-space: nowrap;
+  user-select: none;
 }
 
 .crono-texto {
@@ -138,6 +189,7 @@
   color: var(--text);
   font-weight: 500;
   font-size: 1.05rem;
+  user-select: none;
 }
 
 /* ACCIONES Y BOTONES DEL CRONOGRAMA */
@@ -189,9 +241,10 @@
 /* CAJA PARA AGREGAR AL CRONOGRAMA */
 .crono-add-box {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 15px;
   background-color: #fff;
-  padding: 15px;
+  padding: 20px;
   border-radius: 12px;
   border: 2px dashed rgba(195, 147, 125, 0.4);
 }
@@ -199,7 +252,13 @@
 .crono-add-times {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 10px;
+  width: 100%;
+}
+
+.crono-add-times span {
+  color: var(--brown);
+  font-weight: bold;
 }
 
 .input-crono,
@@ -208,7 +267,7 @@
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   outline: none;
   transition: border-color 0.2s;
 }
@@ -219,23 +278,25 @@
 }
 
 .input-crono {
-  width: 90px;
+  flex: 1;
+  min-width: 120px;
 }
 
 .input-crono-text {
-  flex: 1;
+  width: 100%;
 }
 
 .btn-add-crono {
-  padding: 12px 25px;
+  width: 100%;
+  padding: 15px;
   background-color: var(--primary);
   color: #fff;
   border: none;
   border-radius: 8px;
   font-weight: 600;
+  font-size: 1rem;
   cursor: pointer;
   transition: 0.2s;
-  white-space: nowrap;
 }
 
 .btn-add-crono:hover {
@@ -245,7 +306,7 @@
 /* MODO EDICIÓN CRONOGRAMA */
 .crono-edit-mode {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
   width: 100%;
 }
@@ -253,43 +314,51 @@
 .crono-edit-times {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 10px;
+  width: 100%;
+}
+
+.crono-edit-times span {
+  color: var(--brown);
+  font-weight: bold;
 }
 
 .input-crono-edit-hora {
-  width: 90px;
-  padding: 8px;
+  flex: 1;
+  padding: 10px;
   border: 1px solid var(--accent);
   border-radius: 8px;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .input-crono-edit-texto {
-  flex: 1;
-  padding: 8px 12px;
+  width: 100%;
+  padding: 10px 12px;
   border: 1px solid var(--accent);
   border-radius: 8px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .crono-edit-botones {
   display: flex;
-  gap: 5px;
+  gap: 10px;
+  width: 100%;
 }
 
 .btn-guardar-edit,
 .btn-cancelar-edit {
-  width: 30px;
-  height: 30px;
+  flex: 1;
+  padding: 12px;
   border: none;
-  border-radius: 50%;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-weight: bold;
+  font-size: 1.1rem;
 }
 
 .btn-guardar-edit {
@@ -320,6 +389,56 @@
   gap: 10px;
   margin-top: 10px;
   margin-bottom: 30px;
+}
+
+.resumen-asignados {
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-left: 4px solid var(--brown);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.resumen-titulo {
+  font-size: 1rem;
+  color: var(--brown);
+  margin: 0 0 15px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.resumen-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resumen-lista li {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text);
+  border-bottom: 1px solid rgba(142, 92, 57, 0.1);
+  padding-bottom: 5px;
+}
+
+.resumen-lista li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.resumen-nombre {
+  font-weight: 600;
+}
+
+.resumen-grupo {
+  font-size: 0.85rem;
+  color: #888;
+  margin-left: 8px;
 }
 
 .equipo-puesto-card {
@@ -863,48 +982,12 @@
 
   /* Ajustes del Cronograma */
   .crono-add-box {
-    flex-direction: column;
+    padding: 15px;
   }
 
-  .crono-add-times {
-    width: 100%;
-  }
-
-  .crono-add-times .input-crono {
-    flex: 1;
-    width: auto;
-  }
-
-  .input-crono-text {
-    width: 100%;
-  }
-
-  .btn-add-crono {
-    width: 100%;
-  }
-
-  .crono-edit-mode {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .crono-edit-times {
-    width: 100%;
-  }
-
-  .input-crono-edit-hora {
-    flex: 1;
-    width: auto;
-  }
-
-  .input-crono-edit-texto {
-    width: 100%;
-  }
-
-  .crono-edit-botones {
-    width: 100%;
-    justify-content: flex-end;
+  .crono-item {
+    padding: 15px 10px;
+    gap: 10px;
   }
 
   /* Ajustes del Equipo en Móvil */
@@ -957,130 +1040,149 @@
 /* ... (tus estilos anteriores) ... */
 
 /* =========================================
-   1. CRONOGRAMA
+   ANIMACIONES DE APERTURA
    ========================================= */
 
-/* ... (estilos de lista y crono-item) ... */
-
-.crono-item {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  background-color: var(--bg-secondary);
-  padding: 15px 20px;
-  border-radius: 12px;
-  margin-bottom: 12px;
-  position: relative;
-  z-index: 2;
-  transition: all 0.2s ease;
-  /* Cursor para indicar que se puede arrastrar */
-  cursor: grab;
-}
-
-.crono-item:active {
-  cursor: grabbing;
-}
-
-/* Efecto visual cuando estás arrastrando el ítem */
-.crono-item.dragging {
-  opacity: 0.4;
-  border: 2px dashed var(--primary);
-  background-color: rgba(150, 36, 36, 0.05);
-  transform: scale(0.98);
-}
-
-/* Ícono de "agarre" al costado */
-.drag-handle {
-  color: var(--accent);
-  font-size: 1.2rem;
-  cursor: grab;
-  padding-right: 10px;
-  user-select: none;
-}
-
-.crono-hora {
-  font-weight: 700;
-  color: var(--primary);
-  min-width: 55px;
-  text-align: right;
-  font-size: 1.05rem;
-  white-space: nowrap;
-  /* Importante para que el drag no seleccione texto por accidente */
-  user-select: none;
-}
-
-.crono-texto {
-  flex: 1;
-  color: var(--text);
-  font-weight: 500;
-  font-size: 1.05rem;
-  user-select: none;
-}
-
-/* ... (resto de tus estilos del cronograma) ... */
-
-/* Ajustes para móvil en el cronograma */
-@media screen and (max-width: 600px) {
-  /* ... (otros ajustes de cronograma) ... */
-
-  .crono-item {
-    padding: 15px 10px;
-    gap: 10px;
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
   }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popInModal {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(43, 43, 43, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+  overflow-y: auto;
+  z-index: 9999;
+  box-sizing: border-box;
+  /* ANIMACIÓN DEL FONDO */
+  animation: fadeInOverlay 0.3s ease-out forwards;
+}
+
+.modal-contenedor {
+  width: 100%;
+  max-width: 750px;
+  background-color: var(--bg);
+  border-radius: 30px;
+  padding: 40px;
+  box-sizing: border-box;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  margin-bottom: 50px;
+  /* ANIMACIÓN DEL CONTENEDOR */
+  animation: popInModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
 /* ... (tus estilos anteriores) ... */
 
 /* =========================================
-   RESUMEN DE ASIGNADOS (Dentro de Equipo)
+   ANIMACIONES DE APERTURA Y CIERRE
    ========================================= */
 
-.resumen-asignados {
-  background-color: #fff;
-  border-radius: 15px;
-  padding: 20px;
-  margin-bottom: 25px;
-  border-left: 4px solid var(--brown);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-.resumen-titulo {
-  font-size: 1rem;
-  color: var(--brown);
-  margin: 0 0 15px 0;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 700;
+@keyframes fadeOutOverlay {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
-.resumen-lista {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+@keyframes popInModal {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popOutModal {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(43, 43, 43, 0.6);
+  backdrop-filter: blur(5px);
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+  overflow-y: auto;
+  z-index: 9999;
+  box-sizing: border-box;
+  /* ANIMACIÓN DE ENTRADA */
+  animation: fadeInOverlay 0.3s ease-out forwards;
 }
 
-.resumen-lista li {
-  font-size: 1rem;
-  line-height: 1.4;
-  color: var(--text);
-  border-bottom: 1px solid rgba(142, 92, 57, 0.1);
-  padding-bottom: 5px;
+/* CLASE PARA CUANDO SE CIERRA */
+.modal-overlay.closing {
+  animation: fadeOutOverlay 0.25s ease-in forwards;
 }
 
-.resumen-lista li:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+.modal-contenedor {
+  width: 100%;
+  max-width: 750px;
+  background-color: var(--bg);
+  border-radius: 30px;
+  padding: 40px;
+  box-sizing: border-box;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  margin-bottom: 50px;
+  /* ANIMACIÓN DE ENTRADA */
+  animation: popInModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
-.resumen-nombre {
-  font-weight: 600;
+/* CLASE PARA CUANDO SE CIERRA */
+.modal-contenedor.closing {
+  animation: popOutModal 0.25s ease-in forwards;
 }
 
-.resumen-grupo {
-  font-size: 0.85rem;
-  color: #888;
-  margin-left: 8px;
-}
+/* ... (resto de tus estilos) ... */

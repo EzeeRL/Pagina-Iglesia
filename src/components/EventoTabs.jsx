@@ -42,7 +42,13 @@ function EventoTabs({
   const [editHora, setEditHora] = useState("");
   const [editHoraFin, setEditHoraFin] = useState("");
 
-  // NUEVO: Estado local para el orden visual mientras se arrastra
+  // Estados de carga específicos
+  const [cargandoCrono, setCargandoCrono] = useState(false);
+  const [cargandoEquipo, setCargandoEquipo] = useState(false);
+  const [cargandoNotas, setCargandoNotas] = useState(false);
+  const [cargandoCanciones, setCargandoCanciones] = useState(false);
+
+  // Estado para el Drag & Drop del cronograma
   const [ordenTemporal, setOrdenTemporal] = useState(null);
   const [draggedItemIndex, setDraggedItemIndex] = useState(null);
 
@@ -57,13 +63,6 @@ function EventoTabs({
   const [feedbackAgregar, setFeedbackAgregar] = useState("normal");
 
   const refArchivos = useRef(null);
-
-  // Sincronizar el orden temporal con el real
-  useEffect(() => {
-    if (ordenTemporal === null) {
-      // Si no estamos arrastrando, mostramos el orden real del evento
-    }
-  }, [evento]);
 
   useEffect(() => {
     let notasLimpias = [];
@@ -101,6 +100,7 @@ function EventoTabs({
   // --- CRONOGRAMA: AGREGAR ---
   const handleAddCrono = async () => {
     if (!nuevoItemCrono.trim()) return;
+    setCargandoCrono(true);
     const nuevo = {
       id: Date.now(),
       texto: nuevoItemCrono,
@@ -113,6 +113,7 @@ function EventoTabs({
     setNuevoItemCrono("");
     setNuevaHoraCrono("");
     setNuevaHoraFinCrono("");
+    setCargandoCrono(false);
   };
 
   const handleDeleteCrono = async (id) => {
@@ -120,8 +121,10 @@ function EventoTabs({
       !window.confirm("¿Seguro que querés eliminar este ítem del cronograma?")
     )
       return;
+    setCargandoCrono(true);
     const nuevoCronograma = evento.cronograma.filter((item) => item.id !== id);
     await onGuardarEvento({ cronograma: nuevoCronograma });
+    setCargandoCrono(false);
   };
 
   // --- CRONOGRAMA: EDITAR ---
@@ -140,6 +143,7 @@ function EventoTabs({
   };
 
   const guardarEdicionCrono = async (id) => {
+    setCargandoCrono(true);
     const nuevoCronograma = evento.cronograma.map((item) => {
       if (item.id === id) {
         return {
@@ -153,20 +157,20 @@ function EventoTabs({
     });
     await onGuardarEvento({ cronograma: nuevoCronograma });
     cancelarEdicionCrono();
+    setCargandoCrono(false);
   };
 
-  // --- CRONOGRAMA: DRAG & DROP MEJORADO ---
+  // --- CRONOGRAMA: DRAG & DROP ---
   const handleDragStart = (e, index) => {
     if (!puedeEditar) return;
     setDraggedItemIndex(index);
-    // Copiamos el arreglo actual al estado temporal para manipularlo visualmente
     setOrdenTemporal([...evento.cronograma]);
     e.dataTransfer.effectAllowed = "move";
     e.dataTransfer.setData("text/html", e.target.outerHTML);
   };
 
   const handleDragOverItem = (e, index) => {
-    e.preventDefault(); // Permite que se suelte aquí
+    e.preventDefault();
     if (
       draggedItemIndex === null ||
       draggedItemIndex === index ||
@@ -174,30 +178,26 @@ function EventoTabs({
     )
       return;
 
-    // Reordenamos visualmente el estado temporal sin tocar la base de datos
     const nuevoOrden = [...ordenTemporal];
     const itemArrastrado = nuevoOrden.splice(draggedItemIndex, 1)[0];
     nuevoOrden.splice(index, 0, itemArrastrado);
 
     setOrdenTemporal(nuevoOrden);
-    setDraggedItemIndex(index); // Actualizamos el índice del elemento que estamos arrastrando
+    setDraggedItemIndex(index);
   };
 
   const handleDropItem = async (e) => {
     e.preventDefault();
-
-    // Cuando el usuario suelta, guardamos el orden temporal en el backend
     if (ordenTemporal) {
+      setCargandoCrono(true);
       await onGuardarEvento({ cronograma: ordenTemporal });
+      setCargandoCrono(false);
     }
-
-    // Limpiamos los estados de arrastre
     setOrdenTemporal(null);
     setDraggedItemIndex(null);
   };
 
   const handleDragEnd = () => {
-    // Si por alguna razón el drop falla o se cancela, limpiamos los estados
     setOrdenTemporal(null);
     setDraggedItemIndex(null);
   };
@@ -205,16 +205,20 @@ function EventoTabs({
   // --- NOTAS ---
   const handleAgregarNota = async () => {
     if (!nuevaNota.trim()) return;
+    setCargandoNotas(true);
     const nueva = { id: Date.now(), texto: nuevaNota.trim() };
     const nuevasNotas = [...notas, nueva];
     await onGuardarEvento({ notas: nuevasNotas });
     setNuevaNota("");
+    setCargandoNotas(false);
   };
 
   const handleEliminarNota = async (id) => {
     if (!window.confirm("¿Eliminar esta nota?")) return;
+    setCargandoNotas(true);
     const nuevasNotas = notas.filter((n) => n.id !== id);
     await onGuardarEvento({ notas: nuevasNotas });
+    setCargandoNotas(false);
   };
 
   // --- CANCIONES ---
@@ -222,15 +226,19 @@ function EventoTabs({
     const nombre = prompt("Nombre de la canción:");
     if (!nombre) return;
     const link = prompt("Link de referencia (YouTube u otro):");
+    setCargandoCanciones(true);
     const nuevaCancion = { id: Date.now(), nombre, link };
     const nuevasCanciones = [...canciones, nuevaCancion];
     await onGuardarEvento({ canciones: nuevasCanciones });
+    setCargandoCanciones(false);
   };
 
   const handleEliminarCancion = async (id) => {
     if (!window.confirm("¿Eliminar esta canción de la lista?")) return;
+    setCargandoCanciones(true);
     const nuevasCanciones = canciones.filter((c) => c.id !== id);
     await onGuardarEvento({ canciones: nuevasCanciones });
+    setCargandoCanciones(false);
   };
 
   const puestosFiltrados =
@@ -266,6 +274,7 @@ function EventoTabs({
   const manejarAgregarPuesto = async () => {
     if (!puestoSeleccionado) return;
     setFeedbackAgregar("normal");
+    setCargandoEquipo(true);
     const exito = await handleAgregarPuesto(
       parseInt(puestoSeleccionado, 10),
       esObligatorio,
@@ -280,6 +289,7 @@ function EventoTabs({
       setFeedbackAgregar("error");
       setTimeout(() => setFeedbackAgregar("normal"), 3000);
     }
+    setCargandoEquipo(false);
   };
 
   // EXTRAER LISTA DE ASIGNADOS PARA EL RESUMEN
@@ -297,7 +307,6 @@ function EventoTabs({
     }
   });
 
-  // SI ESTAMOS ARRASTRANDO, USAMOS EL ORDEN TEMPORAL. SI NO, EL ORIGINAL.
   const cronogramaAMostrar = ordenTemporal || evento.cronograma || [];
 
   const tabs = [
@@ -454,7 +463,9 @@ function EventoTabs({
                 <li
                   key={item.id}
                   className={`crono-item ${draggedItemIndex === index ? "dragging" : ""}`}
-                  draggable={puedeEditar && editandoCronoId !== item.id}
+                  draggable={
+                    puedeEditar && editandoCronoId !== item.id && !cargandoCrono
+                  }
                   onDragStart={(e) => handleDragStart(e, index)}
                   onDragOver={(e) => handleDragOverItem(e, index)}
                   onDrop={handleDropItem}
@@ -489,12 +500,14 @@ function EventoTabs({
                         <button
                           className="btn-guardar-edit"
                           onClick={() => guardarEdicionCrono(item.id)}
+                          disabled={cargandoCrono}
                         >
-                          ✓
+                          {cargandoCrono ? "..." : "✓"}
                         </button>
                         <button
                           className="btn-cancelar-edit"
                           onClick={cancelarEdicionCrono}
+                          disabled={cargandoCrono}
                         >
                           ✕
                         </button>
@@ -514,6 +527,7 @@ function EventoTabs({
                             className="btn-editar-item"
                             onClick={() => iniciarEdicionCrono(item)}
                             title="Editar"
+                            disabled={cargandoCrono}
                           >
                             ✎
                           </button>
@@ -521,6 +535,7 @@ function EventoTabs({
                             className="btn-borrar-item"
                             onClick={() => handleDeleteCrono(item.id)}
                             title="Eliminar"
+                            disabled={cargandoCrono}
                           >
                             ✕
                           </button>
@@ -541,6 +556,7 @@ function EventoTabs({
                     onChange={(e) => setNuevaHoraCrono(e.target.value)}
                     className="input-crono"
                     title="Inicio"
+                    disabled={cargandoCrono}
                   />
                   <span>-</span>
                   <input
@@ -549,6 +565,7 @@ function EventoTabs({
                     onChange={(e) => setNuevaHoraFinCrono(e.target.value)}
                     className="input-crono"
                     title="Fin"
+                    disabled={cargandoCrono}
                   />
                 </div>
                 <input
@@ -557,9 +574,14 @@ function EventoTabs({
                   value={nuevoItemCrono}
                   onChange={(e) => setNuevoItemCrono(e.target.value)}
                   className="input-crono-text"
+                  disabled={cargandoCrono}
                 />
-                <button className="btn-add-crono" onClick={handleAddCrono}>
-                  + Agregar
+                <button
+                  className="btn-add-crono"
+                  onClick={handleAddCrono}
+                  disabled={cargandoCrono}
+                >
+                  {cargandoCrono ? "Cargando..." : "+ Agregar"}
                 </button>
               </div>
             )}
@@ -640,12 +662,14 @@ function EventoTabs({
                           onChange={(e) =>
                             handleActualizarObligatorio(ep.id, e.target.checked)
                           }
+                          disabled={cargandoEquipo}
                         />
                         Obligatorio
                       </label>
                       <button
                         className="btn-quitar"
                         onClick={() => handleQuitarPuesto(ep.id)}
+                        disabled={cargandoEquipo}
                       >
                         Quitar
                       </button>
@@ -662,6 +686,7 @@ function EventoTabs({
                           {(puedeEditar || misTokens[a.id]) && (
                             <button
                               onClick={() => handleBorrarAsignacion(a.id)}
+                              disabled={cargandoEquipo}
                             >
                               ✕
                             </button>
@@ -679,11 +704,12 @@ function EventoTabs({
                     type="text"
                     placeholder="Nombre..."
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") {
+                      if (e.key === "Enter" && !cargandoEquipo) {
                         handleAnotarse(ep.id, e.target.value);
                         e.target.value = "";
                       }
                     }}
+                    disabled={cargandoEquipo}
                   />
                   <button
                     onClick={(e) => {
@@ -691,8 +717,9 @@ function EventoTabs({
                       handleAnotarse(ep.id, input.value);
                       input.value = "";
                     }}
+                    disabled={cargandoEquipo}
                   >
-                    Asignar
+                    {cargandoEquipo ? "..." : "Asignar"}
                   </button>
                 </div>
               </div>
@@ -716,6 +743,7 @@ function EventoTabs({
                         setGrupoSeleccionado(e.target.value);
                         setPuestoSeleccionado("");
                       }}
+                      disabled={cargandoEquipo}
                     >
                       <option value="">-- Elegí grupo --</option>
                       {gruposDisponibles.map((g) => (
@@ -731,7 +759,7 @@ function EventoTabs({
                       className="modal-input"
                       value={puestoSeleccionado}
                       onChange={(e) => setPuestoSeleccionado(e.target.value)}
-                      disabled={!grupoSeleccionado}
+                      disabled={!grupoSeleccionado || cargandoEquipo}
                     >
                       <option value="">-- Elegí puesto --</option>
                       {puestosDisponibles.map((p) => (
@@ -747,6 +775,7 @@ function EventoTabs({
                     type="checkbox"
                     checked={esObligatorio}
                     onChange={(e) => setEsObligatorio(e.target.checked)}
+                    disabled={cargandoEquipo}
                   />
                   <span>Marcar como obligatorio</span>
                 </label>
@@ -754,9 +783,9 @@ function EventoTabs({
                   className={claseBoton}
                   style={{ width: "100%" }}
                   onClick={manejarAgregarPuesto}
-                  disabled={!puestoSeleccionado}
+                  disabled={!puestoSeleccionado || cargandoEquipo}
                 >
-                  {textoBoton}
+                  {cargandoEquipo ? "Procesando..." : textoBoton}
                 </button>
               </div>
             )}
@@ -787,6 +816,7 @@ function EventoTabs({
                         className="btn-borrar-cancion"
                         onClick={() => handleEliminarCancion(c.id)}
                         title="Eliminar canción"
+                        disabled={cargandoCanciones}
                       >
                         ✕
                       </button>
@@ -796,8 +826,12 @@ function EventoTabs({
               ))}
             </ul>
             {puedeEditar && (
-              <button className="btn-add" onClick={handleAddCancion}>
-                + Agregar Canción
+              <button
+                className="btn-add"
+                onClick={handleAddCancion}
+                disabled={cargandoCanciones}
+              >
+                {cargandoCanciones ? "Procesando..." : "+ Agregar Canción"}
               </button>
             )}
           </div>
@@ -815,13 +849,15 @@ function EventoTabs({
                   value={nuevaNota}
                   onChange={(e) => setNuevaNota(e.target.value)}
                   placeholder="Escribe una nota nueva aquí..."
+                  disabled={cargandoNotas}
                 />
                 <button
                   className="btn-add"
                   style={{ marginTop: "10px", marginBottom: "30px" }}
                   onClick={handleAgregarNota}
+                  disabled={cargandoNotas}
                 >
-                  + Agregar Nota
+                  {cargandoNotas ? "Guardando..." : "+ Agregar Nota"}
                 </button>
               </div>
             )}
@@ -836,6 +872,7 @@ function EventoTabs({
                         className="btn-borrar-nota"
                         onClick={() => handleEliminarNota(nota.id)}
                         title="Eliminar nota"
+                        disabled={cargandoNotas}
                       >
                         ✕
                       </button>
@@ -943,6 +980,7 @@ function EventoTabs({
                     <button
                       className="btn-borrar-archivo"
                       onClick={() => onEliminarArchivo(archivo.id)}
+                      disabled={subiendoArchivo}
                     >
                       ✕
                     </button>
@@ -958,9 +996,13 @@ function EventoTabs({
               onDrop={handleDrop}
             >
               <label className="dropzone-label">
-                {subiendoArchivo
-                  ? "Subiendo..."
-                  : "+ Arrastrá o hacé clic para subir un archivo"}
+                {subiendoArchivo ? (
+                  <div className="spinner-container">
+                    <div className="spinner"></div> Subiendo archivo...
+                  </div>
+                ) : (
+                  "+ Arrastrá o hacé clic para subir un archivo"
+                )}
                 <input
                   type="file"
                   onChange={(e) => onSubirArchivo(e.target.files[0])}
