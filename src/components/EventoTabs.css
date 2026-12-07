@@ -8,8 +8,11 @@
   border-radius: 20px;
   border: 1px solid rgba(142, 92, 57, 0.1);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-  max-height: 60vh;
-  overflow-y: auto;
+  /* Para PC: Ocupa todo el alto disponible y maneja su propio scroll */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   scrollbar-width: thin;
   position: relative;
 }
@@ -60,6 +63,8 @@
 
 .tabs-content {
   padding: 30px;
+  overflow-y: auto;
+  flex: 1;
 }
 
 .tab-titulo {
@@ -74,6 +79,10 @@
   animation: fadeIn 0.4s ease-in-out;
 }
 
+/* =========================================
+   ANIMACIONES
+   ========================================= */
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -82,6 +91,12 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -105,12 +120,6 @@
   border-radius: 50%;
   border-top-color: var(--accent);
   animation: spin 1s ease-in-out infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 /* =========================================
@@ -157,7 +166,6 @@
   transform: translateX(5px);
 }
 
-/* Efecto visual cuando se está arrastrando el ítem */
 .crono-item.dragging {
   opacity: 0.4;
   border: 2px dashed var(--primary);
@@ -165,7 +173,6 @@
   transform: scale(0.98);
 }
 
-/* Ícono de "agarre" al costado */
 .drag-handle {
   color: var(--accent);
   font-size: 1.2rem;
@@ -192,7 +199,6 @@
   user-select: none;
 }
 
-/* ACCIONES Y BOTONES DEL CRONOGRAMA */
 .crono-acciones {
   display: flex;
   gap: 5px;
@@ -238,7 +244,6 @@
   color: #fff;
 }
 
-/* CAJA PARA AGREGAR AL CRONOGRAMA */
 .crono-add-box {
   display: flex;
   flex-direction: column;
@@ -256,7 +261,8 @@
   width: 100%;
 }
 
-.crono-add-times span {
+.crono-add-times span,
+.crono-edit-times span {
   color: var(--brown);
   font-weight: bold;
 }
@@ -303,7 +309,6 @@
   background-color: #7a1c1c;
 }
 
-/* MODO EDICIÓN CRONOGRAMA */
 .crono-edit-mode {
   display: flex;
   flex-direction: column;
@@ -316,11 +321,6 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-}
-
-.crono-edit-times span {
-  color: var(--brown);
-  font-weight: bold;
 }
 
 .input-crono-edit-hora {
@@ -963,8 +963,17 @@
    ========================================= */
 
 @media screen and (max-width: 600px) {
+  /* CONTENEDOR PRINCIPAL */
+  .tabs-container {
+    max-height: 60vh;
+    display: block;
+    flex: none;
+    overflow-y: auto;
+  }
+
   .tabs-content {
     padding: 20px 15px;
+    overflow-y: visible;
   }
 
   .tab-btn {
@@ -980,17 +989,49 @@
     font-size: 1.2rem;
   }
 
-  /* Ajustes del Cronograma */
+  /* CRONOGRAMA */
   .crono-add-box {
     padding: 15px;
   }
 
   .crono-item {
-    padding: 15px 10px;
-    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 15px;
+    padding-bottom: 50px; /* Espacio para los botones */
   }
 
-  /* Ajustes del Equipo en Móvil */
+  .crono-texto {
+    width: 100%;
+    font-size: 1.05rem;
+    order: 1;
+  }
+
+  .crono-hora {
+    width: 100%;
+    text-align: left;
+    font-size: 0.95rem;
+    color: var(--primary);
+    order: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .drag-handle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+  }
+
+  .crono-acciones {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+  }
+
+  /* EQUIPO */
   .equipo-puesto-header {
     flex-direction: column;
     gap: 15px;
@@ -1014,7 +1055,7 @@
     width: 100%;
   }
 
-  /* Ajustes de Archivos */
+  /* ARCHIVOS Y LINKS */
   .archivo-card {
     flex-wrap: wrap;
   }
@@ -1024,7 +1065,6 @@
     margin-bottom: 10px;
   }
 
-  /* Ajustes para los links de canciones en móvil */
   .cancion-link-header {
     flex-direction: column;
     align-items: flex-start;
@@ -1036,153 +1076,3 @@
     text-align: center;
   }
 }
-
-/* ... (tus estilos anteriores) ... */
-
-/* =========================================
-   ANIMACIONES DE APERTURA
-   ========================================= */
-
-@keyframes fadeInOverlay {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes popInModal {
-  0% {
-    opacity: 0;
-    transform: scale(0.9) translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(43, 43, 43, 0.6);
-  backdrop-filter: blur(5px);
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 50px 20px;
-  overflow-y: auto;
-  z-index: 9999;
-  box-sizing: border-box;
-  /* ANIMACIÓN DEL FONDO */
-  animation: fadeInOverlay 0.3s ease-out forwards;
-}
-
-.modal-contenedor {
-  width: 100%;
-  max-width: 750px;
-  background-color: var(--bg);
-  border-radius: 30px;
-  padding: 40px;
-  box-sizing: border-box;
-  position: relative;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-  margin-bottom: 50px;
-  /* ANIMACIÓN DEL CONTENEDOR */
-  animation: popInModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-/* ... (tus estilos anteriores) ... */
-
-/* =========================================
-   ANIMACIONES DE APERTURA Y CIERRE
-   ========================================= */
-
-@keyframes fadeInOverlay {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fadeOutOverlay {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes popInModal {
-  0% {
-    opacity: 0;
-    transform: scale(0.9) translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes popOutModal {
-  0% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.9) translateY(20px);
-  }
-}
-
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(43, 43, 43, 0.6);
-  backdrop-filter: blur(5px);
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 50px 20px;
-  overflow-y: auto;
-  z-index: 9999;
-  box-sizing: border-box;
-  /* ANIMACIÓN DE ENTRADA */
-  animation: fadeInOverlay 0.3s ease-out forwards;
-}
-
-/* CLASE PARA CUANDO SE CIERRA */
-.modal-overlay.closing {
-  animation: fadeOutOverlay 0.25s ease-in forwards;
-}
-
-.modal-contenedor {
-  width: 100%;
-  max-width: 750px;
-  background-color: var(--bg);
-  border-radius: 30px;
-  padding: 40px;
-  box-sizing: border-box;
-  position: relative;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-  margin-bottom: 50px;
-  /* ANIMACIÓN DE ENTRADA */
-  animation: popInModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-/* CLASE PARA CUANDO SE CIERRA */
-.modal-contenedor.closing {
-  animation: popOutModal 0.25s ease-in forwards;
-}
-
-/* ... (resto de tus estilos) ... */
