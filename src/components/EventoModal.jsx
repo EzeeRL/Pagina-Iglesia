@@ -80,6 +80,33 @@ function EventoModal({
     }
   };
 
+  // NUEVA FUNCIÓN: Eliminar Evento
+  const handleEliminarEvento = async () => {
+    if (
+      !window.confirm(
+        "¿Estás seguro que querés eliminar esta reunión? Esta acción no se puede deshacer.",
+      )
+    )
+      return;
+
+    setCargando(true);
+    setError(null);
+    try {
+      const response = await authFetch(
+        `${API_URL}/api/organizador/eventos/${evento.id}`,
+        {
+          method: "DELETE",
+        },
+      );
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error);
+      onGuardado(); // Cierra el modal y recarga el calendario
+    } catch (err) {
+      setError(err.message || "Error al eliminar el evento.");
+      setCargando(false);
+    }
+  };
+
   const handleGuardarParcial = async (data) => {
     try {
       const response = await authFetch(
@@ -312,11 +339,11 @@ function EventoModal({
         {puedeEditar ? (
           <div className="modal-seccion">
             <h2 className="modal-titulo">
-              {modo === "crear" ? "Nueva Reunión" : "Editar Reunión"}
+              {modo === "crear" ? "Nuevo Evento" : "Editar Evento"}
             </h2>
             {error && <div className="modal-error">{error}</div>}
 
-            <label className="modal-label">Título de la Reunión</label>
+            <label className="modal-label">Título del Evento</label>
             <input
               type="text"
               className="modal-input"
@@ -365,6 +392,17 @@ function EventoModal({
                     ? "Crear evento"
                     : "Guardar Información"}
               </button>
+
+              {/* NUEVO BOTÓN DE ELIMINAR (Solo se muestra si no estamos creando uno nuevo) */}
+              {modo === "editar" && (
+                <button
+                  className="modal-btn-eliminar"
+                  onClick={handleEliminarEvento}
+                  disabled={cargando}
+                >
+                  Eliminar reunión
+                </button>
+              )}
             </div>
           </div>
         ) : (
