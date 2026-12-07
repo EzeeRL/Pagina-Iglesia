@@ -1,0 +1,659 @@
+/* =========================================
+   CONTENEDOR Y PESTAÑAS
+   ========================================= */
+
+.tabs-container {
+  margin-top: 20px;
+  background-color: #fff;
+  border-radius: 20px;
+  border: 1px solid rgba(142, 92, 57, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  max-height: 60vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  position: relative;
+}
+
+.tabs-nav {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid rgba(142, 92, 57, 0.1);
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 0;
+  background: none;
+  border: none;
+  color: var(--brown);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+}
+
+.tab-btn svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s;
+}
+
+.tab-btn:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+  color: var(--primary);
+}
+
+.tab-btn.activa {
+  color: var(--primary);
+  background-color: #fff;
+  border-bottom: 3px solid var(--primary);
+}
+
+.tab-btn.activa svg {
+  transform: scale(1.1);
+}
+
+.tabs-content {
+  padding: 30px;
+}
+
+.tab-titulo {
+  font-size: 1.4rem;
+  color: var(--primary);
+  margin: 0 0 25px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(150, 36, 36, 0.2);
+}
+
+.tab-pane {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   1. CRONOGRAMA
+   ========================================= */
+
+.crono-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px 0;
+  position: relative;
+}
+
+.crono-lista::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 75px;
+  width: 2px;
+  background-color: rgba(142, 92, 57, 0.1);
+  z-index: 1;
+}
+
+.crono-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--bg-secondary);
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s;
+}
+
+.crono-item:hover {
+  transform: translateX(5px);
+}
+
+.crono-hora {
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 55px;
+  text-align: right;
+  font-size: 1.05rem;
+}
+
+.crono-texto {
+  flex: 1;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.btn-borrar-item {
+  background: rgba(183, 28, 28, 0.1);
+  border: none;
+  color: #b71c1c;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 0.8rem;
+}
+
+.btn-borrar-item:hover {
+  background-color: #b71c1c;
+  color: #fff;
+}
+
+.crono-add-box {
+  display: flex;
+  gap: 10px;
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  border: 2px dashed rgba(195, 147, 125, 0.4);
+}
+
+.input-crono,
+.input-crono-text {
+  padding: 12px 15px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-crono:focus,
+.input-crono-text:focus {
+  border-color: var(--accent);
+}
+
+.input-crono {
+  width: 120px;
+}
+
+.input-crono-text {
+  flex: 1;
+}
+
+.btn-add-crono {
+  padding: 12px 25px;
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.btn-add-crono:hover {
+  background-color: #7a1c1c;
+}
+
+/* =========================================
+   2. EQUIPO
+   ========================================= */
+
+/* Filtros con margen inferior para separarlos de las tarjetas */
+.modal-filtros-grupos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.equipo-puesto-card {
+  background-color: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+/* El header es columna en móvil y fila en escritorio */
+.equipo-puesto-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+/* Este contenedor debe ocupar todo el ancho para que space-between funcione */
+.equipo-puesto-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 250px; /* Asegura que en escritorio no se aplaste demasiado */
+}
+
+/* Fila superior: Grupo a la izq, Obligatorio a la der */
+.equipo-puesto-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%; /* Clave para que los extremos funcionen */
+}
+
+/* Fila inferior: Nombre del puesto */
+.equipo-puesto-bottom {
+  display: flex;
+}
+
+.badge-grupo {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background-color: var(--accent);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nombre-puesto {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.badge-obligatorio {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background-color: var(--primary);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.equipo-puesto-acciones {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+.check-obligatorio {
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+}
+
+.check-obligatorio input {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.btn-quitar {
+  background: transparent;
+  border: 1px solid #b71c1c;
+  color: #b71c1c;
+  border-radius: 20px;
+  padding: 6px 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-quitar:hover {
+  background-color: #b71c1c;
+  color: #fff;
+}
+
+.equipo-asignados {
+  margin-bottom: 15px;
+}
+
+.equipo-asignados ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.equipo-asignados li {
+  background-color: #fff;
+  padding: 8px 15px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.equipo-asignados li button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0;
+}
+
+.equipo-asignados li button:hover {
+  color: var(--primary);
+}
+
+.texto-vacio {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #888;
+  margin: 0;
+}
+
+.equipo-input {
+  display: flex;
+  gap: 10px;
+}
+
+.equipo-input input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-family: inherit;
+  outline: none;
+}
+
+.equipo-input input:focus {
+  border-color: var(--accent);
+}
+
+.equipo-input button {
+  padding: 10px 20px;
+  background-color: var(--brown);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.equipo-input button:hover {
+  background-color: #6e4528;
+}
+
+/* =========================================
+   3. CANCIONES
+   ========================================= */
+
+.lista-canciones {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cancion-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.cancion-item:last-child {
+  border-bottom: none;
+}
+
+.cancion-item span {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.btn-link-cancion {
+  background: none;
+  border: none;
+  color: var(--accent);
+  text-decoration: underline;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.btn-link-cancion:hover {
+  color: var(--primary);
+}
+
+.btn-add {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-add:hover {
+  background-color: #b07c64;
+}
+
+/* =========================================
+   4. NOTAS
+   ========================================= */
+
+.input-notas {
+  width: 100%;
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  resize: vertical;
+  outline: none;
+  background-color: #fdfdfd;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.input-notas:focus {
+  border-color: var(--accent);
+  background-color: #fff;
+}
+
+/* =========================================
+   5. ARCHIVOS Y LINKS
+   ========================================= */
+
+.lista-archivos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.archivo-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: var(--bg-secondary);
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.icono-archivo {
+  font-size: 1.5rem;
+}
+
+.nombre-archivo {
+  flex: 1;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.btn-ver-archivo {
+  padding: 8px 18px;
+  background-color: var(--brown);
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn-ver-archivo:hover {
+  background-color: #6e4528;
+}
+
+.btn-borrar-archivo {
+  background: rgba(183, 28, 28, 0.1);
+  border: none;
+  color: #b71c1c;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-borrar-archivo:hover {
+  background-color: #b71c1c;
+  color: #fff;
+}
+
+.dropzone {
+  border: 2px dashed var(--accent);
+  border-radius: 15px;
+  padding: 40px 20px;
+  text-align: center;
+  background-color: rgba(195, 147, 125, 0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.dropzone:hover {
+  background-color: rgba(195, 147, 125, 0.1);
+}
+
+.dropzone.active {
+  background-color: rgba(195, 147, 125, 0.2);
+  border-color: var(--primary);
+  transform: scale(1.01);
+}
+
+.dropzone-label {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: block;
+}
+
+/* =========================================
+   RESPONSIVE (MEDIA QUERIES)
+   ========================================= */
+
+@media screen and (max-width: 600px) {
+  .tabs-content {
+    padding: 20px 15px;
+  }
+
+  .tab-btn {
+    padding: 12px 0;
+  }
+
+  .tab-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .tab-titulo {
+    font-size: 1.2rem;
+  }
+
+  /* Ajustes del Cronograma */
+  .crono-add-box {
+    flex-direction: column;
+  }
+
+  .input-crono {
+    width: 100%;
+  }
+
+  .btn-add-crono {
+    width: 100%;
+  }
+
+  /* Ajustes del Equipo en Móvil */
+  .equipo-puesto-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* En móvil, el contenedor de info pierde el min-width para no romper */
+  .equipo-puesto-info {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .equipo-puesto-acciones {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .equipo-input {
+    flex-direction: column;
+  }
+
+  .equipo-input button {
+    width: 100%;
+  }
+
+  /* Ajustes de Archivos */
+  .archivo-card {
+    flex-wrap: wrap;
+  }
+
+  .nombre-archivo {
+    flex: 1 1 100%;
+    margin-bottom: 10px;
+  }
+}
